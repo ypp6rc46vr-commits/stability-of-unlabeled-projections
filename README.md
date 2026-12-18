@@ -15,6 +15,8 @@ These are research preprints, not peer-reviewed publications. See the [proof ind
 
 The [second paper](papers/erasures/) asks how well a polynomial can be recovered when only a fixed fraction of its samples survive. The basis must be chosen before the surviving rows are known. The cost is the worst spectral condition number of a retained matrix, not the distortion of matching two point clouds.
 
+**Correction to equation (9) in the second paper (English version 2).** In [line 237](papers/erasures/en/main.tex#L237), require $0<\beta$ as well as $|c|+\beta<\pi/2$. The parameter is the positive angular half-width. With the printed inequality alone, $c=0$ and $\beta=-3\pi/4$ give endpoints $-1,1$ but a negative right-hand side. All applications use positive half-widths. The theorem statements are unchanged.
+
 ## Noise amplification: verified results
 
 - `R122Barrier.universal`: for at least two points, dimension d ≥ 2 and m = 2d − 2 + r real rows with r ≥ 1, distortion is at least $((d+r)/r)^{3/2}/(2\sqrt{2}\pi)$. At m = 2d the bound grows as $d^{3/2}$. Uniformly bounded distortion therefore requires r to grow at least linearly in d.
