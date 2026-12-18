@@ -1,0 +1,37 @@
+Median122.addAnchor {ι : Type} [DecidableEq ι] (S : Finset ι) (b : ι) (f g : ι → ℝ) (z : f b = 0)
+  (h : ∀ i ∈ S, f i ^ 2 = g i ^ 2) : ∑ i ∈ insert b S, f i ^ 2 = ∑ i ∈ S, g i ^ 2
+'Median122.addAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Median122.largest (H hi lo m u r : ℝ) (a : H ≤ hi) (b : 0 ≤ H) (c : 0 ≤ m) (d : 0 ≤ lo) (f : 1 ≤ m * H * u)
+  (g : lo * u ≤ r) (n : 0 ≤ u) : lo ≤ m * hi * r
+'Median122.largest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Median122.post {ι : Type} (I : Finset ι) (p R a : ι → ℝ) (v : ℝ) (h : ∀ i ∈ I, p i ^ 2 ≤ v ^ 2 * R i ^ 2) :
+  ∑ i ∈ I, (a i * p i) ^ 2 ≤ v ^ 2 * ∑ i ∈ I, (a i * R i) ^ 2
+'Median122.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+Median122.frobenius (lo hi F v d : ℝ) (s : lo ^ 2 ≤ v ^ 2 * F) (b : F ≤ d * hi ^ 2) : lo ^ 2 ≤ v ^ 2 * d * hi ^ 2
+'Median122.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Median122.segment (d e whole kept gone ε : ℝ) (h : d * whole = (d - e) * kept + e * gone) (c : 0 ≤ e)
+  (b : |gone - kept| ≤ 2 * ε) : |d * (whole - kept)| ≤ e * (2 * ε)
+'Median122.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Median122.widths (a u T B : ℝ) (p : 0 < a) (w : u = a * (T - B)) : -u / a + T = B
+'Median122.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Median122.absorb (G L A B : ℝ) (h : A ≤ G) (g : B ≤ G) (l : L ≤ (A + B) / 2) : L - G ≤ 0
+'Median122.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.pad {n : ℕ} {f : ℝ → ℝ} (p : ScanArc119.Form n f) : ScanArc119.Form (n + 2) f
+'ScanArc119.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.shift (y z : ℝ) : ScanArc119.Form 1 fun t => Real.sin (t - y) / z
+'ScanArc119.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.cheb {p : ℝ → ℝ} (hp : ScanArc119.Form 1 p) (n : ℕ) :
+  ScanArc119.Form n fun t => Polynomial.eval (p t) (Polynomial.Chebyshev.T ℝ ↑n)
+'ScanArc119.cheb' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.degree (b y z : ℝ) (n : ℕ) : ScanArc119.Form (n + 1) (ScanArc119.witness b y z n)
+'ScanArc119.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.erase (b y z : ℝ) (n : ℕ) : ScanArc119.witness b y z n b = 0
+'ScanArc119.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.small (b y z t : ℝ) (n : ℕ) (h : |Real.sin (t - y) / z| ≤ 1) : |ScanArc119.witness b y z n t| ≤ 1
+'ScanArc119.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.peak (b y z t a : ℝ) (n : ℕ) (h : Real.sin (t - y) / z = Real.cosh a) :
+  |Real.sin (t - b)| * (Real.exp (↑n * a) / 2) ≤ |ScanArc119.witness b y z n t|
+'ScanArc119.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+ScanArc119.harmonic (d e h q : ℝ) (p : 0 < h) (n : 0 < q) (a : 0 ≤ e) (b : e ≤ h) (u : h * q ≤ d - e) :
+  Real.log (d / (d - e)) ≤ 1 / q
+'ScanArc119.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,7 @@
 # Formal verification index
 
+The [erasures preprint](papers/erasures/) has its own project and audit, with six directly relevant local checks. Build it separately. The rest of this index concerns the noise amplification preprint.
+
 See [Audit.lean](lean/Audit.lean) for the exact commands and [audit.log](audit.log) for the resulting types and dependencies. The audit checks the declarations below, not the manuscript text, its references or claims of novelty. Some formal proofs follow different arguments from the written proofs.
 
 ## Manuscript scope

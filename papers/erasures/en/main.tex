@@ -1,0 +1,793 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{134F60}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={How many rows does a moment-curve frame need after erasures?},pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\GM}{\operatorname{GM}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{How many rows does a moment-curve frame\\need after erasures?}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluate real binary forms of degree $D$ at $m$ projective directions. One common basis can depend on all directions, before all but $\lceil m/k\rceil$ rows are erased, for fixed integer $k\ge2$. Put $\gamma=\cot(\pi/(4k))$. For $m>kD$, optimizing the nodes and basis with unit row normalization gives a worst-case log condition number of $D\log\gamma+\Theta_k(D^3/m^2)+O_k(\log D)$. For every node table and every basis there is a cyclically consecutive block giving the lower bound even under subsequent row scaling. Independent uniform nodes admit a common basis followed by row normalization that achieves the upper bound with high probability for all retained sets simultaneously. Equally spaced nodes attain the same bounds without row scaling. In either optimized model the exponential base tends to $\gamma$ precisely when $m/D\to\infty$, and a polynomial factor of $\gamma^D$ is attainable precisely when $m=\Omega(D^{3/2}/\sqrt{\log D})$.
+\end{abstract}
+
+\section{The cost of a common basis}
+An observation consists of the value of an unknown polynomial at a prescribed direction. If only a fraction of the observations survive, how well can the coefficients be recovered in the worst case? The choice of coordinates for the coefficients matters. For a single table of full column rank one can always choose coordinates giving orthonormal columns. A measurement scheme intended to tolerate erasures has to use the same coordinates for all surviving tables.
+
+Let $\V_D=\R[X,Y]_D$ be the real homogeneous forms of degree $D\ge2$ in two variables. Write $\T=\R/\pi\mathbb Z$, $e_\theta=(\cos\theta,\sin\theta)$, and abbreviate $f(e_\theta)$ to $f(\theta)$. For a basis $\mathcal B=(f_0,\ldots,f_D)$ and $\theta_1,\ldots,\theta_m\in\T$, form the matrix
+\[
+                   A_{ij}=f_j(\theta_i).
+\]
+We use real lifts when evaluating a form. For odd $D$ a change of lift by $\pi$ negates the row, leaving singular values unchanged. In an affine chart these rows are scalar multiples of $(1,t,\ldots,t^D)$ times a common invertible matrix. Include the point at infinity and allow repetitions. The spectral condition number $\cond B$ is the ratio of extreme singular values for full column rank and infinity otherwise.
+
+Fix an integer $k\ge2$ and put
+\[
+ M=\lceil m/k\rceil,\quad \alpha=\frac{\pi}{2k},\quad
+ \gamma=\cot(\alpha/2),\quad \ell=\log(D+1).
+\]
+Write $\mathcal I$ for all sets of $M$ row indices and $\mathcal J$ for the cyclically consecutive ones after ordering the directions on $\T$, breaking ties arbitrarily. Let $U(A)$ normalize each row to unit length. For a given table of nodes consider
+\begin{align*}
+ L_{\rm unit}&=\inf_{\mathcal B}\max_{I\in\mathcal I}\cond(U(A)_I),\\
+ L_{\rm pre}&=\inf_{\mathcal B,S}\max_{I\in\mathcal I}\cond((SA)_I),\\
+ L_{\rm post}&=\inf_{\mathcal B}\max_{I\in\mathcal J}\inf_{S_I}\cond(S_I A_I).
+\end{align*}
+Here $S$ and $S_I$ are real diagonal matrices of the indicated sizes. Thus $L_{\rm post}\le L_{\rm pre}\le L_{\rm unit}$. In the third problem only the row scaling can react to the particular surviving block. The basis in all three problems may depend on the entire original node table.
+
+\begin{theorem}\label{th:main}
+If $m\le kD$ all three quantities are infinite. For $m\ge kD+1$ and arbitrary nodes,
+\begin{equation}\label{eq:lower}
+        \log L_{\rm post}\ge D\log\gamma+c_kD^3/m^2-C_k\ell .
+\end{equation}
+For $m\ge kD+1$ and every fixed $s>0$, with probability at least $1-D^{-s}$ over $m$ independent uniform nodes on $\T$,
+\begin{equation}\label{eq:upper}
+        \log L_{\rm unit}\le D\log\gamma+C_{k,s}(D^3/m^2+\ell).
+\end{equation}
+The constants are positive and depend only on the displayed subscripts.
+\end{theorem}
+
+\begin{corollary}\label{co:rate}
+Let $L$ be the infimum over the nodes for any one of the three quantities. As $D\to\infty$,
+\[
+ \begin{array}{rcl}
+  L^{1/D}\to\gamma &\Longleftrightarrow& m/D\to\infty,\\
+  L\le D^{O(1)}\gamma^D &\Longleftrightarrow&
+               m=\Omega(D^{3/2}/\sqrt{\ell}).
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+The rank obstruction is $M\le D$. Otherwise divide the two logarithmic estimates by $D$ for the first assertion and compare $D^3/m^2$ to $\ell$ for the second. The random upper bound gives existence for every $D,m$ in its range.
+\end{proof}
+
+For instance, $m=\lceil D^{4/3}\rceil$ attains the limiting base, yet the extra factor is $\exp(\Theta_k(D^{1/3}))$. At $m=\lceil D^{3/2}/\sqrt{\ell}\rceil$ a fixed power of $D$ suffices. The polynomial exponent may depend on the constant in the row bound. Section~\ref{sec:grid} gives the same thresholds for optimized nodes without any row scaling. We do not determine the exact exponential rate at a fixed finite ratio $m/D$.
+
+\subsection{Related results}
+Fickus and Mixon \cite[Definition 1]{fm} formulate numerical erasure robustness using subframe condition numbers, with frame vectors written as columns. Wang \cite[Theorem 1.1]{wang} obtains uniform bounds for Gaussian frames at fixed redundancy and a fixed positive proportional surplus of retained vectors over dimension. Requiring all rows to lie on one projective moment curve gives a different problem.
+
+After complexification a basis on the circle is given by the frequencies $-D,-D+2,\ldots,D$. Removing a common phase in each row gives consecutive powers of $e^{2\ii\theta}$. Thus equally spaced nodes with the continuous orthonormal basis lead directly to Fourier submatrices. Barnett \cite[Theorems 1 and 2]{barnett} gives exponential lower bounds for cyclically contiguous submatrices. The prolate limit discussed in his Remark 4, equation (1.6), already exhibits $\log\cot(\pi p/4)$ per column for retained fraction $p$. Shah and Urschel \cite[Corollary 1.2]{su} give bounds for consecutive columns and arbitrary Fourier rows, sharp in the contiguous square case. Geronimo and Liechty \cite[Proposition 2.1]{gl} describe the constrained equilibrium density for discrete orthogonal polynomials on an arc, including saturated endpoint regions. Here the lower bound must survive arbitrary projective nodes and any common change of basis. On the upper side the retained nodes need not form an arc or lie on a grid.
+
+The earlier paper \cite{noise} studies the distortion of sorted projections and real phase retrieval. Its moment-curve obstruction uses two complementary intervals and the base $1+\sqrt2$, the present $\gamma$ for $k=2$. We extend the balanced interval construction to a polygon, quantify the loss at finite row counts and treat the spectral condition number of retained tables. Theorem~\ref{th:main} does not identify the distortion of general point matching.
+
+\subsection{Proof outline}
+For a given coefficient norm we partition the projective circle into $k$ arcs. On each we construct a unit form whose values at the observed directions are small relative to the row lengths. One arc contains a consecutive block of $M$ rows. The pointwise estimate lets the Frobenius norm absorb any later diagonal scaling. The finite correction comes from putting roots on observations near the ends of shorter arcs. To use this operation for a general coefficient norm we first analyze near equality in a determinant inequality.
+
+In the middle range of the random upper bound we choose the basis from the full sample. A smoothed counting function determines weights for orthogonalizing the columns. A finer smoothing guides the ranks used for interpolation. For any surviving set we use a median to decide whether to shift the interpolation interval and leave extra space at several distance scales. These ranks and intervals are proof devices only. The same output matrix works for all sets.
+
+\section{Balancing the projective arcs}\label{sec:polygon}
+Fix any positive definite inner product on $\V_D$, with norm $\norm{\cdot}_*$. Set
+\[
+ R(x)=\sup_{\norm f_*=1}|f(x)|,\qquad
+ R(x)^2=\sum_{j=0}^D f_j(x)^2
+\]
+for any orthonormal basis in this inner product. This quantity is positive off the origin. In particular a specified basis can be made orthonormal, with $R(e_\theta)$ then the unscaled row length. Throughout the lower bound, constants in $O(\cdot)$ and $\lesssim$ depend only on $k$ unless indicated. Numbered constants are local to each argument.
+
+\begin{lemma}\label{le:edge}
+For independent $b,p\in\R^2$ put $z(t)=b+tp$. Let $\E_t$ denote averaging at $t=(1+\cos\phi)/2$ with $\phi$ uniform on $[0,2\pi]$. Define
+\[
+      G=\log4+D^{-1}\E_t\log\frac{R(z(t))}{R(p)}.
+\]
+There is a real form $Q\in\V_D$ with $|Q(z(t))|\le R(z(t))$ for $0\le t\le1$ and $Q(p)/R(p)=\cosh(DG)$.
+\end{lemma}
+\begin{proof}
+The square of $W(t)=R(b+tp)$ is a positive polynomial of degree $2D$ with leading coefficient $R(p)^2$. Substitute $t=(2+\zeta+\zeta^{-1})/4$. On the unit circle the resulting Laurent polynomial is $|H(\zeta)|^2$ for a real polynomial $H=\sum_{j=0}^{2D}h_j\zeta^j$ with all roots outside the circle and $h_0>0$. Indeed the roots occur in conjugate and reciprocal pairs with none on the circle. Take the outer roots and adjust the positive scale. Comparing extreme Laurent coefficients and taking logarithmic means gives
+\[
+ h_0h_{2D}=4^{-2D}R(p)^2,\qquad \log h_0=\E_t\log W(t).
+\]
+For the second identity each outer root contributes zero to the mean of $\log|1-\zeta/\zeta_0|$. The real part of $\zeta^{-D}H(\zeta)$ is $\sum_j h_j T_{|j-D|}(2t-1)$, where $T_j$ denotes the Chebyshev polynomial. It is bounded in modulus by $W$ and has leading coefficient $2^{2D-1}(h_0+h_{2D})$. Homogenize in the basis $b,p$. The leading coefficient equals $Q(p)$, giving the formula.
+\end{proof}
+
+Take $k$ vectors in increasing order of angle in a half-open semicircle, with distinct projective directions. Extend by $x_{i+k}=-x_i$. Define
+\[\begin{gathered}
+ v_l=\sin(\pi l/k),\quad \pi_l=2v_l^2/k,\qquad
+ V(x)=\prod_{l=1}^{k-1}\left(\prod_{i=1}^k\det(x_i,x_{i+l})\right)^{\pi_l},
+\\ H(x)=\tfrac12\log V(x)-D^{-1}\sum_i\log R(x_i).
+\end{gathered}\]
+The weights $\pi_l$ sum to one. Since $V$ is homogeneous of degree two in each vector, $H$ is unchanged under individual positive scalings. Moving the semicircle cut cyclically shifts the extended tuple, leaving $V$ and $H$ unchanged. Choose directions $a_i$ maximizing $V$ subject to $R(a_i)=1$. The level surface is compact and collisions of directions give zero in the closure, so this maximum is positive and attained by strictly ordered directions.
+
+\begin{lemma}\label{le:balance}
+There are positive scale factors $r_i$ of sum one such that, with $p_i=r_i a_i$ extended by the same sign convention,
+\[
+ b_i=-\tfrac12\sum_{j=i}^{i+k-1}p_j,\qquad z_i(t)=b_i+tp_i,
+\]
+the $k$ edges have a common value $G$ from Lemma~\ref{le:edge}. Their projective images partition $\T$ up to common endpoints.
+\end{lemma}
+\begin{proof}
+We have $b_{i+1}=b_i+p_i$, $b_{i+k}=-b_i$. Splitting the sum at $i+l$ gives
+\begin{equation}\label{eq:det}
+ \det(b_i,b_{i+l})=\tfrac12\sum_{u=0}^{l-1}\sum_{v=l}^{k-1}
+                    \det(p_{i+u},p_{i+v})>0,\qquad 1\le l<k
+\end{equation}
+for positive scale factors. Here $R(p_i)=r_i^D$. In particular each edge turns forward and the lifted vertices run in order from $b_1$ to $-b_1$. This follows by placing the intermediate vertices in the open positive half-plane from $b_1$ and using the pairwise signs there.
+
+On the closed simplex put $L_i=\exp(D^{-1}\E_t\log R(z_i(t)))$. When $r_i=0$, the sum defining $b_i$ is nonzero by taking determinants with $a_i$. When $0<r_i<1$ the segment avoids zero by the same determinant test. At $r_i=1$ only its midpoint vanishes. Near this simplex vertex projection along $a_i$ gives $|z_i(t)|\ge c|t-t_0|$ with $t_0\to1/2$. The arcsine density is bounded there, so the integral of the negative logarithmic singularity over a midpoint neighborhood of radius $d$ is uniformly $O(d|\log d|)$ as the vertex is approached. Here one can use the positive minimum and finite maximum of $R$ on the unit circle, with constants allowed to depend on the norm. Thus $L_i$ are continuous and positive. Brouwer's theorem applied to $(L_i/\sum_j L_j)_i$ gives an interior fixed point. There $G_i=\log(4L_i/r_i)$ is common.
+\end{proof}
+
+\begin{proposition}\label{pr:polygon}
+For the balanced edges, $G\ge\log\gamma$. If $\epsilon=G-\log\gamma$ is sufficiently small, an orientation-preserving linear change of coordinates makes
+\begin{equation}\label{eq:close}
+        p_i=e_{(i-1)\pi/k}+O(\sqrt\epsilon)\qquad(1\le i\le k).
+\end{equation}
+The inner product is transported by the corresponding substitution in the forms.
+\end{proposition}
+\begin{proof}
+For $1\le l<k$ let $A_l,B_l,C_l$ denote the geometric mean over $i$ of $\det(x_i,x_{i+l})$ for $x=p,b,z(t)$ respectively. Use zero boundary entries at $0,k$. Write
+\[
+ K_{lj}=\frac{\min(l,j)(k-\max(l,j))}{k},\qquad
+ \eta=t(1-t),\qquad \lambda=(4\sin^2\alpha)^{-1}.
+\]
+The geometric mean is superadditive on nonnegative vectors, by H\"older's inequality. Thus \eqref{eq:det} gives $B\ge KA$. Indeed the number of terms of gap $j$ is $\min(l,j,k-l,k-j)=K_{lj}+K_{l,k-j}$ and $A_j=A_{k-j}$. Expanding $z_i=(1-t)b_i+t b_{i+1}$ shows all required determinants are positive and
+\[
+ C\ge L B\ge (K-\eta I)A,\qquad
+ (LB)_l=(1-2\eta)B_l+\eta(B_{l-1}+B_{l+1}).
+\]
+Here $K$ inverts the Dirichlet difference matrix with diagonal two and adjacent entries $-1$, as verified by differencing its columns. Thus $LK=K-\eta I$ and $Kv=\lambda v$.
+
+The matrix $P_{lj}=(K-\eta I)_{lj}v_j/((\lambda-\eta)v_l)$ is stochastic and reversible with stationary weights $\pi_l$. All entries are bounded below by a positive constant since $K_{ll}\ge1/2$ and $\eta\le1/4$. Jensen's inequality for $\log$ applied to the row averages of $A_j/v_j$ gives
+\begin{equation}\label{eq:kernel}
+ \frac1k\log\frac{V(z(t))}{V(p)}
+   =\sum_l\pi_l\log(C_l/A_l)\ge\log(\lambda-\eta).
+\end{equation}
+By maximality of $H(p)$ and \eqref{eq:kernel} we have $E_t,B_t^*\ge0$ for
+\[
+ E_t=H(p)-H(z(t)),\qquad
+ B_t^*=\frac1{2k}\log\frac{V(z(t))}{V(p)(\lambda-\eta)^k}.
+\]
+Averaging the common edge value over $i$ yields
+\begin{equation}\label{eq:gaps}
+ G=\log4+\tfrac12\E_t\log(\lambda-\eta)+\E_t(E_t/k+B_t^*)
+   =\log\gamma+\E_t(E_t/k+B_t^*).
+\end{equation}
+For the last identity use $4\eta=\sin^2\phi$ and
+$1-\sin^2\alpha\sin^2\phi=|(1+\cos\alpha)/2+(1-\cos\alpha)e^{2\ii\phi}/2|^2$
+and average the logarithm.
+
+For $k=2$ send the two vectors to the coordinate axes. Otherwise take $t\in[1/4,3/4]$ with $B_t^*=O(\epsilon)$, and rescale all $p_i$ so $A_1=v_1$. Put $y_j=\log(A_j/v_j)$. Twice $B_t^*$ equals
+\[
+ \sum_l\pi_l\left(\log\frac{C_l}{((K-\eta I)A)_l}
+       +\log\sum_j P_{lj}e^{y_j}-\sum_j P_{lj}y_j\right).
+\]
+Both summands in each row are nonnegative. For probability weights bounded below, a Jensen gap $\log\sum q_j e^{y_j}-\sum q_j y_j\le u\le1$ implies $\osc y=O(\sqrt u)$. Subtract the mean. Each entry is then bounded above by $1+\log(1/\min q_j)$ and below by the mean condition. Use $e^x\ge1+x+c x^2$ on that bounded interval.
+
+It follows that $A_l=v_l+O(\sqrt\epsilon)$ and $C_l-((K-\eta I)A)_l=O(\epsilon)$. Since $L$ has nonnegative entries and diagonal at least $1/2$, $B_l-(KA)_l=O(\epsilon)$. Write $d_{il}=\det(p_i,p_{i+l})$, $q_l=A_l/\sum_j A_j$ and $Y_{il}=\log(d_{il}/A_l)$. The column means of $Y$ vanish. By \eqref{eq:det} at gap one,
+\[
+ \frac1k\sum_i\left(\log\sum_l q_l e^{Y_{il}}-\sum_l q_l Y_{il}\right)
+             =\log\frac{B_1}{(KA)_1}=O(\epsilon).
+\]
+Thus each row has oscillation $O(\sqrt\epsilon)$. Any two rows have a common entry by $Y_{il}=Y_{i+l,k-l}$, so the column means imply all entries are $O(\sqrt\epsilon)$. Consequently $d_{il}=v_l+O(\sqrt\epsilon)$. Send $p_1,p_2$ to the first two model vectors. The new determinant scale is $1+O(\sqrt\epsilon)$, and the determinants with those two vectors determine every other vector. This gives \eqref{eq:close}. Transporting the norm preserves evaluation ratios and adds a constant independent of the tuple to $H$.
+\end{proof}
+
+\section{A logarithmic potential on an interval}\label{sec:potential}
+We record estimates used on both sides of the theorem. For an interval $J=[a-b,a+b]$ let $\sigma_J$ be the law of $a+b\cos\phi$ for uniform $\phi\in[0,2\pi]$. Here $b$ stays bounded above and away from zero and $|a|$ is bounded. Write $\avg{\cdot}$ for the uniform $\phi$ average.
+
+\begin{lemma}\label{le:potential}
+For $z\notin J$ write $z=a+b(u+u^{-1})/2$ with $|u|<1$, and $g_J(z)=-\log|u|$. There is a probability measure $\nu_z$ on $J$ such that
+\begin{equation}\label{eq:poisson}
+       \int\log|x-y|\dd\nu_z(y)=\log|x-z|-g_J(z)\qquad (x\in J).
+\end{equation}
+Its density relative to $\sigma_J$ for $z=\ii$ is bounded above and below by positive constants. For a real point $e$ outside $J$ at small distance $d$, we have $g_J(e)\lesssim\sqrt d$ and $\nu_e\lesssim d^{-1/2}\sigma_J$.
+
+For smooth even $2\pi$-periodic $f$ let $\Lambda$ multiply the $n$th cosine coefficient by $n$. The pushforward $\tau_f$ of $-\Lambda f(\phi)\dd\phi/(2\pi)$ under $a+b\cos\phi$ has mass zero and satisfies
+\begin{equation}\label{eq:signed}
+ \int\log|a+b\cos\psi-y|\dd\tau_f(y)=f(\psi)-\avg f.
+\end{equation}
+If $\norm f_\infty\le C r$ and $f''\ge-C$, $0<r<1$, then $\Lambda f\le C'\sqrt r$. A two-sided second derivative bound gives the same estimate in absolute value.
+\end{lemma}
+\begin{proof}
+For $\nu_z$ push forward the Poisson density $(1-|u|^2)/|e^{\ii\phi}-u|^2$ relative to uniform angle. At $x=a+b\cos\psi$ the logarithmic kernel is
+\[
+ \log(b/2)+\log|e^{\ii\phi}-e^{\ii\psi}|+
+                \log|e^{\ii\phi}-e^{-\ii\psi}|.
+\]
+Poisson averaging replaces $e^{\ii\phi}$ by $u$ in the two logarithms, giving \eqref{eq:poisson}. Equivalently the kernel is $\log(b/2)-2\sum_{n\ge1}\cos(n\psi)\cos(n\phi)/n$, which gives \eqref{eq:signed}. These computations follow first with radial factors $r_0^n$ and then as $r_0\uparrow1$. The logarithms are dominated by a constant plus absolute logarithms of angular distances to the singularities for $r_0\ge1/2$, also at the endpoints. For $\ii$ the parameter stays in a compact subdisk. For real exterior $e$,
+$g_J(e)=\operatorname{arcosh}(1+d/b)\asymp\sqrt d$ and the Poisson density is at most $(1+|u|)/(1-|u|)$.
+
+Finally,
+\[
+ \Lambda f(\phi)=\int_{-\pi}^{\pi}
+ \frac{2f(\phi)-f(\phi+t)-f(\phi-t)}{2(1-\cos t)}\,\frac{dt}{2\pi}.
+\]
+On a cosine mode the multiplier is the integral of the squared modulus of a geometric sum of length $n$, hence $n$. Smoothness permits termwise calculation. For $|t|\le\sqrt r$ bound the numerator above by $Ct^2$ and elsewhere by $4Cr$. Apply the same argument to $-f$ when permitted.
+\end{proof}
+
+Two further facts will be useful. If the endpoints of $J$ are $\tan(c\pm\beta)$ with $|c|+\beta<\pi/2$, the sum of the distances of $\ii$ to the endpoints gives
+\begin{equation}\label{eq:focus}
+ \cosh g_J(\ii)=
+ \frac{\sec(c+\beta)+\sec(c-\beta)}{\tan(c+\beta)-\tan(c-\beta)}
+ =\frac{\cos c}{\sin\beta}.
+\end{equation}
+Indeed the distances in the $u$ parametrization are $b|u\pm1|^2/(2|u|)$. In particular $g_J(\ii)=\log\cot(\beta/2)$ at $c=0$.
+
+\begin{lemma}[Rounding a measure]\label{le:round}
+Suppose a positive measure $\mu$ on $J$ has mass $l/N$, $1\le l\le N$, and gives each interval of length $t$ mass at most $Ct^\xi$ for a fixed $\xi>0$. Choose one median $x_i$ of each successive mass $1/N$. With $\log 0=-\infty$, uniformly for $x\in J$,
+\[
+  \sum_{i=1}^l\log|x-x_i|\le N\int\log|x-y|\dd\mu(y)+O(\log(N+1)).
+\]
+At $x=x_j$, omitting $i=j$ gives equality up to an error of that order.
+\end{lemma}
+\begin{proof}
+The cumulative discrepancy of the counting measure from $N\mu$ is at most one. Truncate the logarithm from below at $\log t_0$ with $t_0=cN^{-1/\xi}$. The truncated kernel has variation $O(\log(N+1))$, so integration by parts gives that error. In the continuous integral the removed part costs at most $CN\int_0^{t_0}(2t)^\xi\dd t/t=O(1)$. In the sum truncation only increases the value. Neighboring medians are at least $(CN)^{-1/\xi}$ apart by the intervening mass, so for small $c$ at a median only its own term was truncated. Dropping it costs $O(\log(N+1))$.
+\end{proof}
+
+\section{The finite-row penalty}\label{sec:finite}
+Lemma~\ref{le:edge} already supplies a unit form on each balanced arc with $|Q(w)|/R(w)\le1/\cosh(DG)$ after normalization, since $\norm Q_*\ge |Q(p)|/R(p)$. This holds throughout the arc. To gain a further exponential factor from discreteness we must treat near equality in Proposition~\ref{pr:polygon}.
+
+\subsection{A smooth minorant of the evaluation norm}
+Work in the coordinates of \eqref{eq:close}. An invertible change acts on directions by a projective homeomorphism, preserving cyclic blocks. Normalize the inner product by a scalar so that
+\[
+               v(x)=D^{-1}\log R(e_x),\qquad \min v=0.
+\]
+Here $v$ is a function of an angle, distinct from the sine vector in Section~\ref{sec:polygon}. Integrals over $\T$ use $dx/\pi$.
+
+\begin{lemma}\label{le:smooth}
+Suppose $\epsilon\le r^2$ with $r>0$ sufficiently small. There are a smooth periodic $h\le v$ and a constant $A_0$ such that
+\begin{align}
+ \int(v-h)&\lesssim r^2,\quad
+ \norm h_\infty+\int |h'|\lesssim r,\quad
+ h''\ge-C,\quad \norm{h'}_\infty\lesssim\sqrt r,\label{eq:minor}\\
+ \int_\T\left|\sum_{j=0}^{k-1}h(x+j\pi/k)-A_0\right|\frac{dx}{\pi}
+       &\lesssim r^2.\label{eq:compensate}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $x=\arg z_i(t)$ write $E(x)=E_t$ from \eqref{eq:gaps}, choosing an incident edge at endpoints. The edges are uniformly within $O(r)$ of the model from unit equally spaced $p_i$. Model points at any fixed $t$ differ by rotations of $\pi/k$. Their lengths and angular speeds $\det(b_i,p_i)/|z_i(t)|^2$ are bounded above and away from zero, also after perturbation. The arcsine density has a positive lower bound, so $\int E\lesssim r^2$.
+
+On tuples of unit vectors write $F=\tfrac12\log V$. At regular directions its first angular derivatives vanish by cancellation of the cotangents at gaps $l,k-l$. In a fixed neighborhood the second derivatives are bounded. Change just direction $i$ by $u$ in the tuple $z(t)$, preserving lengths. The new $H$ is at most $H(p)$, whence for $|u|$ small
+\begin{equation}\label{eq:angle}
+       v(x)-v(x+u)\le E(x)+C(r|u|+u^2).
+\end{equation}
+From a point at positive angular displacement $x$ from a minimum, walk back in steps of length $r$ with a final shorter step. Sum \eqref{eq:angle} and integrate over starting points. Each step number contributes at most $\int E$ by translation, and there are $O(1/r)$ steps. Thus $\int v\lesssim r$.
+
+Let $F_0$ be the regular value and $A_0=F_0-H(p)$. Taylor expansion on unit vectors gives
+\begin{equation}\label{eq:sumv}
+ \sum_i v(\arg z_i(t))=A_0+E_t+O(r^2).
+\end{equation}
+Integrating in uniform $t$ gives $A_0=O(r)$, and nonnegativity gives $v(x)-E(x)\le Cr$. For a sufficiently large constant $C_1$ take
+\[
+ h_0(y)=\sup_{x\in\T}
+     \{v(x)-E(x)-C_1r^2-C_1\sin^2(x-y)\}.
+\]
+For nearby directions use \eqref{eq:angle} and $r|u|\le(r^2+u^2)/2$. For the rest use $v-E\le Cr$ and $v\ge0$. Thus $h_0\le v$ and evaluating at $x=y$ gives $\int(v-h_0)\lesssim r^2$. This supremum is uniformly Lipschitz and has second derivative bounded below in distributions, since adding a fixed positive quadratic makes each function in the supremum convex on the line. Smooth by convolution with a nonnegative probability kernel supported in $[-r^2,r^2]$, then subtract the Lipschitz bound times $r^2$. The resulting $h$ retains the integral estimate and lower second derivative bound.
+
+Apply \eqref{eq:angle} in both directions at distance $r$ to get $\int|v(x+r)-v(x)|\lesssim r^2$, also true for $h$ by the integral estimate. Using $h(x\pm r)\ge h(x)\pm rh'(x)-Cr^2$ gives $\int|h'|\lesssim r$. Together with $\int |h|\lesssim r$ this bounds $\norm h_\infty$. The same one-sided Taylor estimates at distance $\sqrt r$ bound $\norm{h'}_\infty$.
+
+Finally replace $v$ by $h$ in \eqref{eq:sumv}, with integrated absolute error $O(r^2)$ in uniform $t$. Move each angle to the model angle, a displacement at most $Cr$. The error is bounded by integrating $|h'|$ within $Cr$ of that angle. Integrating in $t$ costs at most $Cr\int |h'|$ by the speed bounds. The first model angle traverses a full period of the sum in \eqref{eq:compensate}. The integral of $E_t$ in uniform $t$ is $O(r^2)$, proving the claim.
+\end{proof}
+
+\subsection{Moving endpoints while keeping the test axes fixed}
+For $i=0,\ldots,k-1$ start with centers $c_i=x+2i\alpha$ and axes $a_i=c_i+\pi/2$, with $x$ uniform on $\T$. Define
+\[
+ T_i=\avg{h(c_i+\arctan(\tan\alpha\cos\phi))}-h(a_i),
+ \qquad \bar T=k^{-1}\sum_i T_i .
+\]
+Lemma~\ref{le:smooth} gives $|T_i|\lesssim r$, $|T_i'|\lesssim\sqrt r$ and $\E_x|\bar T|\lesssim r^2$. Indeed in the last average the two translated sums each differ in mean absolute value from the same constant by $O(r^2)$.
+
+Starting at $x-\alpha$, give successive arcs half-widths $\alpha+u_i$ where
+\[
+ u_i=\sin\alpha\,(T_i-\bar T),\qquad b_i=2\sum_{j<i}u_j+u_i .
+\]
+The arcs partition $\T$, with centers $c_i+b_i$. The shifts are $O(r)$ and derivatives of all endpoints in $x$ lie in $[1/2,2]$. Shorten each arc at each end by $\delta>0$ small. In the coordinate $\xi=\tan(\theta-c_i)$ write $J_i=[a-b,a+b]$ for the resulting inner interval, with endpoints $\tan(b_i\pm(\alpha+u_i-\delta))$. By \eqref{eq:focus},
+\[
+ g_{J_i}(\ii)=\log\gamma+(\delta-u_i)/\sin\alpha+O(r^2+\delta^2).
+\]
+The center derivative at zero vanishes, and the derivative of $\log\cot(\alpha/2)$ is $-1/\sin\alpha$.
+
+Write $f_i(\phi)=h(c_i+\arctan(a+b\cos\phi))$, using the interval parameters for this $i$. Then
+\[
+ \E_x\left|\avg{f_i}-h(a_i)-T_i\right|\lesssim r(r+\delta).
+\]
+Indeed for each $\phi$ the angular shift is $O(r+\delta)$, so integrate the variation of $h$ on that neighborhood as in Lemma~\ref{le:smooth}. Also $\E_x(v(a_i)-h(a_i))\lesssim r^2$ because the axes have not moved with the endpoints. Thus for
+\[
+ W=|\bar T|+\sum_i\bigl(|\avg{f_i}-h(a_i)-T_i|+v(a_i)-h(a_i)\bigr)
+\]
+we have $\E_x W\lesssim r^2+\delta^2$ and simultaneously
+\begin{equation}\label{eq:widths}
+ g_{J_i}(\ii)+\avg{f_i}-v(a_i)
+    \ge\log\gamma+\delta/\sin\alpha-C(r^2+\delta^2)-W .
+\end{equation}
+
+\subsection{Placing exterior roots}
+\begin{proof}[Proof of \eqref{eq:lower}]
+Put $\delta=c_0(D/m)^2$ and $r^2=c_1\delta$ with small positive constants. If $\epsilon>r^2$ the balanced edges already give the required pointwise gain by $\cosh(DG)\ge e^{DG}/2$. Assume $\epsilon\le r^2$ and use the moved arcs.
+
+Call each sample in the removed ends of an arc an exterior point, with multiplicity. Let $d_e$ be its angular distance to the nearer inner endpoint. Over all arcs set $Z=D^{-1}\sum_e d_e^{-1/2}$. Each lifted endpoint advances by $\pi$ per period at speed at least $1/2$. Consequently
+\[
+     \E_x Z\lesssim (m/D)\int_0^\delta t^{-1/2}\dd t\lesssim\sqrt{c_0}.
+\]
+By Markov's inequality applied at four times each mean we can choose one rotation with $Z\lesssim\sqrt{c_0}$ and $W\lesssim r^2+\delta^2$, avoiding all endpoint coincidences.
+
+Work on one interval $J=J_i$ and write $e$ also for the tangent coordinate of an exterior point. The coordinate change is uniformly bi-Lipschitz there. The function $f_i$ satisfies $\norm{f_i}_\infty\lesssim r$, $\norm{f_i'}_\infty\lesssim\sqrt r$ and $f_i''\ge-C$ by the chain rule. Use
+\[
+              \omega=\nu_{\ii}+\tau_{f_i}-D^{-1}\sum_{e}\nu_e ,
+\]
+where the sum now uses this arc alone. Relative to $\sigma_J$ the signed correction has density bounded below by $-C\sqrt r$ by Lemma~\ref{le:potential}, and $L^2$ norm at most $C\sqrt r$ by Parseval, since $\norm{\Lambda f_i}_2=\norm{f_i'}_2$. The exterior subtraction costs at most $CZ$ in density. For $c_0$ small, $\omega$ therefore has density bounded below by a positive constant and bounded in $L^2$. Moreover
+\[
+ D^{-1}\sum_e g_J(e)\le C\delta Z\le\delta/4 .
+\]
+If there are $l$ exterior points, the mass is $1-l/D>0$. Every interval of length $t$ has mass $O(t^{1/4})$ by Cauchy--Schwarz and the arcsine bound $O(\sqrt t)$.
+
+Form a monic polynomial $P$ of degree $D$ with the $l$ exterior roots and the $D-l$ medians of successive $\omega$-mass $1/D$. By Lemmas~\ref{le:potential} and~\ref{le:round}, for $\xi\in J$ and $\theta=c_i+\arctan\xi$,
+\[
+ \frac1D\log\frac{|P(\xi)|}{(1+\xi^2)^{D/2}}
+ \le -g_J(\ii)+D^{-1}\sum_e g_J(e)
+                  +h(\theta)-\avg{f_i}+O(\ell/D).
+\]
+The exterior root logarithms cancel the potentials of the subtracted measures, and $\log|\xi-\ii|$ cancels the homogenizing denominator. The form $\cos^D(\theta-c_i)P(\tan(\theta-c_i))$ has absolute value one at the axis $a_i$ by continuity, so its norm is at least $\exp(-Dv(a_i))$. Divide by its norm. Using $h\le v$ and \eqref{eq:widths}, the resulting unit form $Q_i$ satisfies, on every sampled row of its arc including exterior zeros,
+\[
+ \log\frac{|Q_i(\theta)|}{R(e_\theta)}
+ \le -D\bigl(\log\gamma+\delta/\sin\alpha-\delta/4-C(r^2+\delta^2)\bigr)+C\ell.
+\]
+Take $c_0$ sufficiently small and then $c_1$ small so the last loss inside parentheses is at most $\delta/4$. Together with the large-$\epsilon$ case this gives a partition with
+\begin{equation}\label{eq:point}
+ |Q_i(\theta)|/R(e_\theta)
+     \le \eta_*:=\exp(-D\log\gamma-cD^3/m^2+C\ell)
+\end{equation}
+at all corresponding samples. In the balanced case assign endpoint ties as a group to either incident arc. Transport back to the original directions and norm. The ratio is unchanged by consistent substitution and by common rescaling of the norm after renormalizing the forms.
+
+Take the norm in which the specified basis is orthonormal. Some arc contains at least $M$ samples. Select $M$ consecutive ones in that arc, before deciding any row weights. For their scaled matrix $B$ and the unit coefficient vector $u$ of the corresponding form, \eqref{eq:point} gives
+\[
+ \sigma_{\min}(B)\le\norm{Bu}_2\le\eta_*\norm B_F,\qquad
+ \sigma_{\max}(B)\ge\norm B_F/\sqrt{D+1}.
+\]
+Rank loss already gives infinity. Otherwise cancel the Frobenius norm and take the extrema in the specified order. The block may depend on the common basis. It works for every subsequent diagonal scaling.
+\end{proof}
+
+\section{Preparing one random table}\label{sec:random}
+We prove \eqref{eq:upper}. Constants may now depend on $k,s$. We first treat
+\begin{equation}\label{eq:middle}
+                         L_0D\le m\le D^5
+\end{equation}
+for a sufficiently large fixed $L_0$ and all sufficiently large $D$. The other ranges are in Section~\ref{sec:ends}. Set
+\[
+ h=\pi/m,\quad \rho=\sqrt{\ell/m},\quad
+ G(x)=h\,\#\{j:0\le\theta_j<x\}-x\quad(0\le x\le\pi)
+\]
+and extend $G$ periodically. The letters $G,h$ hereafter concern the sample. Work off the null event of repeated directions or an observation at zero.
+
+\subsection{Two bounds uniform over the sample}
+With probability at least $1-D^{-s}$ we have, for every circular interval $I$,
+\begin{equation}\label{eq:bern}
+             \big|h\,\#I-|I|\big|\le C(\rho\sqrt{|I|}+\rho^2)
+\end{equation}
+where $\#I$ counts observations and $|I|$ is length. Also for every sample $\theta_j$, with $b=B_1\ell$ for a fixed sufficiently large constant $B_1$,
+\begin{equation}\label{eq:near}
+       \sum_{i\ne j}\log^+\frac{2bh}{\dist_\T(\theta_i,\theta_j)}\le C_{B_1}\ell .
+\end{equation}
+For \eqref{eq:bern} apply the binomial Bernstein bound to all endpoint pairs on an $m^2$-point grid. A deviation $C(\sqrt{m|I|\ell}+\ell)$ in count has probability at most $2\exp(-c C\ell)$ for $C\ge1$ after adjusting constants. Take a union bound and sandwich general intervals between grid intervals of length difference $O(m^{-2})$. For \eqref{eq:near} condition on $\theta_j$. The exponential moment at $1/2$ of each summand is at most $1+Cbh$, by integrating $(2bh/x)^{1/2}$ up to $2bh$. Independence gives a bound $\exp(Cb)$ for the product. Markov's inequality and a union bound over at most $D^5$ anchors give the assertion. Allocate half the failure budget to each bound, choosing $B_1$ after the first estimate. No event here is indexed by erased sets.
+
+\subsection{Smoothing and the choice of basis}
+Let $\varphi_t$ be a smooth nonnegative kernel of integral one supported on $[-t,t]$, obtained by dilation of a fixed kernel and periodization. For $t\ge\rho^2$ small and $g_t=G*\varphi_t$, \eqref{eq:bern} gives
+\begin{equation}\label{eq:smoothing}
+ \norm{g_t-G}_\infty\lesssim\rho\sqrt t,\quad
+ \norm{g_t}_\infty\lesssim\rho,\quad
+ \norm{g_t^{(j)}}_\infty\lesssim\rho t^{1/2-j}\quad(j=1,2).
+\end{equation}
+For the derivative estimates subtract $G$ at the center before integration, since the kernel derivatives have integral zero.
+
+Use the coarse scale $t=B_0\rho^{2/3}$ and write
+\[
+ g=g_t,\qquad \sigma=\rho\sqrt t,\qquad \varepsilon=\rho/\sqrt t .
+\]
+Here $B_0$ is fixed sufficiently large, so $\norm{g''}_\infty\lesssim B_0^{-3/2}$ and $\varepsilon^2=O(\sigma)$. Define
+\begin{align}
+ L(a)&=\frac{g(a+\pi/2+\alpha)-g(a+\pi/2-\alpha)}{2\sin\alpha},
+       \label{eq:field}\\
+ Pw(a)&=\avg{w(a+\pi/2+\arctan(\tan\alpha\cos\phi))},\qquad
+ w=-\sum_{j\ge0}P^j L .\nonumber
+\end{align}
+The averaging operator is convolution by a probability density bounded below on an interval of positive length. A fixed power of it has density bounded below on the entire circle. Indeed, convolve a constant multiple of a shorter interval indicator enough times that the interior of the sum interval exceeds one period. The convolution is continuous and positive in that interior. After periodization it has positive minimum. This power contains a fixed positive fraction of uniform averaging and therefore contracts the uniform norm on mean-zero functions. Since $L$ has mean zero, the series converges uniformly, as do its differentiated series. In particular
+\begin{equation}\label{eq:cancel}
+ w-Pw=-L,\qquad \norm w_\infty\lesssim\rho,\quad
+ \norm{w'}_\infty\lesssim\varepsilon,\quad \norm{w''}_\infty<1
+\end{equation}
+by first taking $B_0$ sufficiently large.
+
+Consider the weighted interpolation constant
+\[
+ K_w=\max_{I\in\mathcal I}\sup_{0\ne f\in\V_D}
+ \frac{\max_{a\in\T}e^{Dw(a)}|f(a)|}
+      {\max_{j\in I}e^{Dw(\theta_j)}|f(\theta_j)|}.
+\]
+Choose a basis making the columns of $B=\diag(e^{Dw(\theta_j)})A$ orthonormal. The full table has rank $D+1$ since a nonzero form has at most $D$ projective zeros. For a unit coefficient vector the weighted sample norm is one. Hence every $B_I$ has largest singular value at most one and smallest at least $1/(\sqrt m K_w)$.
+
+For each sample angle $a$ the form $\cos^D(y-a+\arctan w'(a))$ has weighted modulus maximized at $a$. Over a period between its zeros, the logarithm divided by $D$ has zero derivative there and strictly negative second derivative by \eqref{eq:cancel}. For its coefficient vector $u$ this gives $\norm u_2=\norm{Bu}_2\le\sqrt m\,|(Bu)_j|$ at $a=\theta_j$. Thus each row length of $B$ lies in $[1/\sqrt m,1]$. Normalization leaves exactly $U(A)$ as the positive weights cancel. We have
+\begin{equation}\label{eq:white}
+                 \max_I\cond(U(A)_I)\le m K_w .
+\end{equation}
+The basis still depends on the weights. This step does not assert the same estimate for basis change without row normalization.
+
+\subsection{A finer coordinate for selecting ranks}
+Use a second scale only to prove a bound on $K_w$. Put
+\[
+ \tau=\max(\rho^{5/6},D^{-2}\ell^2),\qquad
+ \sigma_f=\rho\sqrt\tau,\quad \varepsilon_f=\rho/\sqrt\tau,\quad
+ J_f=\rho/\tau^{3/2},\qquad F(y)=y+g_\tau(y).
+\]
+Uniformly in \eqref{eq:middle} we have
+\begin{equation}\label{eq:scales}
+ D\sqrt\tau\ge\ell,\quad \sigma_f\ell^2=o(\sigma),\quad
+ \varepsilon_f\ell=o(1),\quad J_f=o(D),\quad
+                  \sqrt{J_f\varepsilon_f}=o(1).
+\end{equation}
+Indeed $\sqrt{\tau/t}\lesssim \rho^{1/12}+D^{-1}\ell\rho^{-1/3}$, which decays by a power of $D$ up to logarithms since $m\le D^5$. Also $\varepsilon_f\le\rho^{7/12}$, $J_f\le\rho^{-1/4}$ and $\rho/\tau\le\rho^{1/6}$. We will not require a constant bound on $J_f$.
+
+Fix an evaluation angle $a$ and cut the circle at $F(a)$. Write
+\[
+ T(y)=F^{-1}(F(a)+y)-a .
+\]
+By \eqref{eq:smoothing} the lift $F$ is increasing. We have $T(0)=0$, $T(\pi)=\pi$ and uniformly on the real line
+\begin{equation}\label{eq:inverse}
+ T(y)=y+O(\rho),\qquad T'=1+O(\varepsilon_f),\qquad T''=O(J_f).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:coarse}
+ T(y)=y+g(a)-g(a+y)+O(\sigma+\rho\varepsilon).
+\end{equation}
+To see this, use $T(y)=y+g_\tau(a)-g_\tau(a+T(y))$, replace $g_\tau$ by $g$ at cost $O(\sigma)$ and then use the coarse derivative. This order of the two replacements will preserve the quadratic accuracy needed below.
+
+For a retained set, order the values $(F(\theta_i)-F(a))\bmod\pi$ as $0<u(1)<\cdots<u(M)<\pi$. We may assume $a$ is not retained, since otherwise evaluation there is already controlled. For rank difference $n$ the distance in these coordinates is at least
+\begin{equation}\label{eq:spacing}
+       hn-C\sigma_f,\qquad
+       \text{and at least }hn-Ch\sqrt{n\ell}\quad(n\ge b/2).
+\end{equation}
+Indeed the half-open interval contains at least $n$ observations of the whole table. Its count times $h$ differs from its $F$ length by at most $2\norm{G-g_\tau}_\infty$. For original length $d\le\tau$, \eqref{eq:bern} and $\varepsilon_f d\le\rho\sqrt d$ also bound the discrepancy by $C(\rho\sqrt d+\rho^2)$. For $d>\tau$ the first estimate gives this bound as well. If the $F$ length is below $hn$ then $d\le2hn$, yielding the second estimate. The near-neighbor bound \eqref{eq:near} holds in $F$ coordinates with $bh$ in place of $2bh$ since $F'\ge1/2$.
+
+\section{The reference interpolation interval}\label{sec:reference}
+Let $u_*=u(\lceil M/2\rceil)$ and choose the displacement
+\[
+ c=\begin{cases}
+        u_*-\pi/2 & |u_*-\pi/2|\le\delta_*,\\
+        0 &\text{otherwise}.
+    \end{cases}
+\]
+Take a small fixed $\delta_*>0$ to be specified later. In the $F$ coordinate relative to the cut, let $J=[a_0,a_1]$ have center $\pi/2+c$ and half-width $\alpha-\Delta$, where
+\begin{equation}\label{eq:reserve}
+            \Delta=C_*\left(\sigma_f\ell^2+D^2/m^2+\ell/m\right).
+\end{equation}
+We first work uniformly for $|c|\le\delta_0$, $0\le\Delta\le\delta_1$ with fixed small $\delta_0,\delta_1$, $\delta_1<\alpha/8$. The choices of $C_*$ and $L_0$ will keep us in this range.
+
+Let $T(J)$ have center $\pi/2+c'$ and half-width $\beta$. By \eqref{eq:coarse} and \eqref{eq:field},
+\[
+ c'=c+O(\rho),\qquad
+ \beta=\alpha-\sin\alpha\,L(a)+O(\Delta+\varepsilon|c|+\sigma).
+\]
+Here $\rho\varepsilon=O(\sigma)$. Use the tangent image $J'=[A-S,A+S]$ under $x=\tan(T(y)-\pi/2)$, and write
+\[
+ G_J=g_{J'}(\ii),\quad W(x)=w(a+\pi/2+\arctan x),\quad
+ \bar W=\avg{W(A+S\cos\phi)} .
+\]
+By \eqref{eq:focus} the dependence on $c'$ near zero has a strictly negative quadratic term uniformly for these $\beta$. At $c'=0$ the derivative in $\beta$ is $-1/\sin\beta$. Therefore
+\[
+ G_J\le \log\gamma+L(a)-c_1 c^2+O(\Delta+\varepsilon |c|+\sigma)
+\]
+for a constant $c_1>0$, using $L(a)^2=O(\rho^2)$. Also $|\bar W-Pw(a)|\lesssim\varepsilon(|c|+\rho+\Delta)$ by smooth dependence of the endpoints. Absorb the linear error by the negative quadratic and $\varepsilon^2=O(\sigma)$. By \eqref{eq:cancel},
+\begin{equation}\label{eq:green}
+              G_J+w(a)-\bar W\le\log\gamma+O(\Delta+\sigma).
+\end{equation}
+
+\begin{lemma}\label{le:anchors}
+There are $N=D+1$ ordered points $y_1<\cdots<y_N$ of $J$ such that for each anchor $j$,
+\begin{align}
+ \mathcal L_j(y)&:=
+ \sum_{i\ne j}\log\frac{\sin T(y_i)}{|\sin(T(y_i)-T(y_j))|}
+       +D[w(a)-w(a+T(y_j))]\nonumber\\
+ &\le D(G_J+w(a)-\bar W)+O(\ell),\label{eq:ideal}\\
+ \left|\sum_{i\ne j}\cot T(y_i)\right|
+ &\lesssim 1+D(|c|+\rho+\sqrt\rho).\label{eq:cot}
+\end{align}
+In every subinterval $E$ of $J$, the number of points is bounded above and below by positive constants times
+$D\int_E R(y)^{-1/2}\dd y$, up to additive constants, where $R(y)=\min(y-a_0,a_1-y)$ in this and the next section.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{le:potential} on $J'$ with $f(\phi)=-W(A+S\cos\phi)$. Its supremum is $O(\rho)$ and its second derivative is bounded. Hence $\mu=\nu_\ii+\tau_f$ is a probability with density bounded above and below relative to $\sigma_{J'}$, since the correction has density $O(\sqrt\rho)$. We have
+\[
+ \int\log|x-z|\dd\mu(z)=\tfrac12\log(1+x^2)-G_J-W(x)+\bar W .
+\]
+Take the $N$ mass medians of Lemma~\ref{le:round} and pull them back to $y_i$. The coordinate change is uniformly bi-Lipschitz, giving the counting estimates by discrepancy. Write $x_j=\tan(T(y_j)-\pi/2)$. Each sine ratio in \eqref{eq:ideal} is $\sqrt{1+x_j^2}/|x_i-x_j|$. Substitute the potential formula and the omitted-median estimate with $\xi=1/2$. Replacing $N$ by $D$ in front of the bounded potential costs $O(1)$. This proves \eqref{eq:ideal}. Finally $\cot T(y_i)=-x_i$. The $\nu_\ii$ mean of $x$ vanishes for a centered interval and varies smoothly with the endpoints by the Poisson formula, hence is $O(|c|+\rho)$ here. The correction contributes $O(\sqrt\rho)$ and rounding costs $O(1)$ in the sum.
+\end{proof}
+
+\section{Selecting actual rows}\label{sec:ranks}
+We transfer the bound for the reference positions $y_i$ to observed positions $u_i=u(n_i)$ at selected ranks. A displacement of an anchor can affect all $D$ of its interpolation factors. The choice below creates two sources of extra spacing, one near an endpoint and one across the median.
+
+\subsection{Leaving room for short gaps}
+By Lemma~\ref{le:anchors} the count within distance $d$ of $y_j$ is $O(1+D\sqrt d)$, and is $O(1+Dd/\sqrt{R(y_j)})$ for $d\le R(y_j)/2$. There are $O(1+D^2/m)$ adjacent gaps shorter than $2h$. Indeed if such a gap is at distance $t>0$ from the nearer endpoint, its mass $1/N$ is at most $Ch/\sqrt t$, so $t\le C D^2h^2$. Count the points in the two resulting endpoint strips of width $C D^2h^2+2h$. The same bound follows if these strips overlap, using the full count.
+
+For a large fixed $A_1$ define
+\begin{align}
+ U(y)&=A_1\sigma_f\ell\int_{a_0}^y\frac{dz}{\max(\tau,R(z))},\nonumber\\
+ n_i&=1+\left\lfloor\frac{y_i-a_0+U(y_i)}{h}\right\rfloor
+         +\#\{l<i:y_{l+1}-y_l<2h\} .\label{eq:rank}
+\end{align}
+The additional unit at short gaps ensures strict increase. Since $U(a_1)\lesssim A_1\sigma_f\ell^2$ and $Mh\ge2\alpha$, taking $C_*$ in \eqref{eq:reserve} sufficiently large after $A_1$ gives $n_N\le M$. In fact the rounding, extra units and $U$ together use at most $C_{A_1}(\sigma_f\ell^2+D^2/m^2+h)$ in length. Thus
+\begin{align}
+ |h n_i-(y_i-a_0)|&\lesssim_{A_1}\Delta,\label{eq:loc}\\
+ |u_i-u_j|&\ge d+|U(y_i)-U(y_j)|-C\sigma_f,\qquad
+                 d=|y_i-y_j|.\label{eq:extra}
+\end{align}
+For the second inequality use \eqref{eq:spacing} and $h=O(\sigma_f)$. The constant there is independent of $A_1$.
+
+Fix $j$, put $r=\max(\tau,R(y_j))$ and $e_i=(d-|u_i-u_j|)_+$ for $i\ne j$. Then $0\le e_i\le C\sigma_f$. We claim
+\begin{equation}\label{eq:loss}
+              \sum_{i\ne j}\log\frac{d}{d-e_i}
+                 \le C\ell+C D\sigma_f\ell/\sqrt r .
+\end{equation}
+For $d\le bh$ positive losses involve actual distances at most $bh$. Their sum is $O(\ell)$ by \eqref{eq:near}, since circular distance is no larger than distance after cutting. For $d>bh$ the rank difference is at least $d/h-1$. Take $B_1$ sufficiently large so the second bound in \eqref{eq:spacing} increases in this range and gives distance at least $d-C\rho\sqrt d\ge d/2$. Thus each loss is at most
+\[
+                       C\min(\rho/\sqrt d,\sigma_f/d).
+\]
+Sum on dyadic intervals above $bh$. The constant parts of the point counts cost $O(1)$ by summing the first estimate geometrically. If $R(y_j)<\tau$, the $D\sqrt d$ part costs $O(D\rho)$ per interval up to $\tau$ and $O(D\sigma_f/\sqrt d)$ per interval above it. Use $\rho=\sigma_f/\sqrt\tau$ and $O(\ell)$ intervals. If $R(y_j)\ge\tau$, use the interior count up to $R(y_j)/2$ to get $O(D\sigma_f/\sqrt r)$ per interval, then sum $O(D\sigma_f/\sqrt d)$ geometrically. This proves \eqref{eq:loss} with constants independent of $A_1$.
+
+\subsection{Two gains in distance}
+First, from $y_j$ towards the farther endpoint the band of distances $[r/4,r/2]$ contains at least $c_2D\sqrt r$ points. Along the segment up to this band $\max(\tau,R(y))\le3r/2$. Apply the lower count of Lemma~\ref{le:anchors} and $D\sqrt\tau\ge\ell$. For these points \eqref{eq:extra} gives
+\begin{equation}\label{eq:gain1}
+                 |u_i-u_j|-d\ge c_3 A_1\sigma_f\ell .
+\end{equation}
+Indeed the integral defining the extra distance is bounded below by a fixed constant before multiplication by $A_1\sigma_f\ell$. The right side is $o(r)$ by \eqref{eq:scales}.
+
+Second, put $v_i=u_i-y_i$ and $v_*=u_*-(\pi/2+c)$. Take two bands, one on either side of the midpoint of $J$, at distances from $\alpha/4$ to $\alpha/2$ from it. Each contains at least $c_4D$ points. In the left band and farther left,
+\[
+                   v_i\le v_*+C_{A_1}\Delta .
+\]
+Indeed $n_i<\lceil M/2\rceil$ by \eqref{eq:loc} once the reserve is sufficiently small. Compare $u_i$ with $u_*$ using \eqref{eq:spacing}, \eqref{eq:loc} and $h\lceil M/2\rceil=\alpha+O(h)$. In the right band and farther right the reverse inequality with negative error holds. Thus if $v_j>v_*+C_{A_1}\Delta$, the anchor follows the whole left band, and there the excess distance is $v_j-v_i$. The other sign uses the right band. Whenever the right side is positive we have, for at least $c_4D$ indices,
+\begin{equation}\label{eq:gain2}
+              |u_i-u_j|-d\ge |v_j-v_*|-C_{A_1}\Delta .
+\end{equation}
+
+\subsection{Moving an anchor}
+We prove
+\begin{equation}\label{eq:transfer}
+            \mathcal L_j(u)\le\mathcal L_j(y)+O(\ell+D\Delta)
+\end{equation}
+with $\mathcal L_j$ as in \eqref{eq:ideal}. Write $v=v_j$ and keep the actual anchor $u_j=y_j+v$. First bring each other observation towards this anchor, only as far as needed to make its distance $d-e_i$. The compressed position is
+\[
+              x_i=y_i+v-\sgn(y_i-y_j)e_i .
+\]
+It lies between the actual observation and the anchor in $(0,\pi)$. The actual logarithmic sum is the compressed sum minus a gain $G_j\ge0$. Indeed the log sine ratio decreases outwards on either side, with derivative of magnitude
+\begin{equation}\label{eq:sine}
+ \frac{T'(x)\sin T(u_j)}{\sin T(x)\,|\sin(T(x)-T(u_j))|}.
+\end{equation}
+
+Compare each compressed denominator with its reference value using the three factors
+\[
+ |x_i-u_j|,\qquad
+ \frac{|T(x_i)-T(u_j)|}{|x_i-u_j|},\qquad
+ \frac{|\sin(T(x_i)-T(u_j))|}{|T(x_i)-T(u_j)|}.
+\]
+The log loss in the first factors is \eqref{eq:loss}. The logarithm of the third factor is Lipschitz on the angle range in question, since both absolute angles are at most $(1+O(\varepsilon_f))2\alpha<\pi$. The change of their differences is $O(\varepsilon_f |v|+e_i)$ by \eqref{eq:inverse}.
+
+The middle factor is the average of $T'$ over a segment. Translating the whole segment by $v$ changes its logarithm by at most
+\[
+             C\min(J_f,\varepsilon_f/d)|v|.
+\]
+This follows by bounding $T''$ or by differentiating the average under translation to get the endpoint difference divided by $d$. Use the lift on the whole line for this step. Shortening the translated segment by $e_i$ costs at most $C\min(J_f,\varepsilon_f/d)e_i$. For the first bound parametrize both segments linearly. For the second, the original average is a convex combination of the kept and removed averages, with weight $e_i/d$ on the latter. Their difference is at most $2\norm{T'-1}_\infty$. This uses the original length $d$ even for near-total shortening. All averages are bounded away from zero.
+
+By the point counts for $d\le\tau=\varepsilon_f/J_f$ and successive dyadic ranges above it,
+\[
+ \sum_{i\ne j}\min(J_f,\varepsilon_f/d)
+ \lesssim J_f+D\sqrt{J_f\varepsilon_f}=o(D).
+\]
+In fact the near terms cost $O(J_f(1+D\sqrt\tau))$ and the far terms sum $O(\varepsilon_f/\tau+D\varepsilon_f/\sqrt\tau)$. This is the step allowing the fine scale to have unbounded second derivative.
+
+For the numerators $\log\sin$ has second derivative at most $-1$ on $(0,\pi)$. The displacement in angle is $v+O(\varepsilon_f|v|+e_i)$, and reference cotangents are bounded. Thus the increase per term is at most
+\[
+            v\cot T(y_i)-c_5v^2+C\varepsilon_f|v|+Ce_i
+\]
+with $c_5>0$. The weight changes by $O(D\varepsilon |v|)$. Combining these estimates, \eqref{eq:cot}, \eqref{eq:loss} and $e_i\le C\sigma_f$ gives
+\begin{equation}\label{eq:bill}
+ \mathcal L_j(u)-\mathcal L_j(y)
+ \le C\ell+C_6D\sigma_f\ell/\sqrt r
+       +D\big[(C_7|c|+o(1))|v|-c_5v^2\big]-G_j .
+\end{equation}
+The loss constants do not depend on $A_1$.
+
+Choose a small constant $v_0>0$ such that for $|v|\le v_0$ the anchor angle stays away from $0,\pi$. Then \eqref{eq:sine} is bounded below by a positive constant. On the first $c_3 A_1\sigma_f\ell$ of outward travel for the points of \eqref{eq:gain1}, it is at least a constant times $1/r$, since the distance starts at most $r/2$ and the travel is $o(r)$. By both gains,
+\begin{equation}\label{eq:pay}
+ G_j\ge c_8 A_1D\sigma_f\ell/\sqrt r+
+             c_9D(|v-v_*|-C_{A_1}\Delta)_+\qquad (|v|\le v_0).
+\end{equation}
+The constants allow a factor of two for overlap, since the gain is at least the larger of the two estimates.
+
+Choose $A_1$ with $c_8 A_1>C_6$, then $C_*$ large enough for \eqref{eq:rank}. Choose $\delta_*\le\delta_0$ positive with $C_7\delta_*<\min(c_9/4,c_5v_0/4)$. Finally enlarge $L_0$ so that for large $D$ the reserve lies in the original neighborhood and all errors $C_{A_1}\Delta$ in the band comparisons are smaller than $\min(\alpha/8,\delta_*/4)$. This is possible since $D^2/m^2\le L_0^{-2}$ and the other terms tend uniformly to zero.
+
+If $|v|\ge v_0$, the negative quadratic in \eqref{eq:bill} dominates since $\sigma_f\ell/\sqrt r\le\rho\ell=o(1)$. For $|v|<v_0$ use \eqref{eq:pay}. If the median was used then $v_*=0$ and the linear cost is absorbed up to $O(D\Delta)$. Otherwise $c=0$, $|v_*|>\delta_*$. For $|v|\ge\delta_*/2$ use the negative quadratic, and for smaller $|v|$ the second gain is at least a fixed positive multiple of $D$. This proves \eqref{eq:transfer}.
+
+\subsection{Interpolation}
+The $D+1$ selected angles $a+T(u_i)$ are distinct modulo $\pi$. Use those displayed real lifts for interpolation. The degree $D$ homogeneous cardinal form for position $j$ is the product over $i\ne j$ of
+\[
+   \frac{\sin(\theta-a-T(u_i))}{\sin(T(u_j)-T(u_i))}.
+\]
+Each numerator is a linear form in $e_\theta$, and the cardinal values give a basis by dimension. At $\theta=a$ the weighted modulus of this coefficient, multiplying by $e^{D(w(a)-w(a+T(u_j)))}$, equals $\exp(\mathcal L_j(u))$. Sum over $j$ and use \eqref{eq:transfer}, \eqref{eq:ideal} and \eqref{eq:green}. All estimates held for arbitrary $a$ and arbitrary retained set on the same full-sample event. Thus
+\[
+ \log K_w\le D\log\gamma+C(\ell+D\Delta+D\sigma)
+            \le D\log\gamma+C'(\ell+D^3/m^2).
+\]
+Indeed $\sigma_f\ell^2=o(\sigma)$ and
+$D\sigma=\sqrt{B_0}\,\ell^{2/3}(D^3/m^2)^{1/3}$.
+Since $\log m\le5\log D$, \eqref{eq:white} finishes the middle range.
+
+\section{The two remaining ranges}\label{sec:ends}
+\begin{proof}[Completion of Theorem~\ref{th:main}]
+For $kD+1\le m<L_0D$ take $w=0$. Conditional on any sample $\theta_j$,
+\[
+ \E\exp\left(\tfrac12\sum_{i\ne j}-\log|\sin(\theta_i-\theta_j)|\right)
+   =\left(\frac1\pi\int_0^\pi(\sin x)^{-1/2}\dd x\right)^{m-1}.
+\]
+By Markov's inequality and a union bound all these log sums are $O_s(m+\ell)$ except on an event of probability at most $D^{-s}$. Interpolate on any $D+1$ retained nodes. Each numerator factor has modulus at most one, and the negative log denominators use a subset of nonnegative summands above. Thus $\log K_0=O_{s,L_0}(D)$. Apply \eqref{eq:white}, valid also for $w=0$. Since $D\le L_0^2D^3/m^2$ this gives the asserted upper bound.
+
+For $m>D^5$ use an orthonormal basis for continuous mean square on $\T$. Its row length is constant by rotation invariance and equals $\sqrt{D+1}$ by integration. At $D^2$ equally spaced cutoffs apply Hoeffding's bound for empirical proportions measured from zero. The probability of a deviation exceeding $D^{-2}$ at a cutoff is at most $2\exp(-2m/D^4)$. Thus except with probability $2D^2\exp(-2m/D^4)$, the distribution functions differ everywhere by at most $2D^{-2}$ by monotonicity.
+
+In the doubled angular variable $2\theta$, $f(\theta)^2$ is a trigonometric polynomial of degree at most $D$. Hence each modulus sublevel set consists of $O(D)$ intervals or points, unless the square is constant, which is immediate separately. Its empirical and true proportions differ by $O(1/D)$, also for strict sublevels. For $\norm f_\infty=1$, if $|f|\le b$ on a proportion at least $p$ with $0<p<1$ and $b>0$, the sharp Remez inequality of Tikhonov and Yuditskii \cite[Theorem 1.1]{ty} applied to $f^2/b^2$ with missing length $2\pi(1-p)$ gives
+\[
+                 b^{-1}\le\sqrt{T_{2D}(\csc(\pi p/2))}.
+\]
+For $p=1/k-O(1/D)$ the right side is at most $\exp(D\log\gamma+O_k(1))$ by the hyperbolic cosine formula. Thus in every set of $M$ observations at least $m/(2D)$ have $|f|\ge c_k\gamma^{-D}$ for a sufficiently small fixed $c_k>0$. Otherwise the empirical proportion below this level would be at least $1/k-1/(2D)$ and the true proportion would contradict the preceding estimate.
+
+A unit coefficient vector has continuous mean square one and hence supremum at least one. Rescaling to supremum one gives a smallest singular value at least $c_k\sqrt{m/(2D)}\,\gamma^{-D}$ before row normalization. The largest is at most $\sqrt{m(D+1)}$. The common normalization factor cancels and the condition number is $O_k(D\gamma^D)$. The failure probability is at most $D^{-s}$ for large $D$.
+
+For completeness, the finitely many smaller degrees can be handled uniformly in $m$. For each fixed $D$, take a fixed sufficiently fine grid and a fixed positive discrepancy tolerance so that the error for every modulus sublevel set is below $1/(4k)$. Hoeffding's bound and monotonicity give this event with the required probability for all sufficiently large $m$. Use $p=1/(2k)$ in the same Remez estimate to ensure at least $m/(4k)$ values above a fixed positive threshold in every retained table for each supremum-one form. This gives a finite uniform condition bound. For the remaining finitely many pairs $(D,m)$, distinct samples almost surely give full column rank in every retained table. Finite quantiles can therefore be absorbed into $C_{k,s}$. The lower bound was proved in Section~\ref{sec:finite}, and $m\le kD$ forces rank loss by row count.
+\end{proof}
+
+\section{What changes without row scaling?}\label{sec:grid}
+Write
+\[
+ L_{\rm plain}=\inf_{\mathcal B}\max_{I\in\mathcal I}\cond(A_I)
+\]
+for the same evaluation problem with no row scaling. Directions are still represented by unit vectors $e_\theta$. The inequality $L_{\rm plain}\ge L_{\rm pre}$ transfers the lower bound. Whether we choose the nodes or receive a random table matters for the upper bound.
+
+\begin{proposition}\label{pr:grid}
+Let $m\ge kD+1$. At the equally spaced directions $j\pi/m$, $0\le j<m$, a basis orthonormal for continuous mean square satisfies
+\[
+            \log\max_{I\in\mathcal I}\cond(A_I)
+            \le D\log\gamma+C_k(D^3/m^2+\ell).
+\]
+Thus Corollary~\ref{co:rate} holds also for the infimum of $L_{\rm plain}$ over nodes.
+\end{proposition}
+\begin{proof}
+Products of two basis functions have frequencies $2r$ with $|r|\le D<m$. Discrete averaging therefore agrees with integration, by summing geometric series. Thus $A^\top A=mI_{D+1}$. Every unit coefficient vector gives a form with supremum at least one, so $\max_I\cond(A_I)\le\sqrt m K_0$, using the interpolation constant $K_w$ at $w=0$ from Section~\ref{sec:random}.
+
+First suppose $L_0D\le m\le D^5$, increasing the fixed constant $L_0$ as needed. Cut at an evaluation angle $a$ outside the retained set. Order the retained angles relative to $a$ in $(0,\pi)$. Evaluation at a retained angle is already bounded by the retained maximum. The gaps between these ordered angles are at least $h=\pi/m$. In Sections~\ref{sec:reference} and~\ref{sec:ranks} use
+\[
+ T(y)=y,\quad w=0,\quad c=0,\quad
+ \Delta=C_0(h+D^2h^2),\qquad J=[\pi/2-\alpha+\Delta,\pi/2+\alpha-\Delta].
+\]
+Work first with $\Delta\le\alpha/2$. The proof of Lemma~\ref{le:anchors} applies directly using the symmetric measure $\nu_\ii$ on the tangent image of $J$, with zero correction. Its mass medians are symmetric after pulling back. Thus $\sum_{i\ne j}\cot y_i=O_k(1)$ by pairwise cancellation and boundedness of the omitted term. By \eqref{eq:focus} and \eqref{eq:ideal},
+\[
+        \mathcal L_j(y)\le D\log\cot((\alpha-\Delta)/2)+O_k(\ell)
+                    \le D\log\gamma+O_k(D\Delta+\ell).
+\]
+The counting constants are uniform since the half-width stays in $[\alpha/2,\alpha]$.
+
+Choose ranks by \eqref{eq:rank} with $U=0$. The short-gap count in Section~\ref{sec:ranks} uses only the median density bounds and gives $O_k(1+D^2h)$ additional units. The ranks strictly increase, and the final rank times $h$ is at most $2\alpha-2\Delta+O_k(h+D^2h^2)$. Take $C_0$ large, then $L_0$ large to ensure $\Delta\le\alpha/2$. Since $Mh\ge2\alpha$, all selected ranks exist.
+
+Write $u_i$ for the corresponding observed angles relative to the cut. Fix $j$ and put $v=u_j-y_j$, $d=|y_i-y_j|$ and $e_i=(d-|u_i-u_j|)_+$ for $i\ne j$. The grid spacing and rank rounding give $|u_i-u_j|\ge h|i-j|$ and $e_i\le h$. Therefore
+\[
+                  \log\frac d{d-e_i}\le\frac{e_i}{d-e_i}
+                                      \le\frac1{|i-j|}.
+\]
+The last inequality is immediate for $e_i=0$, and otherwise $d-e_i=|u_i-u_j|$.
+
+As in \eqref{eq:sine}, moving each observation towards $u_j$ to distance $d-e_i$ can only increase its sine ratio. The new position is $x_i=y_i+v-\sgn(y_i-y_j)e_i$. Indeed the sine ratio is $\sin x/|\sin(x-u_j)|$ on $(0,\pi)$ and decreases away from $u_j$ on either side. For the denominator the displayed log losses sum to $O(\ell)$, and replacing distances by sines costs a further $O_k(Dh)$ since $\log(\sin t/t)$ extends to a Lipschitz function on $[0,2\alpha]$. For the numerator, concavity gives
+\[
+       \log\sin x_i-\log\sin y_i
+            \le v\cot y_i + O_k(e_i).
+\]
+Summing costs $O_k(1+Dh)$ since $|v|\le\pi$ and the cotangent sum is bounded. The interpolation argument of Section~\ref{sec:ranks} now gives
+$\log K_0\le D\log\gamma+O_k(\ell+D^3/m^2)$.
+This controls all retained sets and absorbs the polynomial factor $\sqrt m$ in the stated range.
+
+For $kD+1\le m<L_0D$, the product of all $m-1$ absolute sine differences at any grid point is $m/2^{m-1}$ by evaluating $(z^m-1)/(z-1)$ at one and using $|1-e^{2\pi\ii j/m}|=2\sin(\pi j/m)$ for $1\le j<m$. Every interpolation denominator using $D$ of these factors is at least this large. Thus $\log K_0\le\log(D+1)+(m-1)\log 2=O_k(D)$, absorbed by $D^3/m^2$ in this range.
+
+For $m>D^5$ the discrepancy in proportion for each interval is at most $2/m$. Thus the sublevel sets of Section~\ref{sec:ends} have discrepancy $O(D/m)$. The same Remez and singular value argument gives $O_k(D\gamma^D)$ for the condition number when $D$ is large. For each remaining degree, the discrepancy is below $1/(4k)$ for sufficiently large $m$, so the fixed-degree argument there applies as well. The finitely many remaining tables have distinct rows in projective direction and all retained matrices have full column rank. The lower bound \eqref{eq:lower} completes the claim about the infimum.
+\end{proof}
+
+\clearpage\paragraph{Random nodes and intermediate weights.}
+For independent uniform nodes in the range \eqref{eq:middle}, work on the joint event of \eqref{eq:bern} and \eqref{eq:near}. Put $d_j=\exp(Dw(\theta_j))$. Equation~\eqref{eq:cancel} gives
+\[
+     \log\frac{\max_j d_j}{\min_j d_j}
+     \le 2D\norm w_\infty=O_{k,s}(D\sqrt{\ell/m}).
+\]
+Normalizing the rows of $B$ adds at most a factor $\sqrt m$ to this ratio by Section~\ref{sec:random}. At $m\asymp D^{3/2}/\sqrt\ell$ the displayed upper estimate for the logarithm is of order $D^{1/4}\ell^{3/4}$, too large to guarantee a polynomial ratio. If we use only the basis so obtained, then $A_I=\diag(d_j:j\in I)^{-1}B_I$, so
+\[
+      \cond(A_I)\le \frac{\max_j d_j}{\min_j d_j}\sqrt m K_w
+\]
+for every retained set. Hence for $m\ge kD+1$ with probability at least $1-D^{-s}$,
+\[
+ \log L_{\rm plain}\le D\log\gamma+
+       O_{k,s}\left(\ell+D^3/m^2+D\sqrt{\ell/m}\right).
+\]
+Indeed the middle range follows from the bound for $K_w$ in Section~\ref{sec:ranks} and $\log m\le5\log D$. In the two remaining ranges Section~\ref{sec:ends} uses either $w=0$ with the orthonormal columns of $B=A$, or a continuous orthonormal basis with constant row lengths. No row scaling is needed in those cases. Finitely many exceptional pairs can again be covered by finite quantiles.
+
+The extra term is $o(D)$ as $D$ grows in the stated range. Thus for $m/D\to\infty$ this comparison already gives the limiting base $\gamma$ with high probability, by \eqref{eq:lower}. It gives a polynomial factor when $m=\Omega(D^2/\ell)$. The latter is only a sufficient condition from this estimate. Proposition~\ref{pr:grid} chooses the nodes, so it does not give the corresponding random-table assertion.
+
+\paragraph{Limitations.}
+The estimates concern exact real matrices and a fixed reciprocal integer retention fraction, rounded up. They provide no finite-precision guarantee. If the basis itself could be chosen after erasure, each full column rank subtable could be made perfectly conditioned on its own.
+
+\paragraph{Verification and use of AI.}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. Lean checks cover local identities and inequalities for diagonal scaling, arc widths, interval averages and overlapping gains. The geometric, potential-theoretic and probabilistic arguments and the combined estimates rely on the proofs given here.
+
+\clearpage\begin{thebibliography}{9}
+\bibitem{barnett}
+A. H. Barnett.
+\href{https://doi.org/10.1137/20M1336837}{How exponentially ill-conditioned are contiguous submatrices of the Fourier matrix?}
+\emph{SIAM Rev.} \textbf{64} (2022), 105--131.
+Numbering from \href{https://arxiv.org/abs/2004.09643v3}{arXiv:2004.09643v3}.
+
+\bibitem{fm}
+M. Fickus and D. G. Mixon.
+\href{https://doi.org/10.1016/j.laa.2012.04.034}{Numerically erasure-robust frames}.
+\emph{Linear Algebra Appl.} \textbf{437} (2012), 1394--1407.
+Numbering from \href{https://arxiv.org/abs/1202.4525v2}{arXiv:1202.4525v2}.
+
+\bibitem{gl}
+J. S. Geronimo and K. Liechty.
+\href{https://doi.org/10.1016/j.aim.2020.107064}{The Fourier extension method and discrete orthogonal polynomials on an arc of the circle}.
+\emph{Adv. Math.} \textbf{365} (2020), 107064.
+Numbering from \href{https://arxiv.org/abs/1901.03453v2}{arXiv:1901.03453v2}.
+
+\bibitem{su}
+R. Shah and J. Urschel.
+On the exponential rate of the condition number of Fourier submatrices and Vandermonde matrices.
+\href{https://arxiv.org/abs/2604.15135v3}{arXiv:2604.15135v3} (2026).
+
+\bibitem{ty}
+S. Tikhonov and P. Yuditskii.
+\href{https://doi.org/10.1007/s00365-019-09473-2}{Sharp Remez inequality}.
+\emph{Constr. Approx.} \textbf{52} (2020), 233--246.
+Numbering from \href{https://arxiv.org/abs/1809.09726v2}{arXiv:1809.09726v2}.
+
+\bibitem{wang}
+Y. Wang.
+\href{https://doi.org/10.1007/s00041-016-9486-6}{Random matrices and erasure robust frames}.
+\emph{J. Fourier Anal. Appl.} \textbf{24} (2018), 1--16.
+Numbering from \href{https://arxiv.org/abs/1403.5969v1}{arXiv:1403.5969v1}.
+
+\bibitem{noise}
+J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/stability-of-unlabeled-projections/blob/main/papers/stability/en/main.tex}{Noise amplification in sorted linear projections: Redundancy, moment curves and real phase retrieval}.
+Research preprint.
+\end{thebibliography}
+\end{document}

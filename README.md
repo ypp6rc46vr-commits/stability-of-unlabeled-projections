@@ -4,13 +4,18 @@ Exact recovery says that distinct point clouds give different readings. It does 
 
 We compare the best global matching of the input clouds with the Euclidean distance between their row-wise sorted projections. The distortion is the ratio of upper and positive lower Lipschitz constants.
 
-## Manuscript
+## Manuscripts
 
 - **Noise amplification in sorted linear projections: Redundancy, moment curves and real phase retrieval** · [English PDF](papers/stability/en/main.pdf) · [LaTeX](papers/stability/en/main.tex) · [中文译稿](papers/stability/zh/main.pdf) · [中文源码](papers/stability/zh/main.tex)
+- **How many rows does a moment-curve frame need after erasures?** · [English PDF](papers/erasures/en/main.pdf) · [LaTeX](papers/erasures/en/main.tex) · [Scope](papers/erasures/SCOPE.md) · [Proofs](papers/erasures/) · [Lean ZIP](papers/erasures/lean-source.zip)
 
 These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English) or XeLaTeX (Chinese).
 
-## Verified results
+## Erasures
+
+The [second paper](papers/erasures/) asks how well a polynomial can be recovered when only a fixed fraction of its samples survive. The basis must be chosen before the surviving rows are known. The cost is the worst spectral condition number of a retained matrix, not the distortion of matching two point clouds.
+
+## Noise amplification: verified results
 
 - `R122Barrier.universal`: for at least two points, dimension d ≥ 2 and m = 2d − 2 + r real rows with r ≥ 1, distortion is at least $((d+r)/r)^{3/2}/(2\sqrt{2}\pi)$. At m = 2d the bound grows as $d^{3/2}$. Uniformly bounded distortion therefore requires r to grow at least linearly in d.
 - `R122Barrier.perturb` and `perturbUnit`: when r < d, changes supported on at most r + 1 rows can force a collision, with quantitative energy bounds. The latter version preserves unit row lengths.
