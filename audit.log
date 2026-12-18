@@ -1,0 +1,71 @@
+R122Barrier.universal {I E : Type} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {n d r : ℕ} {L U s : ℝ} {A : I → E} (dim : Module.finrank ℝ E = d) (hd : 2 ≤ d) (hr : 1 ≤ r)
+  (m : Fintype.card I = 2 * d - 2 + r) (hn : 2 ≤ n) (e : R122Barrier.energy A = ↑d * s ^ 2)
+  (lo : ∀ (X Y : Fin n → E), L * √(R122Barrier.bestCost X Y) ≤ √(R122Barrier.sortCost A X Y))
+  (hi : ∀ (X Y : Fin n → E), √(R122Barrier.sortCost A X Y) ≤ U * √(R122Barrier.bestCost X Y)) (p : 0 ≤ L) :
+  s ^ 2 ≤ U ^ 2 ∧
+    (↑d + ↑r) ^ 3 * L ^ 2 ≤ 8 * Real.pi ^ 2 * s ^ 2 * ↑r ^ 3 ∧
+      (0 < L → (↑d + ↑r) ^ 3 ≤ 8 * Real.pi ^ 2 * (U / L) ^ 2 * ↑r ^ 3)
+'R122Barrier.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Double122.iter {I E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → E →ₗ[ℝ] ℝ) (J : Finset I) {k d : ℕ}
+  [Nontrivial E] (dim : Module.finrank ℝ E = d) (hd : 0 < d) (hk : 0 < k) (l : ℕ) (S : Finset I) (sub : J ⊆ S)
+  (nc : S.card = J.card + l * (d - 1)) : Double122.L A S (2 ^ l * k) ≤ Double122.L A J k
+'Double122.iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Double122.worst {I E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : I → E →ₗ[ℝ] ℝ) (J : Finset I) {n d r : ℕ}
+  [Nontrivial E] (dim : Module.finrank ℝ E = d) (hd : 0 < d) (hn : 0 < n) (S : Finset I) (sub : J ⊆ S)
+  (m : S.card = (1 + Nat.log 2 n) * (d - 1) + r) (j : J.card = d - 1 + r) : Double122.L A S n ≤ Double122.gain A J
+'Double122.worst' depends on axioms: [propext, Classical.choice, Quot.sound]
+CS122.fromBasis {E I P : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype I] [Fintype P] {D : ℕ}
+  {A : I → E} {L U : ℝ} [Nontrivial P] (lo : R122Barrier.Lower P A L) (hi : R122Barrier.Upper P A U) (hd : 0 < D)
+  {w : I → CS122.V} {l : I → ℝ} {p : Fin (D + 1) → CS122.V → ℝ} (b : CS122.EvalBasis A w l p) :
+  L ^ 2 * CS122.amp D ^ 2 ≤ U ^ 2 * (↑D + 1)
+'CS122.fromBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+CS122.fewDirections {E I P : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype I] [Fintype P]
+  [DecidableEq I] {D : ℕ} {w : I → CS122.V} {l : I → ℝ} {s : Finset I} {u v : I} [Nontrivial P] {A : I → E} {L U : ℝ}
+  (lo : R122Barrier.Lower P A L) (hi : R122Barrier.Upper P A U) (size : s.card ≤ D + 1) (hu : u ∈ s) (hv : v ∈ s)
+  (huv : u ≠ v) (nz : ∀ i ∈ s, l i ≠ 0) (sep : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → CS122.det (w i) (w j) ≠ 0)
+  (cover : ∀ (i : I), l i ≠ 0 → w i ≠ 0 → ∃ j ∈ s, CS122.det (w i) (w j) = 0)
+  (img :
+    ∀ (t : Finset I) (j : I) (k : ℕ),
+      t.card + k = D → CS122.present A fun i => l i * ((∏ r ∈ t, CS122.det (w i) (w r)) * CS122.det (w i) (w j) ^ k)) :
+  L = 0
+'CS122.fewDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+CS122.s4reduce {E I : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype I] {A : I → E} {D : ℕ} {L : ℝ}
+  (l : L ^ 2 ≤ 1) (iso : ∀ (p : E), ∑ i, inner ℝ (A i) p ^ 2 = ‖p‖ ^ 2)
+  (remez : ∀ (p : E) (a : ℝ), 0 ≤ a → CS122.enough (fun i => inner ℝ (A i) p) D a → L ^ 2 * ‖p‖ ^ 2 ≤ a) :
+  R122Barrier.Lower (Fin 2) A L
+'CS122.s4reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankCurve122.residual {Q R P : Type} [AddCommGroup Q] [Module ℝ Q] [AddCommGroup R] [Module ℝ R] [FiniteDimensional ℝ R]
+  [AddCommGroup P] [Module ℝ P] {I : Type} {d : ℕ} (hd : 0 < d) (ev : CS122.V → R →ₗ[ℝ] ℝ)
+  (hom : ∀ (c : ℝ) (x : CS122.V) (t : R), (ev (c • x)) t = c ^ d * (ev x) t) (w : I → CS122.V) (l : I → ℝ)
+  (dim : 2 ≤ Module.finrank ℝ R) (B : Q →ₗ[ℝ] R →ₗ[ℝ] P) (mulInj : ∀ (q : Q), q ≠ 0 → Function.Injective ⇑(B q))
+  (A₀ E : P →ₗ[ℝ] I → ℝ) (qev : CS122.V → Q → ℝ)
+  (base : ∀ (q : Q) (t : R) (i : I), A₀ ((B q) t) i = l i * (qev (w i) q * (ev (w i)) t))
+  (ann : ∃ q, q ≠ 0 ∧ ∀ (t : R), E ((B q) t) = 0) (inj : Function.Injective ⇑(A₀ + E)) :
+  ∃ g,
+    (∃ i j, g i ≠ 0 ∧ g j ≠ 0 ∧ CS122.det (w i) (w j) ≠ 0) ∧
+      ∀ (t : R), (fun i => g i * (ev (w i)) t) ∈ LinearMap.range (A₀ + E)
+'RankCurve122.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+R122Barrier.perturb {I E : Type} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {P : Type} [Fintype P] [Nontrivial P] {A : I → E} {d r : ℕ} (dim : Module.finrank ℝ E = d) (hd : 2 ≤ d) (hr : 1 ≤ r)
+  (lt : r < d) (m : Fintype.card I = 2 * d - 2 + r) {s : ℝ} (e : R122Barrier.energy A ≤ ↑d * s ^ 2) :
+  ∃ B J,
+    J.card = r + 1 ∧
+      (∀ i ∉ J, B i = A i) ∧
+        R122Barrier.crash P B ∧ (↑d + ↑r) ^ 3 * R122Barrier.energy (A - B) ≤ 8 * Real.pi ^ 2 * s ^ 2 * ↑r ^ 3
+'R122Barrier.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+R122Barrier.perturbUnit {I E : Type} [Fintype I] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {P : Type} [Fintype P] [Nontrivial P] {A : I → E} {d r : ℕ} (dim : Module.finrank ℝ E = d) (hd : 2 ≤ d) (hr : 1 ≤ r)
+  (lt : r < d) (m : Fintype.card I = 2 * d - 2 + r) {s : ℝ} (e : R122Barrier.energy A ≤ ↑d * s ^ 2)
+  (unit : ∀ (i : I), ‖A i‖ = 1) :
+  ∃ B J,
+    J.card = r + 1 ∧
+      (∀ i ∉ J, B i = A i) ∧
+        (∀ (i : I), ‖B i‖ = 1) ∧
+          R122Barrier.crash P B ∧ (↑d + ↑r) ^ 3 * R122Barrier.energy (A - B) ≤ 16 * Real.pi ^ 2 * s ^ 2 * ↑r ^ 3
+'R122Barrier.perturbUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+CS122.s1 {E I P : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fintype I] [Fintype P] [Nontrivial P]
+  {A : I → E} {L U : ℝ} (lo : R122Barrier.Lower P A L) (hi : R122Barrier.Upper P A U) {D : ℕ} (hD : 0 < D)
+  (w : I → CS122.V) (l : I → ℝ) {i j : I} (hiw : l i ≠ 0) (hjw : l j ≠ 0) (h : CS122.det (w i) (w j) ≠ 0)
+  (img : ∀ (x : CS122.V), CS122.present A (CS122.pureVec D w l x)) : L ^ 2 * 2 ^ (D - 1) ≤ U ^ 2
+'CS122.s1' depends on axioms: [propext, Classical.choice, Quot.sound]
