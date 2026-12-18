@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=29mm]{geometry}
+\usepackage{xcolor,booktabs}
+\definecolor{ink}{HTML}{174565}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Noise amplification in sorted linear projections},pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{example}{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\gain}{\operatorname{gain}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\acosh}{\operatorname{arcosh}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\meet}[2]{\bigl\|\,|#1|\wedge |#2|\,\bigr\|_2}
+\newcommand{\aD}{1+\sqrt{2}}
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\sph}{\mathbb S}
+\setlength{\emergencystretch}{1.4em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{\bfseries Noise amplification in sorted linear projections\\[4pt]
+\large Redundancy, moment curves and real phase retrieval}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sensor measures the projections of an entire point cloud and loses the labels. How much can measurement error obscure the distance between two clouds? We compare optimal global matching with independent sorting in each direction. For $n$ points in $\R^d$, put $q=1+\lfloor\log_2 n\rfloor$. With $m=q(d-1)+r$ measurements, every real matrix has distortion at least $((m-d+2)/r)^{3/2}/(2\sqrt2\,\pi)$ for $r\ge1$. Near this row count, changing at most $r+1$ directions can destroy injectivity. We also prove an obstruction independent of the row count. With arbitrary real nodes, weights and invertible changes of coordinates, moment-curve measurements have distortion at least $T_{d-1}(\sqrt2)/\sqrt d$, where $T_j$ is the Chebyshev polynomial. The optimal exponential base is exactly $\aD$ for two points and for real amplitude phase retrieval. The lower bound persists in reduced dimension after arbitrary low-rank changes. We give finite upper bounds for explicit polynomial samples and a probability bound for independent spherical directions.
+\end{abstract}
+
+\section{Two ways to lose stability}
+
+Suppose several sensors observe the same $n$ points from different directions. A sensor reports a list of real numbers, with ties included. Correspondence between sensors is unavailable. Even if the lists uniquely specify the cloud, two well separated clouds may give almost the same data. In that event no reconstruction rule can distinguish them reliably under bounded noise.
+
+Write $A\in\R^{m\times d}$, with rows $a_i^\top$, and let $X=(x_1,\dots,x_n)$ be a multiset in $\R^d$. The $i$th row of $\Phi_A(X)$ is the increasing rearrangement of $(a_i^\top x_j)_{j=1}^n$. We use
+\[
+ \dist(X,Y)^2=\min_{\sigma\in S_n}\sum_{j=1}^n\|x_j-y_{\sigma(j)}\|_2^2,
+ \qquad \rho_A(X,Y)=\|\Phi_A(X)-\Phi_A(Y)\|_F.
+\]
+Define $L_n(A),U_n(A)$ as the infimum and supremum of $\rho_A/\dist$ over pairs of positive distance, and $\kappa_n=U_n/L_n$, with $\kappa_n=\infty$ if $L_n=0$. We take $d,n\ge2$ unless specified. There is no averaging over points or sensors. Multiplying every row by the same positive scalar preserves $\kappa_n$. For comparisons at fixed signal scale we normalize $U_n$ to one.
+
+Our first result concerns the number of rows. Set
+\[
+ q=1+\lfloor\log_2 n\rfloor,\qquad
+ m=q(d-1)+r,\qquad N=m-d+2,\qquad s=\|A\|_F/\sqrt d.
+\]
+The count $q(d-1)$ is a universal obstruction to injectivity \cite[Theorem 5]{dym}. It need not be the last such count. We measure the surplus $r$ from this particular obstruction.
+
+\begin{theorem}[Redundancy and calibration]\label{th:barrier}
+For every real matrix $A$ and integer $r\ge1$ as above,
+\[
+ U_n(A)=\|A\|_{\op}\ge s,\qquad
+ L_n(A)\le 2\sqrt2\,\pi s(r/N)^{3/2},\qquad
+ \kappa_n(A)\ge\frac{(N/r)^{3/2}}{2\sqrt2\,\pi}.
+\]
+If $r<N/2$, changing at most $r+1$ rows by a total Frobenius norm of at most $2\sqrt2\,\pi s(r/N)^{3/2}$ can produce a noninjective map. For unit rows the changes can preserve unit length at an additional factor of at most $\sqrt2$.
+\end{theorem}
+
+For three points and $2d$ unit rows this gives distortion at least $(d+2)^{3/2}/(8\pi)$. When $d>2$, changing at most three rows by a combined $O(d^{-3/2})$ suffices to cause an exact collision. For any fixed $n$, bounded distortion requires a surplus of order at least $d$. Theorem~\ref{th:spherical} gives sufficiency in order of magnitude at fixed $n$, with explicit constants.
+
+Our second result concerns the shape of the rows. Let $V_D=\R[X,Y]_D$ denote the space of real homogeneous polynomials of degree $D\ge1$ in two variables. A weighted moment-curve matrix is the matrix of
+\begin{equation}\label{eq:eval}
+ P\longmapsto (\lambda_i P(w_i))_{i=1}^m,\qquad
+ w_i\in\R^2,\quad \lambda_i\in\R,
+\end{equation}
+in any basis of $V_D$. In the monomial basis the node $(1,t)$ gives the row $(1,t,\ldots,t^D)$. We allow the point at infinity, repeated nodes, zero weights and any finite number of rows. A node is effective if $\lambda_i w_i\ne0$. Its projective direction is the line through $w_i$. Put
+\[
+ \alpha=\aD,\qquad
+ K(h)=\frac{T_{h-1}(\sqrt2)}{\sqrt h}
+     =\frac{\alpha^{h-1}+\alpha^{1-h}}{2\sqrt h},
+\]
+where $T_j(\cos\theta)=\cos(j\theta)$. Let $\kappa_{\ph}(A)$ denote the analogous distortion of $x\mapsto |Ax|$ in Euclidean norm with input distance $\min(\|x-y\|_2,\|x+y\|_2)$.
+
+\begin{theorem}[An obstruction in the image]\label{th:curve}
+If $\im A$ contains all the vectors in \eqref{eq:eval} and there are at least two effective projective directions, then
+\[
+                    \kappa_n(A)\ge\kappa_{\ph}(A)\ge K(D+1).
+\]
+Let $\mathcal K_D$ be the infimum of $\kappa_2$ over all full column rank matrices of the form \eqref{eq:eval}, including all choices of basis. Then
+\[
+             \lim_{D\to\infty}\mathcal K_D^{1/D}=\alpha .
+\]
+The same limit holds for $\kappa_{\ph}$. For every fixed $n\ge2$ the logarithm of the corresponding infimum for $\kappa_n$ is $\Theta_n(D)$.
+\end{theorem}
+
+The obstruction survives whitening, which can make every singular value of the entire matrix equal to one. The issue is the existence of two large measurement vectors concentrated on complementary parts of the sample. To construct them for arbitrary weights we choose axes by maximizing an area, then balance the growth of two polynomials on complementary projective intervals. The degree of the growth factor comes from a determinant inequality. Section~\ref{sec:rank} shows how much of the polynomial space survives a low-rank perturbation.
+
+\paragraph{Earlier results and scope.}
+Dym, Wellershoff, Tsoukanis, Levy and Balan \cite[Theorems 4, 5, 12, 15 and 18]{dym} give full-spark sufficiency at $n(d-1)+1$ rows, a binary obstruction, quantitative control by uniform projections, a spherical sampling theorem and a lower bound growing with $n$. We use the same sorting metric. Our deletion inequality transfers a bad distance ratio from \emph{any} submatrix. It yields a lower bound growing with $d$ even at fixed $n$.
+
+Balan and Tsoukanis \cite[Theorem 3]{bt} relate two-point separation to real phase retrieval. Balan and Wang \cite[Theorem 4.3 and Section 5]{bw} characterize the lower constant by complementary subframes. At $2d-1$ measurements, immediately after their equation (5.1), they report a preliminary $O(d^{-3/2})$ estimate for bounded row norms and conjecture exponential decay. We give an explicit proof that tracks the surplus, total energy and number of changed sensors. Theorem~\ref{th:barrier} leaves the exponential conjecture open. Xia, Xu and Xu \cite[Theorems 2.2 and 3.1]{xia} study optimal conditioning without the polynomial restriction. Our image argument uses the almost-disjoint-pair obstruction of Freeman, Oikhberg, Pineau and Taylor \cite[Theorem 3.4]{fopt}.
+
+A typical matrix can behave differently from the best possible matrix. At the critical two-point count, Shmalo \cite[Corollary 1.2]{shmalo} identifies the Gaussian exponential rate. Wen, H\"aggblom and Yang \cite[Theorem 1.3 and Corollary 6.8]{why} give row-submatrix and phase retrieval laws with growing surplus under their distributional and growth assumptions. We make no claim about a sharp random exponent for three or more points. The random upper bound here uses a larger budget and holds for all clouds simultaneously after the directions have been drawn.
+
+\section{Noise and the two-point test}\label{sec:noise}
+
+For scalars, sorting minimizes the sum of squared matching errors. Indeed, uncrossing a reversed pair decreases the cost by twice the product of the two nonnegative gaps. Thus $\rho_A^2$ permits a separate minimizing permutation in each row. Using one optimal input permutation in every row gives $U_n\le\|A\|_{\op}$. Translating $n$ copies of the origin along a maximizing unit vector gives equality. Translating along a minimizing unit vector gives $L_n\le\gain(A)$, where
+\[
+ \gain(B)=\min_{\|z\|_2=1}\|Bz\|_2.
+\]
+In particular $\gain(A)\le s\le U_n$ by averaging squared singular values, counting zeros. At $n=1$ we have equality $L_1=\gain(A)$.
+
+\begin{proposition}[Bounded additive error]\label{pr:noise}
+Suppose the reported array $Z$ satisfies $\|Z-\Phi_A(X)\|_F\le\eta$, where $\eta>0$. For $L_n>0$, the infimum over all reconstruction rules of the worst possible matching error lies in
+\[
+                      [\,\eta/L_n,\ 2\eta/L_n\,].
+\]
+When $L_n=0$ this worst error is unbounded on the unrestricted input space.
+\end{proposition}
+\begin{proof}
+Any cloud consistent with the error budget is within $2\eta/L_n$ of $X$ by the triangle inequality. This proves the upper bound without a search-time assertion. For the converse choose two clouds with positive ratio approaching $L_n$ and scale both so that their output distance is $2\eta$. Their midpoint in observation space is consistent with both and still has sorted rows. The triangle inequality for $\dist$, obtained by composing permutations, forces error at least half the input distance for one cloud. Take the limit. If there is an exact collision, scale it arbitrarily.
+\end{proof}
+
+Sorting the data after a perturbation of unsorted lists cannot increase the error budget. A separate effect is calibration. For a matrix error $E$, matching like labels for the same cloud gives
+\[
+ \|\Phi_{A+E}(X)-\Phi_A(X)\|_F
+ \le \|E\|_{\op}\Big(\sum_j\|x_j\|_2^2\Big)^{1/2}.
+\]
+Thus a calibration budget translates to an additive budget only after controlling signal size. Theorem~\ref{th:barrier} also asks whether the calibrated map itself remains injective.
+
+\begin{lemma}[Amplitude and overlap]\label{lem:phase}
+Write $\wedge$ for coordinatewise minimum. For every $A$,
+\[
+ L_n(A)\le L_2(A)=L_{\ph}(A)
+ =\min_{\|u\|_2=\|v\|_2=1}\meet{Au}{Av},\qquad
+ U_{\ph}(A)=\|A\|_{\op}.
+\]
+Here $L_{\ph},U_{\ph}$ use the sign quotient. For nonzero $f,g\in\im A$,
+\begin{equation}\label{eq:overlap}
+            \kappa_n(A)\ge\kappa_{\ph}(A)\ge
+            \frac{\min(\|f\|_2,\|g\|_2)}{\meet{f}{g}},
+\end{equation}
+where a zero denominator gives infinity.
+\end{lemma}
+\begin{proof}
+For scalars $a,b$ we have $||a|-|b||=\min(|a-b|,|a+b|)$. The vectors $x-y,x+y$ can be chosen independently. Normalizing each to length one can only decrease the overlap divided by the smaller length, and unit vectors are admissible. This proves the minimum formula. The reverse triangle inequality and the test $y=0$ give the upper constant. Taking $y=0$ also gives $L_{\ph}\le\gain(A)$.
+
+Write two clouds as $c\pm x$ and $c'\pm y$. Their squared distance is
+\[
+         2\|c-c'\|_2^2+2\min(\|x-y\|_2^2,\|x+y\|_2^2).
+\]
+The squared output distance is $2\|A(c-c')\|_2^2+2\||Ax|-|Ay|\|_2^2$. The centroid term has lower gain at least $L_{\ph}$, and equal centroids realize the amplitude problem. For larger $n$ append $n-2$ origins to both centered pairs. The largest possible sum of matched inner products is still $2|\langle x,y\rangle|$, attained by a sign choice. The same holds in every projected row. Finally take $Ap=f,Aq'=g$ and test $x=p+q'$, $y=p-q'$. The ratio is $\meet{f}{g}/\min(\|p\|_2,\|q'\|_2)$. Use the operator norm to conclude.
+\end{proof}
+
+\begin{example}
+In $\R^2$ take the three unit rows at angles $0,\pi/3,2\pi/3$. The Gram matrix is $(3/2)I$ and every two rows have squared least gain $1/2$, since their inner product has magnitude $1/2$. In the minimum of Lemma~\ref{lem:phase} one vector supplies at least two coordinates. Conversely take that vector to minimize the gain on two rows and the other perpendicular to the third. Thus $L_2=1/\sqrt2$ and $\kappa_2=\sqrt3$. With $\eta=0.01$ the minimax error lies between $0.0141$ and $0.0283$ in these unscaled coordinates.
+\end{example}
+
+\section{Deleting directions at the cost of doubling the cloud}
+
+\begin{lemma}[Submatrix transfer]\label{lem:double}
+If the rows outside $J$ have a common nonzero null vector, then
+\[
+                     L_{2k}(A)\le L_k(A_J)\qquad(k\ge1).
+\]
+Further, $L_n(A)$ does not increase with $n$. Consequently for $r\ge0$,
+\begin{equation}\label{eq:worst}
+              L_n(A)\le \min_{|J|=d-1+r}\gain(A_J).
+\end{equation}
+A rank-deficient submatrix on the right gives an actual collision.
+\end{lemma}
+\begin{proof}
+Choose a common null vector $v\ne0$. From any two distinct $k$-point clouds form
+\[
+       X'=X\uplus(Y+tv),\qquad Y'=Y\uplus(X+tv).
+\]
+For sufficiently large $t$ every cross-block distance exceeds $\sqrt2\,\dist(X,Y)$. Matching within blocks attains this total distance and is optimal. Outside $J$ the projected multisets agree. On $J$ we can use the original optimal row matches and their translated inverses, so the output distance is at most $\sqrt2\,\rho_{A_J}(X,Y)$. Taking the infimum proves the claim. Adding identical sufficiently distant points to both clouds preserves input distance and cannot increase output distance.
+
+Partition the complement of any $J$ in \eqref{eq:worst} into $q-1$ groups of $d-1$ rows each. Starting with one point per cloud, restore each group by doubling and pad from $2^{q-1}$ to $n$. A nonzero null vector on $J$ gives distinct initial points with identical measurements. Each doubling and padding preserves that equality.
+\end{proof}
+
+The construction can be moved inside any ball by a common positive scaling and translation, which preserve the distance ratio. Infima over distinct-point configurations are unchanged by continuity and density. This last observation by itself gives no exact collision with distinct points.
+
+\begin{proof}[Proof of Theorem~\ref{th:barrier}]
+The upper constant was computed in Section~\ref{sec:noise}. If $A$ is rank deficient there is already a collision. If $r\ge N/2$ the estimate $L_n\le s$ suffices. Assume full column rank and $r<N/2$.
+
+\emph{Choose a plane with little energy.}
+Begin in the whole space. In the current $k$-dimensional subspace let $b_i$ be the projected rows, $S=\sum_i b_i b_i^\top$, and $E=\operatorname{tr} S$. Removing the axis $u_j=b_j/\|b_j\|_2$ for a nonzero row reduces $E$ by $u_j^\top S u_j$. The average reduction with weights $\|b_j\|_2^2/E$ equals
+\[
+                 \frac{\operatorname{tr}(S^2)}{E}\ge E/k .
+\]
+Choose an axis attaining at least this reduction. Each chosen row projects to zero thereafter. Stopping at dimension two gives a plane orthogonal to $d-2$ selected rows with total energy at most $2\|A\|_F^2/d=2s^2$. For $d=2$ no reduction is needed.
+
+\emph{Cluster short projections.}
+Among the $N$ remaining rows, more than $N/2$ have projected length at most $2s/\sqrt N$. Otherwise the longer projections alone would exceed the energy bound. Let $\ell$ be the number of short projections. Order their unoriented angles on a circle of length $\pi$, retaining multiplicities and assigning zero projections arbitrary angles. We have $\ell\ge r+1$. The arcs joining each angle to its $r$th successor have total length $r\pi$, counting each gap $r$ times. Some arc containing $r+1$ indices has length at most $r\pi/\ell$. Take a unit vector $u$ in the plane perpendicular to its midpoint direction. For each of those indices,
+\[
+        |a_i^\top u|\le (2s/\sqrt N)\,r\pi/(2\ell)
+                      \le 2\pi sr/N^{3/2}.
+\]
+Together with the $d-2$ previously selected indices they give a set $J$ of size $d-1+r$ with
+\[
+        \|A_Ju\|_2\le 2\pi sr\sqrt{r+1}/N^{3/2}
+                     \le 2\sqrt2\,\pi s(r/N)^{3/2}.
+\]
+Apply Lemma~\ref{lem:double}.
+
+\emph{Remove the small components.}
+Project the $r+1$ clustered rows onto $u^\perp$. The total change is $\|A_Ju\|_2$, and the modified submatrix kills $u$. For unit rows use the nearest unit vector in $u^\perp$, choosing any one in case of a tie. The squared change is
+$2-2\sqrt{1-|a_i^\top u|^2}\le2|a_i^\top u|^2$. The collision follows from the last assertion of the lemma.
+\end{proof}
+
+\section{Two polynomials with small overlap}\label{sec:balance}
+
+We prove the finite lower bound in Theorem~\ref{th:curve}. The central difficulty is that the nodes and their weights are arbitrary. Bounds on the condition number in a fixed monomial basis disappear under a change of basis. We therefore work solely with the measured polynomials.
+
+If there are between two and $D+1$ effective projective directions, choose two of them. For each chosen direction, multiply one linear form vanishing on each of the other directions, then raise the degree to $D$ by factors nonzero on the chosen direction. The two resulting vectors are nonzero with disjoint supports. Equation~\eqref{eq:overlap} gives infinite distortion.
+
+Otherwise the evaluation seminorm is a norm,
+\[
+           \|P\|_\lambda^2=\sum_i\lambda_i^2 P(w_i)^2,
+\]
+since a nonzero form has at most $D$ projective zeros. Take an orthonormal basis $p_0,\ldots,p_D$ for this inner product. The point evaluation norm $R$ satisfies
+\begin{equation}\label{eq:R}
+ R(w)^2=\sum_{j=0}^D p_j(w)^2,\qquad
+ |P(w)|\le R(w)\|P\|_\lambda,\qquad
+ \sum_i\lambda_i^2 R(w_i)^2=D+1 .
+\end{equation}
+Indeed, the inequality is Cauchy--Schwarz on coefficients, and the final identity follows by interchanging sums. By \eqref{eq:overlap} it suffices to find two forms of large evaluation norm such that at every node at least one has absolute value at most $R$.
+
+\paragraph{Choosing axes.}
+The function $R$ is positive away from zero and absolutely homogeneous of degree $D$. Its unit level is compact, since $R$ has a positive minimum on the Euclidean unit circle. Maximize $|\det(a,b)|$ over $R(a)=R(b)=1$. The maximum is positive. Use $a,b$ as coordinate axes, composing the forms with the coordinate map and transforming the nodes by its inverse. With $R$ now written in these coordinates,
+\begin{equation}\label{eq:axes}
+          R(1,0)=R(0,1)=1,\qquad
+          R(u)R(v)\ge|\det(u,v)|^D.
+\end{equation}
+Indeed, rescale $u,v$ by $R(u)^{-1/D},R(v)^{-1/D}$ before applying maximality. Zero vectors are immediate. This argument uses no triangle inequality for $R^{1/D}$.
+
+\begin{lemma}[A weighted interval]\label{lem:interval}
+Let $W>0$ on $\R$ and suppose $W^2$ is a monic real polynomial of degree $2D$. For every $s_0>0$ there is a real polynomial $B$ of degree at most $D$ with
+\[
+ |B(x)|\le W(x)\quad(|x|\le s_0),\qquad
+ [x^D]B=\cosh G(W,s_0).
+\]
+Here $G(W,s_0)=\log(h(W,s_0)/(s_0/2)^D)$, where $h$ is the positive constant coefficient of a real polynomial $H$ without zeros in the closed unit disk, satisfying
+\[
+                    |H(e^{i\theta})|=W(s_0\cos\theta).
+\]
+For fixed $W$, $h$ is continuous in $s_0$ and tends to $W(0)$ as $s_0\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+We include the scalar spectral factorization. Multiply the Laurent polynomial $W^2(s_0(z+z^{-1})/2)$ by $z^{2D}$. The resulting real polynomial has degree $4D$, is reciprocal, has nonzero constant coefficient and has no unit circle zeros. The $2D$ outside roots, counted with multiplicity, are closed under conjugation. Use them as the roots of $H$. Then $H(z)H(1/z)$ and the original Laurent polynomial differ by a constant factor, positive by evaluation at $1$. Choose the scale for equality and the sign for $h_0=H(0)>0$. Matching the highest Laurent coefficient gives $h_0h_{2D}=(s_0/2)^{2D}$, where $H=\sum_j h_jz^j$.
+
+Define
+\[
+ B(s_0\cos\theta)=\Re\big(e^{-iD\theta}H(e^{i\theta})\big)
+     =\sum_{j=0}^{2D}h_jT_{|j-D|}(\cos\theta).
+\]
+This polynomial satisfies the claimed bound. Its leading coefficient is
+$2^{D-1}s_0^{-D}(h_0+h_{2D})=\cosh G(W,s_0)$.
+For two scales, apply the maximum modulus principle to the ratio of the two factors and its reciprocal. The ratio of their positive constant coefficients lies between the minimum and maximum ratios of the boundary moduli. Positivity and continuity of $W$ give continuity of $h$, and comparison with the constant $W(0)$ gives the limit.
+\end{proof}
+
+\paragraph{Balancing complementary intervals.}
+Apply Lemma~\ref{lem:interval} to
+\[
+             W_1(x)=R(x,1),\qquad W_2(y)=R(1,y)
+\]
+at scales $s_0$ and $1/s_0$. Both squares are monic by \eqref{eq:axes}. Denote the resulting factors, constants and logarithms by $H_j,h_j',G_j$, respectively. For $z=e^{i\theta}$ and $c=\cos\theta$, \eqref{eq:axes} gives
+\[
+ |H_1(z)H_2(-z)|=R(s_0c,1)R(1,-c/s_0)\ge(1+c^2)^D.
+\]
+The opposite sign in the second factor makes the determinant $-(1+c^2)$. The polynomial $S(z)=(\alpha+\alpha^{-1}z^2)/2$ has $|S(z)|^2=1+c^2$ on the circle. Apply the maximum modulus principle to $S^{2D}/(H_1(z)H_2(-z))$ and evaluate at zero. We obtain
+\[
+             h_1'h_2'\ge(\alpha/2)^{2D},
+         \qquad G_1+G_2\ge2D\log\alpha .
+\]
+As $s_0\downarrow0$, $G_1\to+\infty$, while $G_2$ stays bounded above since
+$h(W,t)\le\max_{|x|\le t}W(x)=O(t^D)$ for large $t$. As $s_0\to\infty$ their roles reverse. Continuity gives a scale with $G_1=G_2\ge D\log\alpha$.
+
+Homogenize the two polynomials from the lemma,
+\[
+       P(x,y)=y^D B_1(x/y),\qquad Q(x,y)=x^D B_2(y/x),
+\]
+using polynomial extension on the axes. Then $P(1,0),Q(0,1)\ge\cosh(D\log\alpha)=T_D(\sqrt2)$. By \eqref{eq:R} and \eqref{eq:axes} each evaluation norm is at least that large. If $|x|\le s_0|y|$ then $|P(x,y)|\le R(x,y)$, and if $|x|\ge s_0|y|$ then $|Q(x,y)|\le R(x,y)$. These two regions cover the plane. By \eqref{eq:R} the overlap of the measured vectors is at most $\sqrt{D+1}$. This proves the claimed finite lower bound by \eqref{eq:overlap}.
+
+\section{Changing the measurements}\label{sec:rank}
+
+Adding sensors may move some rows off the curve. The following result allows a perturbation of arbitrary size in every row, subject only to a rank bound.
+
+\begin{theorem}[Residual polynomial space]\label{th:rank}
+Let $A_0$ have the form \eqref{eq:eval} with $D=d-1$, and $A=A_0+E$ with $\rank E\le b$. Put $h=\lfloor d/(b+1)\rfloor$. If $h\ge2$, then
+\[
+                  \kappa_n(A)\ge\kappa_{\ph}(A)\ge K(h).
+\]
+If every row of $E$ is a linear combination of evaluations at the same $j$ nodes, the bound also holds with $h=d-j\ge2$. In either case, for any further perturbation $F$ with $B=A+F\ne0$ and $\delta=\|F\|_{\op}/\|B\|_{\op}$,
+\begin{equation}\label{eq:perturb}
+            \frac1{\kappa_n(B)}\le\frac1{\kappa_{\ph}(B)}
+                 \le\frac{1+\delta}{K(h)}+\sqrt2\,\delta .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose first that $A$ is injective as a linear map. Let $\ell_i$ be at most $b$ linear functionals spanning the row space of $E$ on $V_{d-1}$. Seek a nonzero form $Q\in V_{d-h}$ such that
+\[
+             \ell_i(QR)=0\qquad(R\in V_{h-1},\ \text{all }i).
+\]
+Testing a basis in $R$ gives at most $bh$ equations and there are $d-h+1\ge bh+1$ unknown coefficients. Multiplication by $Q$ is injective in the polynomial ring. Thus the image of $A$ contains the $h$-dimensional space of vectors $(\lambda_i Q(w_i)R(w_i))_i$, which requires at least two effective projective directions. Apply the finite bound of Theorem~\ref{th:curve}. For the second assertion use a product of $j$ linear factors vanishing at the designated nodes. If $A$ has a kernel, the unperturbed distortions are infinite.
+
+For the perturbation, Lemma~\ref{lem:phase} gives unit vectors $u,v$ with $\meet{Au}{Av}\le\|A\|_{\op}/K(h)$, taking a common unit null vector in the rank-deficient case. In each coordinate retain the original choice of the smaller term. The new minimum cannot exceed the absolute value of that choice for $B$. Consequently
+\[
+ \meet{Bu}{Bv}
+ \le \|A\|_{\op}/K(h)+(\|Fu\|_2^2+\|Fv\|_2^2)^{1/2}.
+\]
+Use $\|A\|_{\op}\le(1+\delta)\|B\|_{\op}$ and Lemma~\ref{lem:phase}.
+\end{proof}
+
+For fixed distortion one needs $b=\Omega(d)$, and polynomial distortion requires $b=\Omega(d/\log d)$, since $\log K(h)\ge(h-1)(\log\alpha-1/2)-\log2$. Extra rows can be treated as changes to rows of weight zero. For example, append a row $v(0)+v(1)$ to any number of rows $v(t)=(1,t,\dots,t^{d-1})$. Taking $v(0)$ as the last baseline row leaves a change supported on a single evaluation. Even after weighting and a common invertible change of basis, the distortion is at least $K(d-1)$ for $d\ge3$.
+
+The dimension guarantee for the common factor method is sharp. For $j'=h+1\le d$, partition $d-j'+1$ distinct projective nodes into at most $b$ groups of size at most $j'$, possible since $d-j'+1\le bj'$. Take as functionals the sums of evaluations in each group. If $Q\in V_{d-j'}$ annihilates all these functionals after multiplication by every $R\in V_{j'-1}$, interpolate within each group to isolate each node. Then $Q$ vanishes at all $d-j'+1$ nodes, so $Q=0$. This concerns the dimension argument alone. The optimal distortion as a function of perturbation rank remains open here.
+
+\section{Explicit upper bounds on the curve}\label{sec:upper}
+
+\begin{proposition}[An equiangular table]\label{pr:equi}
+Equip $V_D$ with the norm obtained by integrating its square on $(\cos\theta,\sin\theta)$ against $d\theta/\pi$ on $[0,\pi)$. Use any orthonormal basis and sample at $\theta_j=j\pi/m$, $0\le j<m$, with weights $1/\sqrt m$. If $m\ge8D^2$, there are absolute constants $c,C>0$ such that
+\[
+       cD^{-1/4}\alpha^D\le \kappa_2(A)=\kappa_{\ph}(A)
+                                 \le C\sqrt D\,\alpha^D .
+\]
+\end{proposition}
+\begin{proof}
+Products of two restricted forms are trigonometric polynomials of degree at most $D$ in $2\theta$. Grid averaging equals integration, as the geometric sums of all nonconstant modes vanish. Hence $A^\top A=I$. Rotation acts orthogonally and transitively on the circle, so the evaluation vectors have equal length. Scaling all rows to unit length leaves the distortion unchanged.
+
+For the lower bound take $P(\theta)=T_D(\sqrt2\cos\theta)$ and $Q(\theta)=T_D(\sqrt2\sin\theta)$. The parity of $T_D$ allows homogenization by powers of $X^2+Y^2$. The smaller absolute value never exceeds one. On $|\theta|\le1/(4\sqrt D)$, the function $\acosh(\sqrt2\cos\theta)$ is at least $\log\alpha-C_0\theta^2$ by its bounded second derivative and zero derivative at zero. Thus $|P|\ge c_0\alpha^D$ there. Integrating the square over the positive half of this interval gives a norm of at least $cD^{-1/4}\alpha^D$. The same holds near $\pi/2$ for $Q$. Use exact averaging and \eqref{eq:overlap}.
+
+For the upper bound take any two forms of norm one, writing $P,Q$ also for their restrictions. Let
+\[
+ \eps^2=\frac1m\sum_{j=0}^{m-1}
+       \min\{|P(\theta_j)|^2,|Q(\theta_j)|^2\}.
+\]
+At least half of the grid indices pick the same form, say $P$, as a minimizer. Thus $\eps>0$, since otherwise $P$ has more than $D$ projective zeros. At most $m/(8D)$ of the indices picking $P$ can have $|P|^2>8D\eps^2$.
+
+On the full circle, $R(\phi)=P(\phi/2)^2$ is a trigonometric polynomial of degree at most $D$. The set $R\le8D\eps^2$ is either the whole circle or a union of at most $2D$ closed arcs, counting isolated points. In the latter case every component contains a zero of the nonzero trigonometric polynomial $R-8D\eps^2$, whose zeros are bounded in number by multiplying by $e^{iD\phi}$ and counting ordinary polynomial roots. Each arc contains a fraction of grid points at most its normalized length plus $1/m$. The normalized length of the set is therefore at least
+\[
+                 \frac12-\frac1{8D}-\frac{2D}{m}
+                    \ge\frac12-\frac3{8D}.
+\]
+The sharp trigonometric Remez inequality of Tikhonov and Yuditskii \cite[Theorem 1.1]{remez} gives, with $\sigma=\pi+3\pi/(4D)<2\pi$,
+\[
+   1\le\|R\|_\infty\le8D\eps^2 T_{2D}\bigl(\sec(\sigma/4)\bigr).
+\]
+Indeed $R/(8D\eps^2)$ is bounded by one on a set of length at least $2\pi-\sigma$. The function $\acosh(\sec x)$ has bounded derivative on $[\pi/4,7\pi/16]$ and value $\log\alpha$ at $\pi/4$. Hence the Chebyshev factor is at most $C_1\alpha^{2D}$. Lemma~\ref{lem:phase} now gives the upper bound.
+\end{proof}
+
+This and the finite obstruction prove the asserted limit in Theorem~\ref{th:curve}. The row count in Proposition~\ref{pr:equi} is sufficient. The proof does not determine how few rows attain that exponential rate.
+
+\begin{proposition}[Rational samples for any cloud size]\label{pr:grid}
+Take $d=D+1$, $m=nD+1$ and rows $(1,t_i,\ldots,t_i^D)$ with $t_i=i/(nD)$, $0\le i\le nD$. With or without normalizing each row to unit length,
+\[
+     \kappa_n(A)\le \sqrt{mdn}\,H(2+\sqrt d\,H)^{n-1},
+          \qquad H=\sqrt d\,(4en)^D .
+\]
+The directions admit integer representatives with $O(D\log(nD+1))$ bits per entry.
+\end{proposition}
+\begin{proof}
+If $|a_i^\top w|\le E$ on any $d$ rows, the polynomial with coefficients $w$ has values bounded by $\sqrt d E$ at these nodes. Order the nodes. The Lagrange denominator at node $j$, starting from zero, has absolute value at least $(nD)^{-D}j!(D-j)!$. Each numerator has coefficient $\ell^1$ norm at most $2^D$ by multiplication of the linear factors. Thus
+\[
+ \|w\|_2\le\sqrt d E\,2^D(nD)^D\sum_{j=0}^D\frac1{j!(D-j)!}
+ \le HE,
+\]
+using $D!\ge(D/e)^D$.
+
+Initially choose the sorted matches in each row. Every individual residual has size at most $E_0=\rho_A$. Given row matches of the remaining points with residuals bounded by $E_j$, fix a left point. Some right partner occurs in at least $d$ rows, since $m>n(d-1)$. The pair has Euclidean separation at most $HE_j$. Delete both points in every row. In a row where they had different partners, match the two orphaned partners. The two old residuals and the projected separation bound the new residual by $E_{j+1}=(2+\sqrt d H)E_j$. Iteration constructs a global matching of cost at most $\sqrt n HE_{n-1}$. Finally $U_n\le\sqrt{md}$, and multiplying the raw rows by $(nD)^D$ gives the claimed integers.
+\end{proof}
+
+For fixed $n$, the logarithm of this upper bound is $O_n(D)$. Together with Theorem~\ref{th:curve}'s lower bound this proves its last assertion. The estimate is a guarantee for a specific table and can be large even for moderate dimensions.
+
+\section{A contrasting guarantee for spherical directions}
+
+The geometric restriction in Theorem~\ref{th:curve} matters even when the number of rows is generous. We give a self-contained estimate using the projective uniformity argument of \cite[Theorem 12]{dym}. A small net and an operator bound allow us to count the rows lost in passing from a net point to an arbitrary direction.
+
+\begin{theorem}[One random matrix for all clouds]\label{th:spherical}
+Let the rows of $A$ be independent and uniform on $\sph^{d-1}$. Write
+\[
+       a=\frac{1}{2n^2},\qquad b=\frac a{32},\qquad
+       m\ge \frac{4d}{a}\log\big(1+16/(b\sqrt a)\big).
+\]
+With probability at least $1-e^{-m/2}-e^{-am/4}$,
+\[
+       L_n(A)\ge b\sqrt{m/(2d)},\quad
+       U_n(A)\le4\sqrt{m/d},\quad
+       \kappa_n(A)\le 256\sqrt2\,n^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Set $G=\sqrt d\,A$. For a fixed unit vector $x$, one entry $Z$ of $Gx$ has the distribution of $\sqrt d\,g_1/\|g\|_2$, with $g$ standard Gaussian in $\R^d$. For $0<u\le1$, conditioning on the last $d-1$ coordinates and bounding the density of $g_1$ by its peak gives
+\[
+ \Pr(|Z|\le u)\le \sqrt{2/\pi}\,\frac{u\,\mathbb E\|(g_2,\dots,g_d)\|_2}
+                                    {\sqrt{d-u^2}}\le u.
+\]
+Also $\mathbb E e^{Z^2/4}\le\sqrt2$. Indeed, the radius of $g$ is independent of its direction and $\mathbb E\|g\|_2^2=d$. Condition on the direction and apply Jensen to $e^{g_1^2/4}$.
+
+For $0<\xi\le1$ a Euclidean $\xi$-net of the unit sphere exists with cardinality at most $(1+2/\xi)^d$, by packing disjoint radius-$\xi/2$ balls about a maximal separated set. For each fixed $x$,
+\[
+  \Pr(\|Gx\|_2>2\sqrt m)\le \exp\big(-(1-\tfrac12\log2)m\big).
+\]
+Take a $1/2$-net and use the triangle inequality to bound the operator norm by twice the maximum on it. The hypothesis implies $m\ge 12d$, so $\|G\|_{\op}\le4\sqrt m$ except with probability at most $e^{-m/2}$.
+
+Now take a net with $\xi=b\sqrt a/8$. At any fixed net point at most $am/2$ rows have absolute projection at most $2b$, except with probability at most $e^{-am/2}$. In fact each row lands in this small interval with probability at most $2b=a/16$. A union bound over subsets of size $k=\lceil am/2\rceil$ gives $(em a/(16k))^k\le(e/8)^k\le e^{-am/2}$. The full net costs a factor at most $e^{am/4}$.
+
+On both good events any unit direction lies within $\xi$ of a net point, and the squared norm of the projection difference is at most $16m\xi^2=amb^2/4$. Thus at most $am/4$ further rows can cross from above $2b$ to at most $b$ in absolute value. In particular, every unit direction has at most $am$ rows with absolute projection at most $b$ under $G$.
+
+Apply this statement to the at most $n^2$ normalized nonzero differences $x_j-y_k$. At least $m/2$ rows give an absolute projection of at least $b$ times the length on \emph{every} difference, including the zero differences. In each such row the sorted permutation incurs squared cost at least $b^2\dist(X,Y)^2$. Sum and divide by $d$. This reasoning holds simultaneously for all clouds. The operator bound gives the other two conclusions.
+\end{proof}
+
+\paragraph{What remains open.}
+At fixed $n$, Theorems~\ref{th:barrier} and \ref{th:spherical} locate the order of surplus needed for bounded distortion. They leave a wide gap in the optimal constants and give no sharp rate for the best unrestricted matrix at sublinear surplus. On the curve the optimal two-point exponential base uses freedom to increase the sample count. For more than two points we have an exponential interval of possibilities even with that freedom. The estimates concern the metric information in the data. They give no efficient decoder for noisy clouds.
+
+\paragraph{AI assistance and verification.}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. Lean~4 checked the submatrix transfer, the two-group barrier and its calibration bounds, and parts of the polynomial obstruction. In particular the balanced-polynomial bound was checked with hypotheses on an orthonormal evaluation basis. Constructing this basis from arbitrary weighted samples, the full low-rank and sampling arguments and the minimax statement are not claimed as end-to-end formalizations.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{bt} R. Balan and E. Tsoukanis.
+\href{https://doi.org/10.1109/SampTA59647.2023.10301202}{Relationships between the phase retrieval problem and permutation invariant embeddings}.
+SampTA, 2023, 1--6. \href{https://arxiv.org/abs/2306.13111v2}{Author version}.
+\bibitem{bw} R. Balan and Y. Wang.
+\href{https://doi.org/10.1016/j.acha.2014.07.003}{Invertibility and robustness of phaseless reconstruction}.
+Appl. Comput. Harmon. Anal. 38 (2015), 469--488.
+\bibitem{dym} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{Quantitative bounds for sorting-based permutation-invariant embeddings}.
+IEEE Trans. Inform. Theory 72 (2026), 4297--4311. Numbering follows \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}.
+\bibitem{fopt} D. Freeman, T. Oikhberg, B. Pineau and M. A. Taylor.
+\href{https://doi.org/10.1007/s00208-023-02758-9}{Stable phase retrieval in function spaces}.
+Math. Ann. 390 (2024), 1--43. \href{https://arxiv.org/abs/2210.05114v1}{Author version}.
+\bibitem{shmalo} Y. Shmalo.
+\href{https://doi.org/10.1017/S0004972726101713}{Extreme least singular values of Gaussian row submatrices and a phase retrieval stability problem}.
+Bull. Aust. Math. Soc., published online 2026.
+\bibitem{remez} S. Tikhonov and P. Yuditskii.
+\href{https://doi.org/10.1007/s00365-019-09473-2}{Sharp Remez inequality}.
+Constr. Approx. 52 (2020), 233--246. \href{https://arxiv.org/abs/1809.09726v2}{Author version}.
+\bibitem{why} S. Wen, C. E. H\"aggblom and X. Yang.
+\emph{Universality of smallest singular values of random row submatrices and phase retrieval problems}.
+\href{https://arxiv.org/abs/2611.06736v1}{arXiv:2611.06736v1}, 2026.
+\bibitem{xia} Y. Xia, Z. Xu and Z. Xu.
+\href{https://doi.org/10.1090/mcom/4042}{Stability in phase retrieval: Characterizing condition numbers and the optimal vector set}.
+Math. Comp. 94 (2025), 2931--2960. \href{https://arxiv.org/abs/2404.07515v2}{Author version}.
+\end{thebibliography}
+\end{document}

@@ -4,6 +4,12 @@ Exact recovery says that distinct point clouds give different readings. It does 
 
 We compare the best global matching of the input clouds with the Euclidean distance between their row-wise sorted projections. The distortion is the ratio of upper and positive lower Lipschitz constants.
 
+## Manuscript
+
+- **Noise amplification in sorted linear projections: Redundancy, moment curves and real phase retrieval** · [English PDF](papers/stability/en/main.pdf) · [LaTeX](papers/stability/en/main.tex)
+
+These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English).
+
 ## Verified results
 
 - `R122Barrier.universal`: for at least two points, dimension d ≥ 2 and m = 2d − 2 + r real rows with r ≥ 1, distortion is at least $((d+r)/r)^{3/2}/(2\sqrt{2}\pi)$. At m = 2d the bound grows as $d^{3/2}$. Uniformly bounded distortion therefore requires r to grow at least linearly in d.
