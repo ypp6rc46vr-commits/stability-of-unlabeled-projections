@@ -1,6 +1,10 @@
 # How many rows does a moment-curve frame need after erasures?
 
-Jiming Zhang · Research preprint · [English PDF](en/main.pdf) · [LaTeX](en/main.tex) · [Assumptions and scope](SCOPE.md)
+Jiming Zhang · **[Current paper and proof package](v06/)** · [English PDF](v06/en/main.pdf) · [LaTeX](v06/en/main.tex) · [中文译稿](v06/zh/main.pdf) · [中文源码](v06/zh/main.tex)
+
+## Archived verification package
+
+The notes below describe the earlier proof snapshot in this directory. See the [version archive](../../ARCHIVE.md) for its text and corrections.
 
 We sample a real homogeneous polynomial of degree $D$ in two variables at $m$ directions. Only $\lceil m/k\rceil$ samples survive, with a fixed integer $k\ge 2$. How many directions are needed to keep the worst condition number within a polynomial factor of $\cot(\pi/(4k))^D$?
 

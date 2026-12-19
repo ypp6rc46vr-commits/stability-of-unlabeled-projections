@@ -4,7 +4,7 @@ Exact recovery says that distinct point clouds give different readings. It does 
 
 We compare the best global matching of the input clouds with the Euclidean distance between their row-wise sorted projections. The distortion is the ratio of upper and positive lower Lipschitz constants.
 
-## Manuscripts
+## Current manuscripts
 
 - **Noise amplification in sorted linear projections: Redundancy, moment curves and real phase retrieval** · [English PDF](papers/stability/en/main.pdf) · [LaTeX](papers/stability/en/main.tex) · [中文译稿](papers/stability/zh/main.pdf) · [中文源码](papers/stability/zh/main.tex)
 - **How many rows does a moment-curve frame need after erasures?** · [English v06](papers/erasures/v06/en/main.pdf) · [LaTeX](papers/erasures/v06/en/main.tex) · [中文译稿](papers/erasures/v06/zh/main.pdf) · [中文源码](papers/erasures/v06/zh/main.tex) · [Proofs and scope](papers/erasures/v06/) · [Lean ZIP](papers/erasures/v06/lean-source.zip)
@@ -16,9 +16,7 @@ These are research preprints, not peer-reviewed publications. See the [proof ind
 
 The [second paper](papers/erasures/v06/) asks how well a polynomial can be recovered when only a fixed fraction of its samples survive. The basis must be chosen before the surviving rows are known. The cost is the worst spectral condition number of a retained matrix, not the distortion of matching two point clouds.
 
-The [current revision](papers/erasures/v06/) includes this correction. See [all changes and examples](papers/erasures/v06/ERRATA.md) and the [archived version 2](papers/erasures/).
-
-**Correction to equation (9) in the second paper (English version 2).** In [line 237](papers/erasures/en/main.tex#L237), require $0<\beta$ as well as $|c|+\beta<\pi/2$. The parameter is the positive angular half-width. With the printed inequality alone, $c=0$ and $\beta=-3\pi/4$ give endpoints $-1,1$ but a negative right-hand side. All applications use positive half-widths. The theorem statements are unchanged.
+[Current corrections and examples](papers/erasures/v06/ERRATA.md) · [Version archive](ARCHIVE.md)
 
 ## Noise amplification: verified results
 
