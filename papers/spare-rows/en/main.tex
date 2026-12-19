@@ -1,0 +1,557 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=25.4mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155260}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\allowdisplaybreaks
+\raggedbottom
+\author{Jiming Zhang}
+\date{}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ang}{\operatorname{ang}}
+\setlength{\emergencystretch}{1.4em}
+\title{\bfseries Distortion of sorted projections with few spare rows\\[4pt]
+\large A dimension bound for pairs and triples}
+\hypersetup{pdftitle={Distortion of sorted projections with few spare rows}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $d\ge3$, an unordered pair of points in $\R^d$ can be recovered from its sorted projections along $2d-1$ suitably chosen directions. For a nonzero matrix, how much can sorting contract distances if the largest expansion is normalized to one? We prove that the distortion is at least a constant times $d^{1+\sqrt3/2}$ for every real measurement matrix of this size, with infinite distortion when the lower constant vanishes. The same bound holds for three points with $2d$ rows, even when testing contraction only on a noncollinear centered triangle and its reflection through the origin. With a fixed number of additional rows the exponent stays strictly above $3/2$. We count sets of almost vanishing rows on two-dimensional kernels. Controlling both the lengths of restricted rows and the number of possible kernel directions for each set removes a logarithmic loss in the count. For full spark matrices we also derive necessary conditions on row lengths for distortion of the order of our bound.
+\end{abstract}
+
+\section{The cost of losing the correspondence}
+A sensor that observes a cloud along a line may report the positions of all points but lose their names. Two clouds can then have a different best matching at every sensor. Even when the collection of lists determines the cloud, this extra freedom can compress distances. We ask how much compression is unavoidable when the number of sensors barely exceeds a known obstruction to recovery.
+
+Throughout, the ambient dimension is $d\ge3$ and the cloud size is $n\ge2$. For a real $m\times d$ matrix $A$ with row functionals $a_i$, let $\Phi_A(X)$ have row $i$ equal to the increasing rearrangement of $(a_i x_j)_{j=1}^n$. The cloud $X$ is a multiset, so a point can occur more than once. Put
+\[
+ \dist(X,Y)^2=\min_{\sigma\in S_n}\sum_{j=1}^n\|x_j-y_{\sigma(j)}\|^2,\qquad
+ \rho_A(X,Y)=\|\Phi_A(X)-\Phi_A(Y)\|_F .
+\]
+The lower and upper constants $L_n(A)$ and $U_n(A)$ are the infimum and supremum of $\rho_A/\dist$ over distinct clouds. Within each scalar measurement, sorting minimizes squared matching cost, as one sees by uncrossing inversions. Thus a global matching gives $U_n(A)\le U:=\|A\|_{\op}$, and translating a cloud along a top right singular vector gives equality. Write
+\[
+ \kappa_n(A)=U/L_n(A),\qquad
+ \kappa_\triangle(A)=U/L_\triangle(A).
+\]
+In this dimension range $L_\triangle$ restricts the infimum to $X,-X$ with $X$ a noncollinear triple of centroid zero. The numerator stays unchanged, so $\kappa_3\ge\kappa_\triangle$. We assign infinite distortion whenever the lower constant vanishes, including for the zero matrix.
+
+For a positive integer $r$ define
+\begin{equation}\label{eq:parameters}
+ p=\frac{r-3+\sqrt{r^2+2r+9}}2,\qquad
+ \alpha=\frac{p+2}{p+3}=\frac pr,\qquad
+ \gamma=\frac1{p+2},\qquad H_r(d)=d^{3/2+\gamma}.
+\end{equation}
+The identity $p(p+3)=r(p+2)$ gives $r-1<p<r$, $\alpha>1/2$ and $\alpha(1+\gamma)=1$.
+
+\begin{theorem}[Fixed surplus]\label{th:main}
+Fix an integer $r\ge1$ and put $s=d-1+r$. For all $d\ge3$ and every real matrix $A$ with $d$ columns,
+\begin{align*}
+ m=2d-2+r:\quad&
+ \kappa_2(A)\gtrsim_r H_r(d),\qquad
+ \min_{|S|=s}\sigma_{\min}(A_S)\lesssim_r U/H_r(d),\\
+ m=2d-1+r:\quad&
+ \kappa_3(A)\ge\kappa_\triangle(A)\gtrsim_r H_r(d).
+\end{align*}
+Here $A_S$ consists of the rows indexed by $S$. The comparison constants depend only on $r$.
+\end{theorem}
+
+At $r=1$ we have $p=\sqrt3-1$ and $H_1(d)=d^{1+\sqrt3/2}$. In particular, any $(2d-1)\times d$ matrix with orthonormal columns has a square row submatrix of least singular value $O(d^{-1-\sqrt3/2})$. Whitening the entire matrix therefore leaves a severe obstruction. The theorem gives no matching construction.
+
+\paragraph{Row counts.}
+We call $2d-1$ for pairs and $2d$ for triples the critical counts here, measuring from the following obstructions. Dym et al.~\cite[Theorems 4 and 5]{dym} give injectivity for any full spark matrix with at least $n(d-1)+1$ rows and noninjectivity for every matrix with at most $q(d-1)$ rows, where $q=1+\floor{\log_2 n}$. Full spark means that any $d$ rows are independent. This settles the count for pairs. Lester and S{\o}rensen~\cite[Theorem 1.2]{ls} show that even $2d-1$ rows fail for triples. We need no sufficiency result for triples. At general $n$ the comparison counts below need not be optimal.
+
+\paragraph{Phase retrieval.}
+Balan and Tsoukanis~\cite[Theorem 3]{bt} relate pair separation to recovering $x$ up to sign from $|Ax|$. The constants also agree. For $X=c\pm x$, $Y=c'\pm y$, dividing the two squared distances by two gives, respectively,
+\[
+ \|c-c'\|^2+\min_{\pm}\|x\pm y\|^2,\qquad
+ \|A(c-c')\|^2+\|\,|Ax|-|Ay|\,\|^2 .
+\]
+Taking $y=0$ shows that the lower constant for amplitudes is at most $\sigma_{\min}(A)$, so centering suffices to attain the same infimum for pairs, as in~\cite[Lemma 4]{zhang}. Xia, Xu and Xu~\cite[Theorem 2.2]{xia} give, in our dimension range $d\ge3$, the real lower bound $\sqrt{\pi/(\pi-2)}$ for the amplitude condition number, independently of row count. In dimension one any nonzero column multiplies all scalar distances modulo sign by its Euclidean norm, giving condition number one.
+
+Balan and Wang~\cite[Theorem 4.3 and Section 5]{bw} express stability for phase-retrievable frames using complementary subframes. At $2d-1$ rows they report, after (5.1), a preliminary $O(Md^{-3/2})$ bound for the worst square submatrix when all row norms are at most $M$. Our estimate uses $U$, which can exceed $M$. Our argument does not give an exponential bound for general bounded rows. For independent standard Gaussian entries the minimum singular value over square row submatrices at this count is $4^{-d+o_{\Pr}(d)}$ by Shmalo~\cite[Corollary 1.2]{shmalo}. Wen, H\"aggblom and Yang~\cite[Theorems 1.1 and 1.3]{why} obtain exponential rates for independent copies of a centered variance-one subgaussian variable with bounded density, including rectangular row submatrices. In their notation the aspect ratio $N_m/m$ tends to a constant greater than one. The feasible row surplus $r_m$ is fixed or satisfies $(r_m+1)\log m=o(m)$, with the latter rate normalized using $r_m+1$. Our estimates are deterministic and allow arbitrary scaling of individual rows.
+
+\paragraph{Comparison with a general bound.}
+With precisely the distances above, \cite[Theorem 1]{zhang} gives
+\begin{equation}\label{eq:previous}
+ \kappa_n(A)\ge \frac1{2\sqrt2\,\pi}
+ \left(\frac{m-d+2}{u}\right)^{3/2},\qquad
+ m=q(d-1)+u,\quad u\ge1.
+\end{equation}
+This estimate applies also when $u$ grows. Its lower-constant estimate uses $\|A\|_F/\sqrt d$. The separate calibration estimate assumes $u<(m-d+2)/2$ and bounds the Frobenius cost of changing at most $u+1$ rows to destroy injectivity. For fixed $n,u$ the corollary below raises the power of $d$ in this distortion bound. We retain \eqref{eq:previous} whenever it gives more. We do not strengthen the calibration conclusion.
+
+\begin{corollary}[Transfer to larger clouds]\label{cor:many}
+Let $n\ge2$, $q=1+\floor{\log_2 n}$ and fix an integer $r\ge1$. For $d\ge3$ we have $\kappa_n(A)\gtrsim_r H_r(d)$ in each of the two regimes
+\begin{align*}
+ &m=q(d-1)+r,\\
+ &m=q(d-1)+1+r,\qquad n\ge3\cdot 2^{q-2}.
+\end{align*}
+No full spark assumption is required. The second condition measures $r$ from the stronger obstruction in \cite[Theorem 1.2(b)]{ls}. In that range of $n$ noninjectivity at the first line's $r=1$ follows from the same reference.
+\end{corollary}
+\begin{proof}
+We apply the submatrix transfer of \cite[Lemma 5]{zhang}. If rows outside $J$ kill a common $v\ne0$, replace clouds $X,Y$ of size $k$ by
+\[
+ X\uplus(Y+tv),\qquad Y\uplus(X+tv).
+\]
+For large $t$, any cross-block match alone costs more than the entire within-block matching. The input distance becomes $\sqrt2\,\dist(X,Y)$. The omitted rows give identical lists, while on $J$ matching separately within each block gives output distance at most $\sqrt2\,\rho_{A_J}(X,Y)$. Hence $L_{2k}(A)\le L_k(A_J)$. Padding both clouds with identical sufficiently distant points preserves input distance and cannot increase output distance.
+
+Delete $q-2$ groups of $d-1$ rows. Each group has a common nonzero null vector. The remaining matrix has $2d-2+r$ or $2d-1+r$ rows, respectively. Starting with two or three points, restore each group by doubling. The final sizes before padding are $2^{q-1}\le n$ and $3\cdot 2^{q-2}\le n$, respectively. The operator norm can only increase when restoring rows. Theorem~\ref{th:main} therefore applies, also if the smaller matrix has lower constant zero.
+\end{proof}
+
+For example, at $n=6$ and $m=3(d-1)+2$, the first line uses $r=2$ and the second uses $r=1$. The latter gives the larger exponent. This distinction comes from the size of the initial cloud.
+
+\paragraph{Plan of the proof.}
+After reduction to full spark, the common kernel of any $d-2$ rows is a plane. Short rows on that plane with close kernel lines force a large inverse norm. One plane gives the scale $d^{3/2}$. To go further, we count the same configurations after marking one of their rows. The mark belongs to the counted set. In the reverse construction a source row is removed from the defining constraints, and a new group of candidates excludes that row. We control how many source directions can yield a given group, including the case of a single source in an arc, and sum over row lengths. Section~\ref{sec:necessary} returns to this count to deduce necessary conditions near the bound. Section~\ref{sec:tour} gives a separate conditional improvement using angles in larger kernels.
+
+\section{From contraction to a matrix ratio}\label{sec:ratio}
+Throughout the proof use the row counts of Theorem~\ref{th:main}. Write $G_0(v)=\|Av\|$ and define
+\[
+ h(v)=
+ \begin{cases}
+ G_0(v)&\text{for pairs},\\
+ \min_i\|A_{-i}v\|&\text{for triples},
+ \end{cases}
+\]
+where $-i$ indicates deletion of row $i$. For triples this minimum need not be a norm. When every $s$ rows have rank $d$, put
+\begin{equation}\label{eq:K}
+ K=\max\left\{\sup_{v\ne0}\frac{G_0(v)}{h(v)},\
+       \max_{|S|=s}\sup_{v\ne0}\frac{h(v)}{\|A_Sv\|}\right\}.
+\end{equation}
+All denominators are positive off zero, and the suprema are attained on the unit sphere.
+
+\begin{lemma}\label{lem:bridge}
+If some $s$ rows have rank less than $d$, the relevant lower constant $L_2$ or $L_\triangle$ is zero. Otherwise
+\[
+ \kappa_2\ge K,\quad \min_{|S|=s}\sigma_{\min}(A_S)\le U/K
+ \quad\text{for pairs},\qquad
+ \kappa_\triangle\ge K/(2\sqrt2)\quad\text{for triples}.
+\]
+Consequently it suffices to prove $K\gtrsim_r H_r(d)$ for full spark matrices.
+\end{lemma}
+\begin{proof}
+For pairs let $u$ be a unit vector and $v$ a unit vector annihilated by the $d-1$ rows outside $S$. Compare $\pm(u+v)$ with $\pm(u-v)$. Their distance is $2\sqrt2$ and the squared output distance is
+\[
+ 8\sum_i\min\{|a_i u|^2,|a_i v|^2\}\le8\|A_Su\|^2.
+\]
+Take a null vector on $S$ if possible. Otherwise take $S,u$ maximizing $G_0(u)/\|A_Su\|$, which equals $K$ since this ratio is at least one.
+
+For triples write $u=v+w$ with $v,w$ independent and $b=\min(\|u\|,\|v\|,\|w\|)$. Compare $X=(u,-v,-w)$ with $-X$. The identity costs four times the sum of the three squared norms. A three-cycle costs that sum and a transposition costs six times the squared norm of the fixed vector. Thus $\dist(X,-X)\ge\sqrt3\,b$. Choosing the best transposition separately in each row gives
+\begin{equation}\label{eq:triangle}
+ L_\triangle\le\frac{\sqrt2}{b}
+ \left(\sum_i\min\{|a_i u|^2,|a_i v|^2,|a_i w|^2\}\right)^{1/2}.
+\end{equation}
+For any unit $u$ take a unit $v$ perpendicular to $u$ and annihilated by a row maximizing $|a_i u|$, possible since $d\ge3$. With $w=u-v$ we have $b=1$, so $L_\triangle\le\sqrt2 h(u)$. This handles the first ratio in \eqref{eq:K}.
+
+For the second ratio let $B=A_{S^c}$, which has $d$ rows. First suppose $A_S$ is rank deficient and fix a unit $u$ with $A_Su=0$. If $Bu$ has at most one nonzero coordinate, the previous argument gives zero. Still with $A_Su=0$, suppose now that $Bu$ has at least two nonzero coordinates. If $B$ is invertible, split $Bu$ into two nonzero vectors of disjoint support and take their preimages $v,w$. If $B$ is singular, take $0\ne v\in\ker B$ and $w=u-v$. In both cases $v,w$ are independent since the two preimages are independent in the first case and $Bu\ne0$ in the second. Every row annihilates one of the three vectors.
+
+Now assume that every $s$ rows have rank $d$ and the second ratio attains $K$. Since $\kappa_\triangle\ge1$, we may take $K\ge2$. Choose a maximizing set and vector, scaled so that $h(u)=1$ and $\|A_Su\|=1/K$. After deleting a largest coordinate of $Bu$ the remaining squared norm is at least $1-K^{-2}\ge3/4$. If $B$ is invertible, partition the coordinates into two groups of squared mass at least $1/4$ each. Take a largest coordinate alone if it meets the threshold, and otherwise accumulate until first reaching $1/4$, using less than $1/2$. Pull the two parts back as before. If $B$ is singular choose $v\in\ker B$ of length $1/U$ and set $w=u-v$, so $Bw=Bu$. In both cases $Ub\ge1/2$ and only $S$ contributes to \eqref{eq:triangle}. This yields the asserted bound.
+
+Finally perturb $A$ by a scalar multiple of a fixed full spark matrix, for example a Vandermonde matrix on distinct real nodes. Every maximal minor has a nonzero leading coefficient. Arbitrarily small perturbations therefore give full spark. Where every $s$ rows have rank $d$, the finitely many denominators in \eqref{eq:K} stay uniformly positive on the sphere locally. Thus $K$ is continuous there. Only $K$ needs to pass to the limit.
+\end{proof}
+
+Assume full spark from now on. The row discarded in $h(v)$ may depend on $v$. The following fixed choice permits counting several directions together.
+
+\begin{lemma}[One deletion for each set]\label{lem:fixed}
+For $|S|=s$ set $C_S=A A_S^\dagger$ with the Moore--Penrose inverse. For pairs put $D_S=C_S$. For triples delete a longest row of $C_S$ to obtain $D_S$, resolving ties by index. Then
+\[
+ \|D_S\|_{\op}\le5K,\qquad F_S=D_S A_S,\qquad h(v)\le\|F_Sv\|\le G_0(v).
+\]
+\end{lemma}
+\begin{proof}
+$A_S^\dagger A_S=I$, so $F_S$ is $A$ or $A$ with the chosen deletion. Since $A_S A_S^\dagger$ is an orthogonal projection, $h(A_S^\dagger y)\le K\|y\|$. This proves the pair claim. For triples some deletion in $C_S y$ attains the bound for each $y$. If the longest row has norm $M\le4K$, adding it or any other deleted coordinate back gives $\|C_S\|_{\op}\le\sqrt{17}K$. Otherwise choose a unit $x$ on which the longest row takes value $M$. At $x$ and at $x+y/2$ for any unit $y$ this coordinate has magnitude at least $M/2>2K$, so it must be deleted in both bounds. Subtraction gives $\|D_S y\|\le2(K+3K/2)$.
+\end{proof}
+
+\section{Counting small evaluations}\label{sec:count}
+In the counting argument we use uniform averages over the indicated finite index sets, with the matrix fixed. Write $H=H_r(d)$. We may assume
+\begin{equation}\label{eq:assumption}
+ K\le C_*H<d^2
+\end{equation}
+for any fixed $C_*\ge1$ and sufficiently large $d$, since $\gamma<1/2$. For the lower bound alone $C_*=1$ suffices. Constants in $\lesssim$ and $\asymp$ may depend on $r,C_*$. We use small $c$ and large $C$ for positive constants that may change from line to line.
+
+For $|T|=d-1$ take $u\in\ker A_T$ with $h(u)=1$. For $t>0$ put
+\[
+ m_T(t)=\#\{i\notin T: |a_i u|\le 1/(\sqrt r\,t)\},\qquad
+ M(t)=\E_T m_T(t)^r,\qquad B(t)=K/t.
+\]
+The sign of $u$ does not affect the count. For $|R|=d-2$ let $E_R=\ker A_R$ and $\ell_j=\ker A_{R\cup\{j\}}$ for $j\notin R$. These lines in $E_R$ are distinct. Given $W\subseteq R^c$ of size $r+1$, put $S=R\cup W$ and for $j\in W$ take $0\ne u_j\in\ell_j$, $z_j=F_Su_j/\|F_Su_j\|$. Count $W$ at scale $t$ if
+\begin{equation}\label{eq:configuration}
+ \begin{aligned}
+ |a_i u_j|&\le h(u_j)/(\sqrt r\,t) &&(i,j\in W),\\
+ \min_\pm\|z_j\pm z_k\|&\le t/(10\sqrt r K) &&(j,k\in W).
+ \end{aligned}
+\end{equation}
+Let $F(t)$ be the mean number of such sets per $R$. For $t>K$ the first condition is impossible because $\|A_Su_j\|\le h(u_j)/t$.
+
+\begin{lemma}[Marking one row]\label{lem:mark}
+For $0<t\le K$,
+\begin{equation}\label{eq:mark}
+ F(t)\lesssim B(t)^2 M(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a counted set choose $k\in W$ and write $y=A_Su_k/\|F_Su_k\|$. Then $D_S y=z_k$, $\|y\|\le1/t$, and $y$ is supported on at most $r$ coordinates of $W$. From $\langle z_k,D_S y\rangle=1$ some $j\in W$ satisfies
+\[
+ |\langle z_k,D_S e_j\rangle|\ge t/\sqrt r .
+\]
+Here the coordinates are indexed by $S$. By \eqref{eq:configuration} and Lemma~\ref{lem:fixed}, replacing $z_k$ by $z_j$ leaves absolute value at least $t/(2\sqrt r)$. Mark one such $j$ and record $T=R\cup\{j\}$ and $J=W\setminus\{j\}$.
+
+For fixed $T$ there are at most $m_T(t)^r$ choices of $J$. For fixed $T,J$, the set $S$, the map $D_S$ and the line of $z_j$ are fixed, since $\ell_j=\ker A_T$. The sum of squared inner products with the columns of $D_S$ is at most $25K^2$. Thus at most $100r B(t)^2$ indices could have been marked. Each recovers $R,W$. Dividing by $\binom m{d-2}$ gives \eqref{eq:mark}, since $\binom m{d-1}/\binom m{d-2}=(m-d+2)/(d-1)$.
+\end{proof}
+
+\paragraph{Metrics on one plane.}
+In the inner product of $G_0$ on $E_R$, the sum of squared dual lengths of the rows is two, by evaluating on an orthonormal basis. For triples call rows of squared length greater than $1/2$ exceptional. There are at most three. For pairs no row is exceptional. Form a list $\G$ of $G_0$ and, for each exceptional row $i$, the norm $v\mapsto\|A_{-i}v\|$ on the plane. The rows outside $R$ that are not exceptional will be called ordinary. For $G\in\G$ let $b_i(G)$ be the dual length of $a_i$ on $E_R$. For ordinary rows,
+\begin{equation}\label{eq:length}
+ \sum_{i\ \mathrm{ordinary}} b_i(G)^2\le2,\qquad
+ h(v)\le\min_{G\in\G}G(v)\le\sqrt2\,h(v).
+\end{equation}
+Indeed every ordinary row survives all listed deletions. Any unlisted deletion in the triple case leaves norm at least $G_0/\sqrt2$. For each ordinary $i$ fix a minimizing $G_i\in\G$ on $\ell_i$ before any further choices. Write $b_i=b_i(G_i)$.
+
+Use projective angle $\theta_G\in[0,\pi/2]$ for lines in metric $G$. For $v\in\ell_j$,
+\begin{equation}\label{eq:sin}
+ |a_i v|=b_i(G)G(v)\sin\theta_G(\ell_i,\ell_j).
+\end{equation}
+To ensure the second condition of \eqref{eq:configuration} it suffices that all listed pairwise angles be at most $c_0t/K$ for a sufficiently small $c_0=c_0(r)$. Indeed if the metric of $F_S$ is listed, the distance of signed unit vectors is at most the angle. Otherwise start with signed $G_0$-unit vectors. Deleting a coordinate is contractive and the two remaining norms are at least $1/\sqrt2$. Renormalizing increases the distance by at most $2\sqrt2$, by the triangle inequality.
+
+Each metric identifies the same projective line with an angular circle of length $\pi$. An invertible change of coordinates preserves or reverses cyclic order. Partitions into arcs in several metrics therefore have a common refinement using at most the sum of the numbers of cuts. Whenever only an upper bound on piece length is specified, use the fewest equal pieces meeting it. Take a common orientation for half-open endpoint conventions. In each resulting cell we may group the rows into disjoint sets of size $r+1$ with at most $r$ leftovers.
+
+\begin{lemma}[Starting scale]\label{lem:start}
+For a sufficiently small $c_r>0$, $L=c_r d^{3/2}$ satisfies $L\le K$ and $F(L)\gtrsim d$.
+\end{lemma}
+\begin{proof}
+On each plane discard the exceptional rows and those longer than $8/\sqrt d$ in any listed metric. By \eqref{eq:length} at most $3+d/8$ rows are lost, leaving at least $d/2$. Divide each circle into $\ceil{\pi d/C_r}$ equal arcs of length at most $C_r/d$. Taking $C_r$ sufficiently large makes the total leftovers at most $d/4$. In each group, use \eqref{eq:sin} with $G_j$ on $\ell_j$. The evaluations are bounded by $8\sqrt2 C_r d^{-3/2} h(u_j)$. This gives the first condition at $L$ upon choosing $c_r$ small. Also $C_r/d\le c_0L/K$ for large $d$ by \eqref{eq:assumption}. Thus each plane contributes at least $d/(4(r+1))$ sets, forcing $L\le K$.
+\end{proof}
+
+\section{A bound uniform over scales}\label{sec:uniform}
+Set
+\begin{equation}\label{eq:Y}
+ Y=\max\left(1,\sup_{0<t\le K}\frac{M(t)}{B(t)^p}\right).
+\end{equation}
+This is finite since $m_T(t)\le m$. By \eqref{eq:mark}, \eqref{eq:assumption} and $F(t)=0$ for $t>K$,
+\begin{equation}\label{eq:F}
+ F(t)\lesssim Y(K/t)^{p+2}\quad(t>0),\qquad (K/L)^{p+2}\lesssim d .
+\end{equation}
+We will show $Y\lesssim1$. Two counts are needed. A candidate row can have a small evaluation because it is short or because its kernel is close to the tested direction. We first count short rows. We then bound the number of directions that can account for a given group of longer rows.
+
+\subsection{Short rows}
+Let $N_R(b)=\#\{i\ \mathrm{ordinary}: b_i\le b\}$ for $b>0$.
+
+\begin{lemma}\label{lem:short}
+If $N_R(b)\ge x\ge C(1+\sqrt{Kb})$, there are $\gtrsim x$ disjoint sets counted by \eqref{eq:configuration} on this plane at scale $c_1x/b$, for fixed $c_1>0$. Consequently,
+\begin{align}
+ \Pr(N_R(b)\ge x)&\lesssim Y(Kb)^{p+2}x^{-p-3}
+ \quad (x\ge C(1+\sqrt{Kb})),\label{eq:tailN}\\
+ \|N_R(b)\|_v&\lesssim_v 1+Y^{1/(p+3)}(Kb)^\alpha
+ \quad(1\le v<p+3).\label{eq:momentN}
+\end{align}
+At most $8/b^2$ ordinary rows have $b_i>b$.
+\end{lemma}
+\begin{proof}
+Separate the rows by $G_i$ and divide each metric circle into $\ceil{\pi x/C_1}$ equal arcs of length at most $C_1/x$. Choosing $C_1$ large and then $C$ large leaves at most $x/2$ ungrouped. In a group with common $G_i=G$, \eqref{eq:sin} bounds $|a_i u_k|$ by $\sqrt2 b(C_1/x)h(u_k)$. This gives the first condition at $c_1x/b$ for small $c_1$, and $x^2\ge C^2 Kb$ gives the angular condition after increasing $C$. Averaging and applying \eqref{eq:F} gives \eqref{eq:tailN}. Integrate the tail against $v x^{v-1}$, bounding the probability also by one. The part below the threshold contributes at most $C(1+\sqrt{Kb})$ to the norm. The other part is bounded by a constant times $[Y(Kb)^{p+2}]^{1/(p+3)}$, by splitting where the power bound reaches one. Use $\alpha>1/2$ and \eqref{eq:length} to finish both claims.
+\end{proof}
+
+\subsection{Crowded directions}
+Choose $R$ uniformly and then $j$ uniformly outside $R$. Call $j$ the source of the tested direction $\ell_j$. Then $T=R\cup\{j\}$ is uniform. A source may itself be exceptional. Fix
+\[
+ a=(1+\alpha)/2,\qquad e=(1-a)/5 ,
+\]
+so $\alpha<a<1$ and $3e-1<-a$. For a power of two $2\le D\le2d^2$, partition each listed circle into $\ceil{\pi D}$ equal arcs, each of length between $1/(2D)$ and $1/D$. Count a source in metric $G$ if $G\le D^e h$ on $\ell_j$. Say $(R,j)$ is crowded at $D$ if in some metric counting it, its arc contains at least
+\[
+ C_2(1+dD^{-a})
+\]
+sources counted in that metric. Otherwise call it sparse at $D$. In any given metric an arc of length $O(1/D)$ then contains at most $O(1+dD^{-a})$ sparse sources counted in that metric, since it meets only a bounded number of partition arcs.
+
+\begin{lemma}\label{lem:crowded}
+For sufficiently large $C_2$ and some $\delta>0$,
+\begin{equation}\label{eq:crowded}
+ \Pr((R,j)\text{ is crowded at }D)\lesssim YD^{-\delta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $R,G$. Retain the arcs meeting the count threshold, with $n'$ counted sources in total. Remove exceptional rows and those with $b_j(G)>D^e/\sqrt d$, losing at most $3+2dD^{-2e}$. Subdivide each retained arc to length at most $w=D^{-3e}/d$. This takes at most $1+dD^{3e-1}$ pieces per arc. By the count threshold and $3e-1<-a$, the resulting allowance of $r$ leftovers per piece costs at most $n'/4$ for large $C_2$.
+
+Now cut in all listed metrics to angular length at most $c_0 s'/K$, where $s'=c_2 L D^e$ for small fixed $c_2$. This costs $O(1+K/s')$ further cuts over the entire circle, charged only once. For rows grouped within the resulting pieces, \eqref{eq:sin} gives
+\[
+ |a_i u_k|\le (D^e/\sqrt d)\,w D^e h(u_k)
+              =d^{-3/2}D^{-e}h(u_k).
+\]
+Each group is therefore counted at scale $s'$. If $s'>K$ there are no groups and the loss estimates alone bound $n'$. Otherwise the groups are disjoint for this metric. Absorb $n'/4$, sum over at most four metrics, average in $R$ and divide by $m-d+2\asymp d$. The resulting probability is at most a constant times
+\[
+ D^{-2e}+(1+K/L)/d+F(c_2LD^e)/d
+ \lesssim D^{-2e}+d^{\gamma-1}+YD^{-e(p+2)} .
+\]
+Since $D\le2d^2$, we may take $\delta=\min\{2e,(1-\gamma)/2,e(p+2)\}$.
+\end{proof}
+
+\subsection{Grouping the candidate rows}\label{sub:groups}
+Fix $0<t\le K$, set $B=K/t$, and take $u\in\ell_j$ with $h(u)=1$. Apart from at most three exceptional rows, each candidate $i$ counted by $m_T(t)$ has, in its own metric $G=G_i$,
+\begin{equation}\label{eq:candidate}
+ g=G(u)\ge1,\qquad \theta=\theta_G(\ell_i,\ell_j),\qquad
+ b_i t\sin\theta\le1/(\sqrt r\,g).
+\end{equation}
+Place candidates with $b_i t<2$ in a base group. For the others take the power of two $D\le b_i t<2D$. Since $b_i\le1$ by the definition of a listed norm containing row $i$, we have $D\le K<d^2$. If $g>D^e$ put the candidate in the base group too. Otherwise put it in group $D$. For this group $\theta\lesssim1/D$ and the source is counted in $G_i$.
+
+Write $q_0$ and $q_D$ for these group sizes, and $q_D^+$, $q_D^-$ for $q_D$ restricted to sparse and crowded sources, respectively, with value zero on the other event. In particular
+\[
+ m_T(t)\le3+q_0+\sum_D(q_D^++q_D^-).
+\]
+Let $q'$ range over $q_0,q_D^+,q_D^-$. Set $f_{q_D^+}=D^{-a}+d^{-1}$ and $f_{q_0}=f_{q_D^-}=1$.
+
+\begin{lemma}\label{lem:groups}
+For $x\ge C_3\sqrt B$,
+\begin{equation}\label{eq:tails}
+ \Pr(q'\ge x)\lesssim f_{q'}Y B^{p+2} x^{-p-3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+When a group contains at least $x$ candidates, we construct $\gtrsim x$ disjoint sets at scale $\lambda t$ with $\lambda=c_3 x\ge1$. First separate candidates by $G_i$, so that $g$ is fixed within each class. In each class it is enough for the first condition in \eqref{eq:configuration} that every pair $i,k$ in a piece satisfy
+\begin{equation}\label{eq:piece}
+ b_i t\,\theta_G(\ell_i,\ell_k)\le c_4/\lambda,\qquad c_4\le 1/\sqrt{2r},
+\end{equation}
+since $G\le\sqrt2 h$ on $\ell_k$. In group $D$ cut an arc of length $O(1/D)$ into pieces of length at most $c_4/(2D\lambda)$, using $O(\lambda)$ pieces.
+
+In the base group $b_i t\le P:=2g^{1/e}$. Treat the two sides of $\ell_j$ separately with $0\le\theta\le\pi/2$. Cut $[0,1/P]$ into pieces of length at most $c_4/(P\lambda)$. From $1/P$ onwards increase successive endpoints by the factor $1+c_5g/\lambda$, stopping at $\pi/2$. By \eqref{eq:candidate} we have $b_i t\le\pi/(2g\theta)$ for $\theta>0$. The angular difference within a piece is at most its smaller angle times $c_5g/\lambda$, which gives \eqref{eq:piece} in both orders for small $c_5$. The number of pieces is
+\[
+ O\left(\lambda+\frac{1+\log g}{\log(1+c_5 g/\lambda)}\right)=O(\lambda),
+\]
+since concavity gives $\log(1+c_5g/\lambda)\ge\lambda^{-1}\log(1+c_5g)$ for $\lambda\ge1$.
+
+Refine in all metrics to angle at most $c_0\lambda t/K$. The total leftovers cost $O(\lambda+1+B/\lambda)$, including all four possible classes. Take $c_3$ small and then $C_3$ large to keep this below $x/2$. This proves the construction.
+
+For any fixed $R,W$ there are at most $m-d+2$ possible sources. For $q_D^+$, fix any $i\in W$. Its metric $G_i$ is fixed independently of $j$. The source is counted in that metric within $O(1/D)$ of $\ell_i$ and is sparse. There are at most $O(1+dD^{-a})$ such sources. Count the constructed sets over all sources, divide by $m-d+2$ and average over $R$. This gives $x\Pr(q'\ge x)\lesssim f_{q'} F(c_3xt)$. Use \eqref{eq:F}. No disjointness between different sources is needed.
+\end{proof}
+
+\subsection{Summing the moments without a logarithmic loss}
+Put $P_{q'}=\Pr(q'>0)$. For $q_D^-$ we have $P_{q_D^-}\lesssim YD^{-\delta}$ by Lemma~\ref{lem:crowded}. For $q_D^+$ even a single candidate admits only $O(1+dD^{-a})$ possible sparse sources. Counting candidate rows first and using Lemma~\ref{lem:short} at $2D/t$ and the squared length bound at $D/t$ gives
+\begin{equation}\label{eq:nonempty}
+ P_{q_D^+}\lesssim
+ (D^{-a}+d^{-1})\min\{Y^{1/(p+3)}(BD)^\alpha,(t/D)^2\}.
+\end{equation}
+For the second term here the bound on rows of length \emph{at least} $D/t$ follows directly by summing squares. For any fixed $z>0$ we claim
+\begin{equation}\label{eq:summable}
+ \sum_D(P_{q_D^+}^z+P_{q_D^-}^z)
+ \lesssim_z 1+\log(2Y)+\log(2B).
+\end{equation}
+Indeed for $A'\ge1$, $\eta>0$, the sum over powers of two of $\min(1,A'D^{-\eta})^z$ is $O_{\eta,z}(1+\log(2A'))$ by splitting at $D=(A')^{1/\eta}$. This handles the crowded term and the $D^{-a}$ contribution in \eqref{eq:nonempty} since $a>\alpha$.
+
+The remaining $d^{-1}$ pays for a single isolated source. Put $Z=BD/d^{1+\gamma}$. Then $\alpha(1+\gamma)=1$ and $t=K/B\le C_*H/B$ give
+\[
+ d^{-1}\min\{Y^{1/(p+3)}(BD)^\alpha,(t/D)^2\}
+ \le\min\{Y^{1/(p+3)} Z^\alpha,C_*^2 Z^{-2}\}.
+\]
+For $Z\ge1$ the second term has a summable positive power. For $Z<1$ use the first term capped at one, counting backwards in powers of two, at cost $O_z(1+\log(2Y))$. This proves \eqref{eq:summable}, since each contribution can be capped at one and there are only two terms in the prefactor.
+
+\begin{proposition}\label{prop:Y}
+Under \eqref{eq:assumption}, $Y\lesssim1$.
+\end{proposition}
+\begin{proof}
+Integrate the smaller of $P_{q'}$ and \eqref{eq:tails} above $C_3\sqrt B$, using $P_{q'}$ alone below it. For $P_{q'}>0$ the crossover of the two upper bounds is a constant times $(f_{q'}Y B^{p+2}/P_{q'})^{1/(p+3)}$. Since $p+3>r$, integration against $rx^{r-1}$ gives
+\begin{equation}\label{eq:norm}
+ \|q'\|_r\lesssim \sqrt B\, P_{q'}^{1/r}
+ +Y^{1/(p+3)} B^\alpha f_{q'}^{1/(p+3)}
+ P_{q'}^{1/r-1/(p+3)} .
+\end{equation}
+This holds trivially for $P_{q'}=0$. Sum the first terms by \eqref{eq:summable}. For the second terms the crowded probabilities to this positive power sum to $O(1+\log(2Y))$ by \eqref{eq:crowded}, independently of $B$. For sparse sources use $P_{q_D^+}\le1$ and
+\[
+ \sum_{2\le D\le 2d^2}(D^{-a}+d^{-1})^{1/(p+3)}
+ \lesssim 1+d^{-1/(p+3)}\log(2d)\lesssim1,
+\]
+where $D$ still ranges over powers of two. The $L^r$ triangle inequality gives
+\[
+ M(t)^{1/r}\lesssim
+ 1+\sqrt B\,(1+\log(2Y)+\log(2B))
+ +Y^{1/(p+3)}B^\alpha(1+\log(2Y)).
+\]
+Divide by $B^\alpha$ and take the supremum. Since $r\alpha=p$ and $B^{1/2-\alpha}\log(2B)$ is bounded, we get
+\[
+ Y^{1/r}\lesssim(1+Y^{1/(p+3)})(1+\log(2Y)).
+\]
+The exponent on the left is strictly larger, so $Y$ is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use $C_*=1$. When $K\le H$ and $d$ is large, Lemma~\ref{lem:start}, \eqref{eq:F} and Proposition~\ref{prop:Y} give
+\[
+ d\lesssim F(L)\lesssim(K/L)^{p+2}.
+\]
+Thus $K\gtrsim d^{3/2+1/(p+2)}$. The same lower bound holds immediately for $K>H$. Apply Lemma~\ref{lem:bridge}. For bounded $d$ adjust the constants using $K\ge1$.
+\end{proof}
+
+\section{Necessary row lengths near the bound}\label{sec:necessary}
+Suppose a full spark matrix satisfies $K\le C_*H$. Then $K\asymp H$ by the proof above. By Lemma~\ref{lem:bridge}, an upper bound of the same order on $\kappa_2$ or $\kappa_\triangle$ suffices, with a change in $C_*$. We describe a consequence for the lengths $b_i$ from \eqref{eq:length}. For pairs these are the lengths of rows projected onto $E_R$ in coordinates in which $A$ has orthonormal columns. For triples the metric for a row can instead come from a deletion.
+
+\begin{theorem}\label{th:necessary}
+Under these assumptions define
+\[
+ B_0=K/L,\qquad B_{\nu+1}=B_\nu^{1-\alpha},\qquad
+ t_\nu=K/B_\nu,\qquad X_\nu=B_\nu^\alpha .
+\]
+For each fixed integer $\nu\ge0$ and sufficiently large $d$, a positive fraction of the sets $R$ have at least $c X_\nu$ ordinary rows with
+\begin{equation}\label{eq:necessary}
+ c/t_\nu\le b_i\le C/t_\nu.
+\end{equation}
+The fraction and constants may depend on $r,C_*,\nu$. The sets $R$ may change with $\nu$.
+\end{theorem}
+
+For instance, for pairs with $2d-1$ rows, the first scale requires at least a constant times $d^{2-\sqrt3}$ rows of projected length comparable to $d^{-3/2}$ on a positive fraction of the planes. The assumption that the lower bound can be approached within a constant factor is unproved.
+
+\begin{proof}
+Inductively we will have
+\begin{equation}\label{eq:induct}
+ F(t)\gtrsim B_\nu^{p+2}\qquad\text{for some } t\asymp t_\nu.
+\end{equation}
+This starts at $L$ by Lemma~\ref{lem:start} and \eqref{eq:F}. Fix such a $t$ and put $B=K/t\asymp B_\nu$, $X=B^\alpha$. For fixed $\nu$, $B$ grows as a positive power of $d$, since $B_0\asymp d^\gamma$. By \eqref{eq:mark},
+\begin{equation}\label{eq:many}
+ \|m_T(t)\|_r\gtrsim X.
+\end{equation}
+
+First discard candidates with $b_i t\ge D_0$ for a sufficiently large fixed power of two $D_0$. To justify this in $L^r$, apply \eqref{eq:norm}, \eqref{eq:crowded} and $Y\lesssim1$ to the groups outside the base group. Here and through the second grouping below, all sums starting at $D_0$ run over powers of two with $D_0\le D\le2d^2$. In this range their combined norm is bounded by a constant times
+\[
+ \sqrt B\log(2d)+
+ X\left[\sum_{D\ge D_0}
+ \left(D^{-a/(p+3)}+D^{-\delta(1/r-1/(p+3))}\right)
+ +d^{-1/(p+3)}\log(2d)\right].
+\]
+The first term is $o(X)$, and the dyadic sum tends to zero as $D_0$ grows.
+
+Inside the base group let $v_D$ count the candidates with $D\le b_i t<2D$ and $g>D^e$. In each metric class these lie within angle $O(D^{-1-e})$ of $\ell_j$ by \eqref{eq:candidate}. When $v_D\ge x\ge C_3\sqrt B$, repeat Lemma~\ref{lem:groups} with $\lambda=c_3 x D^e$ and angular pieces of length at most $c_4/(2D\lambda)$. The initial number of pieces is $O(1+c_3 x)$ and the refinement adds $O(1+B/\lambda)$. Adjusting $c_3,C_3$ again leaves $\gtrsim x$ disjoint sets. Allowing all sources in the reverse count gives
+\[
+ \Pr(v_D\ge x)\lesssim B^{p+2}x^{-p-3}D^{-e(p+2)},\qquad
+ \|v_D\|_r\lesssim\sqrt B+X D^{-e\alpha}
+\]
+by the same integration as in \eqref{eq:norm}. Summing for $D\ge D_0$ costs an arbitrarily small multiple of $X$ by first taking $D_0$ large and then $d$ large.
+
+In \eqref{eq:many} at most three exceptional rows remain to be accounted for. Hence $\|N_R(D_0/t)\|_r\gtrsim X$, since the count depends only on $R$ and the marginal law of $R$ is uniform. By \eqref{eq:momentN} a sufficiently small fixed $c'>0$ gives
+\[
+ V=N_R(D_0/t)-N_R(c'/t),\qquad
+ \|V\|_r\gtrsim X,\qquad \|V\|_v\lesssim_v X\quad (r<v<p+3).
+\]
+Indeed the subtracted norm is $O(1+(c')^\alpha X)$. For small $\epsilon>0$, H\"older's inequality gives
+\[
+ \E V^r\le (\epsilon X)^r+\|V\|_v^r\Pr(V\ge\epsilon X)^{1-r/v}.
+\]
+The probability is bounded below by a positive constant, and the counted lengths lie between $c^\prime/t$ and $D_0/t$. Since $t\asymp t_\nu$ and $X\asymp X_\nu$, adjusting both constants gives \eqref{eq:necessary} at this level.
+
+Finally apply the construction of Lemma~\ref{lem:short} on those planes with $b=D_0/t$ and $x=\epsilon X$. Its threshold holds since $X/\sqrt B\to\infty$. It gives $F(c_1 x/b)\gtrsim X$. The new scale is comparable to $tX\asymp K/B_{\nu+1}$ and $X\asymp B_{\nu+1}^{p+2}$ since $(1-\alpha)(p+2)=\alpha$. This proves \eqref{eq:induct} at the next level.
+\end{proof}
+
+\section{An angle criterion at the critical counts}\label{sec:tour}
+For $d\ge3$ and $r=1$ there is a second way to test a proposed family of well-conditioned matrices. It uses all remaining row directions in higher-dimensional kernels and requires no hypothesis of proximity to the bound. Assume full spark, and abbreviate
+\[
+ (\kappa,g_*)=(\kappa_2,1)\quad\text{for pairs},\qquad
+ (\kappa,g_*)=(\kappa_\triangle,\log(2d))\quad\text{for triples}.
+\]
+For $2\le k\le d$ and $|R|=d-k$ use the inner product of $G_0$ on $E_R=\ker A_R$. Denote the dual length of a remaining row by $b_i^R$ and the projective angle between two such row functionals by $\ang_R(i,j)$. Equivalently, right multiply $A$ by $(A^\top A)^{-1/2}$, then orthogonally project the remaining row vectors onto the common kernel of the transformed rows in $R$. This computes the angles without changing the matrix whose distortion is being tested. Let $\mathcal L_R$ be the minimum length of a closed tour visiting each remaining row line exactly once before returning to its start, using projective angle as distance.
+
+\begin{theorem}\label{th:tour}
+With absolute constants,
+\begin{equation}\label{eq:tour}
+ \E_R\mathcal L_R\lesssim g_*\left(1+\frac{\kappa k^{3/2}}d\right).
+\end{equation}
+For $0<\tau\le\pi/2$ let $\bar e$ be the mean number of unordered pairs of remaining rows at angle less than $\tau$, and let $N=m-d+k$. Then
+\begin{equation}\label{eq:independent}
+ \E_R\mathcal L_R\ge \tau\left(\frac{N^2}{N+2\bar e}-1\right).
+\end{equation}
+\end{theorem}
+
+For example, take $k=9$ and $\tau=d^{-1/8}$. If $\bar e=O(d)$, these inequalities give $\kappa\gtrsim d^{15/8}/g_*$ for large $d$. This improves the power in Theorem~\ref{th:main} under an extra assumption on the mean count, with a constant depending on the bound on $\bar e/d$. An angle estimate on just one kernel would not suffice.
+
+\begin{proof}
+For $K\ge d^2$ the upper bound follows from Lemma~\ref{lem:bridge} and the trivial bound $\mathcal L_R\le N\pi/2$. Suppose $K<d^2$.
+
+\paragraph{Releasing constraints.}
+Start from a plane $E_Q$, $|Q|=d-2$, and two remaining indices $i,j$. Write $\Delta$ for the angle between their kernel lines on the plane in $G_0$. This is also the angle between their dual lines. Choose $u_j\in\ell_j$ on this plane with $G_0(u_j)=1$. Set $S=Q\cup\{i,j\}$, $D=D_S$ as in Lemma~\ref{lem:fixed}. Since $A_Su_j$ has only one nonzero coordinate,
+\[
+ \|D e_i\|=\frac{\|F_Su_j\|}{|a_i u_j|}
+ \ge \frac{h(u_j)}{b_i^Q\sin\Delta}.
+\]
+Put $z=D e_i/\|D e_i\|$ and $c_l=\langle z,D e_l\rangle$ for $l\in S$. We have $\sum_l c_l^2\le25K^2$.
+
+Remove $k-2$ constraints indexed by $I\subseteq Q$, giving $R=Q\setminus I$. For $v\in E_{R\cup\{j\}}$ with $G_0(v)=1$, take the inner product of $D A_Sv=F_Sv$ with $z$. Then
+\[
+ \|D e_i\|\,|a_i v|\le1+\|c_I\|\,Z,\qquad
+ Z^2=\sum_{l\in I}(b_l^R)^2.
+\]
+The supremum of $|a_i v|$ here is $b_i^R\sin\ang_R(i,j)$, by orthogonal projection off the direction of row $j$. Since $b_i^R\ge b_i^Q$ we obtain
+\begin{equation}\label{eq:turn}
+ \sin\ang_R(i,j)\le\omega_{ij}(1+\|c_I\|Z),\qquad
+ \omega_{ij}=\sin\Delta/h(u_j).
+\end{equation}
+
+\paragraph{Ordering the lines before choosing $I$.}
+We split the projective circle on $E_Q$ into a bounded number of paths of consecutive kernel lines. Orient each retained edge for \eqref{eq:turn} so that $\sum\omega_{ij}\lesssim g_*$. For pairs the sum is at most $\pi$. For triples the nonexceptional deletions leave norm at least $1/\sqrt2$. If no row is exceptional this suffices. Otherwise use the dual lines of the exceptional rows as centers, merging duplicates. At a $G_0$-unit vector $u$, deleting one such row leaves norm at least the sine of its angle to that center, because the row has dual length at most one. With $s(u)$ the distance to the closest center,
+\[
+ h(u)\gtrsim\max\{K^{-1},s(u)\}.
+\]
+Partition by closest center and side, breaking ties by half-open arcs. This gives at most six arcs, each with $s$ monotone and its increment in absolute value equal to the length traveled. For each consecutive pair take $j$ at the larger distance $s_2$ and let $s_1$ be the smaller distance. Then
+\[
+ \omega_{ij}\lesssim
+ \frac{s_2-s_1}{\max\{K^{-1},s_2\}}
+ \le\int_{s_1}^{s_2}\frac{dx}{\max\{K^{-1},x\}}.
+\]
+Summing over these paths costs $O(1+\log(2K))=O(\log(2d))$. The omitted connections can later be made at bounded total cost.
+
+\paragraph{Averaging.}
+Take $Q$ uniformly, then $I$ uniformly in $Q$ of the specified size. The set $R$ is uniform and conditional on $R$, $I$ is uniform outside $R$. Every edge and its coefficients were determined by $Q$ before drawing $I$. Since $\sum_{i\notin R}(b_i^R)^2=k$, we have
+\[
+ \E(\|c_I\|^2\mid Q)\le25K^2\frac{k-2}{d-2},
+ \qquad \E(Z^2\mid R)=\frac{k(k-2)}{m-d+k}.
+\]
+Using the edge weights in Cauchy--Schwarz gives
+\[
+ \E\sum\omega_{ij}\|c_I\| Z
+ \le\left(\E\sum\omega_{ij}\|c_I\|^2\right)^{1/2}
+     \left(\E\sum\omega_{ij} Z^2\right)^{1/2}
+ \lesssim g_* K k^{3/2}/d .
+\]
+For the second factor we bounded the total weight pointwise before taking the expectation of $Z^2$. No independence of $Z$ and the weights is needed. Follow the paths in $E_R$, now visiting the corresponding row lines, close them into one tour and insert the $k-2$ new lines. The last two operations cost $O(k)$. Using $\theta\le(\pi/2)\sin\theta$ in \eqref{eq:turn} proves \eqref{eq:tour} since $K\lesssim\kappa$ and $\kappa\gtrsim d^{1+\sqrt3/2}$ absorbs this cost by Theorem~\ref{th:main}.
+
+\paragraph{Counting close pairs.}
+Join each pair at distance less than $\tau$. The vertices preceding all their neighbors in a uniform random order form an independent set of expected size $\sum_i(1+\deg i)^{-1}\ge N^2/(N+2e_R)$, where $e_R$ counts the edges. Follow the tour once, listing the independent vertices in order of first visit. Each segment between successive entries has length at least $\tau$ by the triangle inequality. Omitting the return segment gives a lower bound of $\tau$ times the size minus $\tau$. Average and apply convexity in $e_R$ to obtain \eqref{eq:independent}.
+\end{proof}
+
+\section*{Verification and disclosure}
+Local Lean checks cover scalar and finite-sum steps in the deletion, marking, subdivision, isolated-source and angle estimates. The passage from clouds to matrix ratios, the geometry and counting constructions, the integration of probability bounds and the theorems as a whole rely on the proofs given here.
+
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\small\noindent Theorem and page references to articles use the linked author versions.
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{bt} R. Balan and E. Tsoukanis.
+\href{https://doi.org/10.1109/SampTA59647.2023.10301202}{Relationships between the phase retrieval problem and permutation invariant embeddings}.
+SampTA, 2023, 1--6. \href{https://arxiv.org/abs/2306.13111v2}{Author version}.
+\bibitem{bw} R. Balan and Y. Wang.
+\href{https://doi.org/10.1016/j.acha.2014.07.003}{Invertibility and robustness of phaseless reconstruction}.
+Appl. Comput. Harmon. Anal. 38 (2015), 469--488. \href{https://arxiv.org/abs/1308.4718v1}{Author version}.
+\bibitem{dym} N. Dym, M. Wellershoff, E. Tsoukanis, D. Levy and R. Balan.
+\href{https://doi.org/10.1109/TIT.2026.3679460}{Quantitative bounds for sorting-based permutation-invariant embeddings}.
+IEEE Trans. Inform. Theory 72 (2026), 4297--4311. Numbering follows \href{https://arxiv.org/abs/2510.22186v3}{arXiv:2510.22186v3}.
+\bibitem{ls} C. G. Lester and R. H. S{\o}rensen.
+\emph{How many sorted projections determine any $n$ points in $k$ dimensions?}
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}, 2026.
+\bibitem{shmalo} Y. Shmalo.
+\href{https://doi.org/10.1017/S0004972726101713}{Extreme least singular values of Gaussian row submatrices and a phase retrieval stability problem}.
+Bull. Aust. Math. Soc., published online 14 October 2026, 1--9. \href{https://arxiv.org/abs/2607.06249v1}{Author version}.
+\bibitem{why} S. Wen, C. E. H\"aggblom and X. Yang.
+\emph{Universality of smallest singular values of random row submatrices and phase retrieval problems}.
+\href{https://arxiv.org/abs/2611.06736v1}{arXiv:2611.06736v1}, 2026.
+\bibitem{xia} Y. Xia, Z. Xu and Z. Xu.
+\href{https://doi.org/10.1090/mcom/4042}{Stability in phase retrieval: Characterizing condition numbers and the optimal vector set}.
+Math. Comp. 94 (2025), 2931--2960. \href{https://arxiv.org/abs/2404.07515v2}{Author version}.
+\bibitem{zhang} J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/stability-of-unlabeled-projections/tree/3b495b1a6fed22efc1a04d7d37c62e6667558953/papers/stability/en}{Noise amplification in sorted linear projections. Redundancy, moment curves and real phase retrieval}.
+Research preprint, 2026.
+\end{thebibliography}
+\end{document}

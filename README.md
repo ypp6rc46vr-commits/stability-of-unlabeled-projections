@@ -8,6 +8,7 @@ We compare the best global matching of the input clouds with the Euclidean dista
 
 - **Noise amplification in sorted linear projections: Redundancy, moment curves and real phase retrieval** · [English PDF](papers/stability/en/main.pdf) · [LaTeX](papers/stability/en/main.tex) · [中文译稿](papers/stability/zh/main.pdf) · [中文源码](papers/stability/zh/main.tex)
 - **How many rows does a moment-curve frame need after erasures?** · [English v06](papers/erasures/v06/en/main.pdf) · [LaTeX](papers/erasures/v06/en/main.tex) · [中文译稿](papers/erasures/v06/zh/main.pdf) · [中文源码](papers/erasures/v06/zh/main.tex) · [Proofs and scope](papers/erasures/v06/) · [Lean ZIP](papers/erasures/v06/lean-source.zip)
+- **Distortion of sorted projections with few spare rows: A dimension bound for pairs and triples** · [English PDF](papers/spare-rows/en/main.pdf) · [LaTeX](papers/spare-rows/en/main.tex) · [Proof scope](papers/spare-rows/) · [Lean ZIP](papers/spare-rows/lean-source.zip)
 
 These are research preprints, not peer-reviewed publications. See the [proof index and limitations](LEAN.md). Compile each standalone source three times in its own directory with pdfLaTeX (English) or XeLaTeX (Chinese).
 

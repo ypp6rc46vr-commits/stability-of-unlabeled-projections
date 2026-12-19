@@ -1,0 +1,47 @@
+Windows122.select {I : Type} (J : Finset I) (x y w : I → ℝ) (L R : ℝ) (p : 0 < L) (q : 0 < R) (sz : ↑J.card = R ^ 2)
+  (ne : J.Nonempty) (unit : ∑ i ∈ J, x i * y i = 1) (small : ∑ i ∈ J, y i ^ 2 ≤ 1 / L ^ 2)
+  (err : ∀ i ∈ J, |x i| - |w i| ≤ L / (2 * R)) : ∃ i ∈ J, L / (2 * R) ≤ |w i|
+'Windows122.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows122.partners {I : Type} (J : Finset I) (x : I → ℝ) (L R B : ℝ) (p : 0 < L) (q : 0 < R)
+  (large : ∀ i ∈ J, L / (2 * R) ≤ |x i|) (budget : ∑ i ∈ J, x i ^ 2 ≤ 25 * (B * L) ^ 2) : ↑J.card ≤ 100 * R ^ 2 * B ^ 2
+'Windows122.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows122.fixedDelete {K M d : ℝ} (k : 0 < K) (m : 4 * K < M) (p : M / 2 ≤ K * 3 / 2 ∨ d ≤ K * 3 / 2 + K) :
+  2 * d ≤ 5 * K
+'Windows122.fixedDelete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Windows122.ratio (r d : ℕ) (hd : 2 ≤ d) (hr : r ≤ d) (m : ℕ) (h : m ≤ 2 * d - 1 + r) : m - d + 2 ≤ 6 * (d - 1)
+'Windows122.ratio' depends on axioms: [propext, Quot.sound]
+Windows122.singular (U u v w : ℝ) (hu : 1 ≤ U * u) (hv : U * v = 1) (hw : 0 ≤ U * w) (f : 3 / 4 ≤ (U * w) ^ 2) :
+  1 / 2 ≤ U * u ∧ 1 / 2 ≤ U * v ∧ 1 / 2 ≤ U * w
+'Windows122.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nolog122.powers (p r : ℝ) (hp : 0 < p) (eq : p * (p + 3) = r * (p + 2)) :
+  1 / 2 < (p + 2) / (p + 3) ∧
+    r < p + 3 ∧
+      r * ((p + 2) / (p + 3)) = p ∧
+        (p + 2) / (p + 3) * (1 + 1 / (p + 2)) = 1 ∧ (1 - (p + 2) / (p + 3)) * (p + 2) = (p + 2) / (p + 3)
+'Nolog122.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nolog122.cuts {I J : Type} [DecidableEq J] (G : Finset I) (C : I → Finset J) (base : Finset J) :
+  (base ∪ G.biUnion C).card ≤ base.card + ∑ i ∈ G, (C i).card
+'Nolog122.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nolog122.remains (n removed r a b : ℕ) (ha : 4 * r * a ≤ n) (h : 4 * (removed + r * b) ≤ n) :
+  n ≤ 2 * (n - (removed + r * (a + b)))
+'Nolog122.remains' depends on axioms: [propext, Quot.sound]
+Nolog122.geo (b g t u v c x : ℝ) (hb : 0 ≤ b) (hc : 0 ≤ c) (hx : 0 < x) (ha : b * g * u ≤ t)
+  (he : v - u ≤ u * (c * g / x)) : b * (v - u) ≤ c * t / x
+'Nolog122.geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nolog122.recount {I J : Type} [DecidableEq J] (T : Finset I) (W : Finset J) (w : I → Finset J) (a b : ℕ)
+  (inside : ∀ i ∈ T, w i ⊆ W) (low : ∀ i ∈ T, a ≤ (w i).card) (high : ∀ j ∈ W, {i ∈ T | j ∈ w i}.card ≤ b) :
+  T.card * a ≤ W.card * b
+'Nolog122.recount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nolog122.isolated (d t D z : ℝ) (hd : 0 < d) (hu : 0 < D) (hz : 0 < z) (budget : (t * z) ^ 2 ≤ d * D ^ 2) :
+  (t / D) ^ 2 / d ≤ 1 / z ^ 2
+'Nolog122.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+Nolog122.mass (A X c T : ℝ) (ha : 0 < A) (hx : 0 < X) (gap : c * X ≤ A * T) : c / A ≤ T / X
+'Nolog122.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angle122.turn (B b s h n a e : ℝ) (_hh : 0 < h) (hs : 0 ≤ s) (hn : 0 ≤ n) (ha : 0 ≤ a) (hb : b ≤ B)
+  (column : h ≤ n * b * s) (apply : n * (B * a) ≤ e) : h * a ≤ s * e
+'Angle122.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angle122.segment (x y K : ℝ) (hK : 0 < K) (_h : x ≤ y) (u : ℝ) (_hx : x ≤ u) (hy : u ≤ y) : 1 / max K y ≤ 1 / max K u
+'Angle122.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Angle122.weighted {α : Type} (S : Finset α) (w x y : α → ℝ) (hw : ∀ i ∈ S, 0 ≤ w i) :
+  (∑ i ∈ S, w i * x i * y i) ^ 2 ≤ (∑ i ∈ S, w i * x i ^ 2) * ∑ i ∈ S, w i * y i ^ 2
+'Angle122.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
