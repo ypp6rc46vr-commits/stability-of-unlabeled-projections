@@ -1,0 +1,793 @@
+\PassOptionsToPackage{no-math}{fontspec}\documentclass[UTF8,11pt,a4paper,scheme=plain,fontset=none]{ctexart}
+\setmainfont[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]{texgyretermes-regular.otf}\setCJKmainfont[Script={},BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont[Script={},BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}\setCJKmonofont[Script={}]{FandolFang-Regular.otf}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,mathtools,amssymb,amsthm,booktabs,needspace,xcolor}\usepackage{lmodern}\ctexset{section/format=\large\sffamily\bfseries,subsection/format=\normalsize\sffamily\bfseries}
+\definecolor{ink}{HTML}{134F60}
+\definecolor{accent}{HTML}{A33B21}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={容忍擦除的矩曲线框架需要多少行？},pdfauthor={Jiming Zhang}}\renewcommand{\abstractname}{摘\quad 要}\renewcommand{\refname}{参考文献}\renewcommand{\proofname}{证明}\renewcommand{\figurename}{图}\theoremstyle{definition}\AtBeginEnvironment{thebibliography}{\raggedright}\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\GM}{\operatorname{GM}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title{容忍擦除的矩曲线框架需要多少行？}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+我们考察 $D$ 次实二元齐次多项式在 $m$ 个射影方向上的取值矩阵。允许根据全部方向选定一组公共基，随后擦除部分行，仅保留 $\lceil m/k\rceil$ 行，其中 $k\ge2$ 为固定整数。记 $\gamma=\cot(\pi/(4k))$。当 $m>kD$ 时，将各行归一化为单位向量后，最坏情形下条件数的对数对节点与基所取的下确界为 $D\log\gamma+\Theta_k(D^3/m^2)+O_k(\log D)$。若修正项与对数误差同阶或更小，这些估计未必能确定净修正的符号。对任意节点表和任意基，总存在一个循环连续行块，即使事后重新缩放各行，仍满足所给下界。对独立均匀选取的节点，以高概率存在一组公共基，使逐行归一化后的矩阵对所有留存集同时满足上界。等间距节点无须缩放各行即可满足相同的界。对节点和公共基取下确界时，无论要求将各行归一化为单位向量，还是完全不缩放各行，指数增长的底数趋于 $\gamma$ 的充要条件是 $m/D\to\infty$，而条件数与 $\gamma^D$ 之比有关于 $D$ 的多项式上界的充要条件是 $m=\Omega(D^{3/2}/\sqrt{\log D})$。
+\end{abstract}
+
+\section{共用一组基的代价}
+每次观测给出未知多项式沿一个指定方向的取值。若只有部分观测留存，在最坏情形下恢复系数的稳定性如何？这取决于表示系数所用的坐标。对于单个列满秩的取值表，若固定行权且换基后不再逐行归一化，总能选取坐标使各列标准正交。要使测量方案能够容忍擦除，所有可能留存的子表都必须使用同一组坐标。
+
+取正整数 $D,m$。设 $\V_D=\R[X,Y]_D$ 为次数为 $D\ge2$ 的实二元齐次多项式空间。记 $\T=\R/\pi\mathbb Z$、$e_\theta=(\cos\theta,\sin\theta)$，并将 $f(e_\theta)$ 简记为 $f(\theta)$。给定一组基 $\mathcal B=(f_0,\ldots,f_D)$ 及方向 $\theta_1,\ldots,\theta_m\in\T$，构造矩阵
+\[
+                   A_{ij}=f_j(\theta_i).
+\]
+求值时选取角度的实数代表元。当 $D$ 为奇数时，代表元增加 $\pi$ 只会使相应行反号，奇异值不变。在仿射坐标图中，每一行都可写成 $(1,t,\ldots,t^D)$ 的一个标量倍，再右乘同一个可逆矩阵。允许无穷远点及重复节点。谱条件数 $\cond B$ 在列满秩时为最大奇异值与最小奇异值之比，否则为无穷大。特别地，本文将列数多于行数的矩阵的条件数定为无穷大。
+
+固定整数 $k\ge2$，令
+\[
+ M=\lceil m/k\rceil,\quad \alpha=\frac{\pi}{2k},\quad
+ \gamma=\cot(\alpha/2),\quad \ell=\log(D+1).
+\]
+记 $\mathcal I$ 为所有含 $M$ 个行指标的集合所成的族。将方向按其在射影圆周上的次序排列，相同方向任意排序。记 $\mathcal J$ 为其中按 $\T$ 上的循环次序连续的指标集所成的子族。以 $U(A)$ 表示将矩阵各行归一化至单位长度的结果。对给定的节点表，考虑
+\begin{align*}
+ L_{\rm unit}&=\inf_{\mathcal B}\max_{I\in\mathcal I}\cond(U(A)_I),\\
+ L_{\rm pre}&=\inf_{\mathcal B,S}\max_{I\in\mathcal I}\cond((SA)_I),\\
+ L_{\rm post}&=\inf_{\mathcal B}\max_{I\in\mathcal J}\inf_{S_I}\cond(S_I A_I).
+\end{align*}
+其中 $S$ 和 $S_I$ 为相应大小的实对角矩阵。于是 $L_{\rm post}\le L_{\rm pre}\le L_{\rm unit}$。在第三个问题中，只有行缩放可以根据实际留存的行块调整。三个问题中的基都可以依赖整张原始节点表。
+
+\needspace{13\baselineskip}\begin{theorem}\label{th:main}
+若 $m\le kD$，则三个量均为无穷大。若 $m\ge kD+1$，则对任意节点均有
+\begin{equation}\label{eq:lower}
+        \log L_{\rm post}\ge D\log\gamma+c_kD^3/m^2-C_k\ell .
+\end{equation}
+若 $m\ge kD+1$，则对每个固定的 $s>0$，下式以至少 $1-D^{-s}$ 的概率成立。这里的 $m$ 个节点独立地从 $\T$ 上的均匀分布抽取。
+\begin{equation}\label{eq:upper}
+        \log L_{\rm unit}\le D\log\gamma+C_{k,s}(D^3/m^2+\ell).
+\end{equation}
+各常数均为正数，且只依赖下标所列的参数。
+\end{theorem}
+
+\begin{corollary}\label{co:rate}
+对上述三个量中的任意一个，记 $L$ 为其对节点所取的下确界。当 $D\to\infty$ 时，
+\[
+ \begin{array}{rcl}
+  L^{1/D}\to\gamma &\Longleftrightarrow& m/D\to\infty,\\
+  L\le D^{O(1)}\gamma^D &\Longleftrightarrow&
+               m=\Omega(D^{3/2}/\sqrt{\ell}).
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+当 $M\le D$ 时，仅由行数便知矩阵不可能列满秩。当保留行数更多时，将两个对数估计除以 $D$ 即得第一条结论，比较 $D^3/m^2$ 与 $\ell$ 即得第二条。随机上界对其适用范围内的每个 $D,m$ 都给出了存在性。
+\end{proof}
+
+例如，当齐次次数充分大时，$m=\lceil D^{4/3}\rceil$ 可达到极限底数，但额外因子为 $\exp(\Theta_k(D^{1/3}))$。取 $m=\lceil D^{3/2}/\sqrt{\ell}\rceil$ 时，只需乘以 $D$ 的某个固定次幂。该固定幂次可以依赖行数下界中的常数。第~\ref{sec:grid} 节表明，若允许优化节点而完全不作行缩放，门槛仍然相同。本文未确定比值 $m/D$ 固定且有限时的精确指数增长率。
+
+\subsection{相关工作}
+Fickus 和 Mixon \cite[定义 1]{fm} 将框架向量写成列，用子框架的条件数刻画框架对擦除的数值稳健性。Wang \cite[定理 1.1]{wang} 对高斯框架给出一致界，其中冗余度固定，且留存向量个数超过维数的部分占维数的固定正比例。本文要求所有行都落在同一条射影矩曲线上。
+
+相对于长度为半周的区间上的均匀概率测度，频率为 $-D,-D+2,\ldots,D$ 的复指数函数构成复化空间的一组标准正交基。消去各行的相位因子，便得到 $e^{2\ii\theta}$ 的连续次幂。因此，在半周上取 $m\ge D+1$ 个等间距节点时，采用实标准正交基所得矩阵经逐行相位变换、整体缩放与列的酉变换可化为傅里叶子矩阵。Barnett \cite[定理 2]{barnett} 对行列均循环连续的子矩阵给出了依赖于维数的下界，适用范围为 $1\le q\le r<n$，即从 $n$ 阶矩阵中取 $r$ 行、$q$ 列。对未归一化傅里叶矩阵的连续块 $H$，先用列相位变换将行指标区间移至以零为中心。固定列数，令留存行比例趋于 $p\in(0,1)$。由黎曼和可知，归一化的格拉姆矩阵 $H^*H/n$ 在 $n\to\infty$ 时趋于离散 prolate 矩阵。再令列数增大，则条件数的对数除以列数后趋于 $\log\cot(\pi p/4)$（注 4，式 (1.6)）。\par Shah 和 Urschel \cite[推论 1.2]{su} 以 $\sigma_1/\sigma_{\min(r,q)}$ 定义 $r\times q$ 矩阵的条件数。这里仅比较 $r\ge q$ 的情形，此时两种定义一致。从 $N$ 阶傅里叶矩阵中选取循环连续列及任意行，若 $r/N$ 固定在 $(0,1)$ 内，则条件数对数的上界由积分主项及 $O(1)$ 误差组成。若行也循环连续，更精细的上界还要从该主项中减去 $\tfrac12\log N$。行列均循环连续的方阵在 $O(1)$ 误差内达到后一上界。Geronimo 和 Liechty \cite[命题 2.1]{gl} 描述了圆弧上离散正交多项式的受约束平衡密度，包括端点附近的饱和区域。本文要求下界对任意射影节点和任意公共换基都成立。对于上界，留存节点无须构成一段圆弧，也无须落在格点上。
+
+前作 \cite{noise} 研究排序投影的失真和实相位恢复。该文利用两个互补区间给出矩曲线上的障碍，其中的底数 $1+\sqrt2$ 正是本文的 $\gamma$ 在 $k=2$ 时的值。我们将平衡区间构造推广到多边形，量化行数有限所造成的损失，并研究留存子表的谱条件数。定理~\ref{th:main} 并未确定一般点匹配的失真。
+
+\subsection{证明思路}
+给定由正定内积诱导的系数范数，我们将射影圆周划分为 $k$ 段弧。在每段弧上构造一个单位范数的齐次多项式，使其在观测方向上的取值相对于相应行长很小。其中一段弧包含由 $M$ 行组成的连续块。借助逐点估计，可用弗罗贝尼乌斯范数处理事后施加的任意对角缩放。若行列式估计未接近取等，直接用平衡边即可得到有限行数的修正。接近取等时，我们调整弧宽，截去每段弧的两端，并在截去部分的观测点处放置零点。
+
+在随机上界的中间参数范围内，我们由全部样本选取一组基。先将计数函数平滑化，由此确定将各列正交化的权重。再用更精细的平滑化来选取插值所用的次序统计量下标。对于任意留存集，我们用中位数判断是否平移插值区间，并在若干距离尺度上预留额外空间。这些下标和区间只用于证明。同一个输出矩阵适用于全部留存集。
+
+\section{射影圆弧的平衡}\label{sec:polygon}
+在 $\V_D$ 上任取正定内积，记相应范数为 $\norm{\cdot}_*$。令
+\[
+ R(x)=\sup_{\norm f_*=1}|f(x)|,\qquad
+ R(x)^2=\sum_{j=0}^D f_j(x)^2
+\]
+其中可取该内积下的任意一组标准正交基。此量在原点以外为正。特别地，可以选取内积使指定的基标准正交，此时 $R(e_\theta)$ 就是未经缩放的行长。在下界证明中，除非另作说明，$O(\cdot)$ 与 $\lesssim$ 中的常数只依赖 $k$。带编号的常数在各段论证中分别使用。
+
+\begin{lemma}\label{le:edge}
+对线性无关的 $b,p\in\R^2$，置 $z(t)=b+tp$。用 $\E_t$ 表示对 $t=(1+\cos\phi)/2$ 取平均，其中 $\phi$ 在 $[0,2\pi]$ 上均匀分布。定义
+\[
+      G=\log4+D^{-1}\E_t\log\frac{R(z(t))}{R(p)}.
+\]
+存在实齐次多项式 $Q\in\V_D$，使得 $|Q(z(t))|\le R(z(t))$ 对 $0\le t\le1$ 成立，且 $Q(p)/R(p)=\cosh(DG)$。
+\end{lemma}
+\begin{proof}
+$W(t)=R(b+tp)$ 的平方是一个恒正多项式，次数为 $2D$，首项系数为 $R(p)^2$。作代换 $t=(2+\zeta+\zeta^{-1})/4$。在单位圆上，所得洛朗多项式可写为 $|H(\zeta)|^2$，其中实多项式 $H=\sum_{j=0}^{2D}h_j\zeta^j$ 的所有根都在单位圆外，且 $h_0>0$。事实上，根按共轭和倒数成对出现，单位圆上没有根。取圆外的根并调整正的比例因子。比较洛朗多项式两端的系数并取对数平均，得到
+\[
+ h_0h_{2D}=4^{-2D}R(p)^2,\qquad \log h_0=\E_t\log W(t).
+\]
+第二式用到了每个圆外根均使 $\log|1-\zeta/\zeta_0|$ 的均值为零。$\zeta^{-D}H(\zeta)$ 的实部为 $\sum_j h_j T_{|j-D|}(2t-1)$，其中 $T_j$ 表示切比雪夫多项式。该实部的绝对值不超过 $W$，首项系数为 $2^{2D-1}(h_0+h_{2D})$。在基 $b,p$ 下齐次化。首项系数等于 $Q(p)$，从而得到所述公式。
+\end{proof}
+
+取 $k$ 个长度任意的非零向量，要求其射影方向互异，辐角在长度为 $\pi$ 的半开区间内递增。按 $x_{i+k}=-x_i$ 延拓。定义
+\[\begin{gathered}
+ v_l=\sin(\pi l/k),\quad \pi_l=2v_l^2/k,\qquad
+ V(x)=\prod_{l=1}^{k-1}\left(\prod_{i=1}^k\det(x_i,x_{i+l})\right)^{\pi_l},
+\\ H(x)=\tfrac12\log V(x)-D^{-1}\sum_i\log R(x_i).
+\end{gathered}\]
+权重 $\pi_l$ 之和为一。由于 $V$ 对每个向量都是二次齐次的，分别将各向量乘以正数不改变 $H$。移动半圆的切口只会循环平移延拓后的向量组，$V$ 和 $H$ 均不变。在 $a_i$ 的选取中，使 $V$ 在约束 $R(a_i)=1$ 下达到最大。该水平集紧致，且在闭包上方向一旦重合，目标值即为零，故最大值为正，在方向严格有序时达到。
+
+\begin{lemma}\label{le:balance}
+存在和为一的正比例因子 $r_i$，使得将 $p_i=r_i a_i$ 按相同的符号约定延拓并令
+\[
+ b_i=-\tfrac12\sum_{j=i}^{i+k-1}p_j,\qquad z_i(t)=b_i+tp_i,
+\]
+后，$k$ 条边在引理~\ref{le:edge} 中对应的值 $G$ 均相同。这些边的射影像将 $\T$ 划分为仅共用端点的若干段弧。
+\end{lemma}
+\begin{proof}
+有 $b_{i+1}=b_i+p_i$、$b_{i+k}=-b_i$。在 $i+l$ 处分拆求和式，得到
+\begin{equation}\label{eq:det}
+ \det(b_i,b_{i+l})=\tfrac12\sum_{u=0}^{l-1}\sum_{v=l}^{k-1}
+                    \det(p_{i+u},p_{i+v})>0,\qquad 1\le l<k
+\end{equation}
+这里各比例因子为正，且 $R(p_i)=r_i^D$。特别地，每条边都沿正向转动，提升后的顶点从 $b_1$ 到 $-b_1$ 依次排列。为此只需注意，中间各顶点都落在以 $b_1$ 为起始方向的正向开半平面中，再利用它们两两之间的行列式符号即可。
+
+在闭单纯形上令 $L_i=\exp(D^{-1}\E_t\log R(z_i(t)))$。当 $r_i=0$ 时，将定义 $b_i$ 的和式与 $a_i$ 取行列式可知，该和非零。当 $0<r_i<1$ 时，同一判据表明线段不经过原点。当 $r_i=1$ 时，只有中点为零。在此单纯形顶点附近，取向量在 $a_i$ 方向上的标量分量可得 $|z_i(t)|\ge c|t-t_0|$，其中 $t_0\to1/2$。反正弦分布的密度在这里有界。因此趋近该顶点时，负对数奇性在中点附近半径为 $d$ 的邻域上的积分一致地为 $O(d|\log d|)$。这里可用 $R$ 在单位圆上的正下界与有限上界，常数允许依赖于范数。因此 $L_i$ 连续且为正。对 $(L_i/\sum_j L_j)_i$ 应用布劳威尔不动点定理，得到一个内点不动点。在该点 $G_i=\log(4L_i/r_i)$ 取共同值。
+\end{proof}
+
+\begin{proposition}\label{pr:polygon}
+对于平衡后的各边，有 $G\ge\log\gamma$。若 $\epsilon=G-\log\gamma$ 足够小，则经保定向的线性坐标变换可使
+\begin{equation}\label{eq:close}
+        p_i=e_{(i-1)\pi/k}+O(\sqrt\epsilon)\qquad(1\le i\le k).
+\end{equation}
+内积通过齐次多项式上相应的代换一同变换。
+\end{proposition}
+\begin{proof}
+对 $1\le l<k$，记 $A_l,B_l,C_l$ 分别为对 $i$ 取几何平均所得的量，所平均的行列式为 $\det(x_i,x_{i+l})$，其中依次取 $x=p,b,z(t)$。在 $0,k$ 处将边界项置零。记
+\[
+ K_{lj}=\frac{\min(l,j)(k-\max(l,j))}{k},\qquad
+ \eta=t(1-t),\qquad \lambda=(4\sin^2\alpha)^{-1}.
+\]
+由赫尔德不等式，几何平均对非负向量具有超可加性。故由式~\eqref{eq:det} 得 $B\ge KA$。事实上，间隔为 $j$ 的项共有 $\min(l,j,k-l,k-j)=K_{lj}+K_{l,k-j}$ 项，且 $A_j=A_{k-j}$。展开 $z_i=(1-t)b_i+t b_{i+1}$ 可知，对内部间隔，展开式各项非负，允许有零项。两个插值向量的行列式严格为正。因此有
+\[
+ C\ge L B\ge (K-\eta I)A,\qquad
+ (LB)_l=(1-2\eta)B_l+\eta(B_{l-1}+B_{l+1}).
+\]
+这里 $K$ 是对角元为二、相邻副对角元为 $-1$ 的狄利克雷差分矩阵的逆矩阵，对各列作差即可验证。因此 $LK=K-\eta I$ 且 $Kv=\lambda v$。
+
+矩阵 $P_{lj}=(K-\eta I)_{lj}v_j/((\lambda-\eta)v_l)$ 为各行元素之和等于一的马尔可夫转移矩阵，满足细致平衡条件，其平稳权重为 $\pi_l$。由于 $K_{ll}\ge1/2$ 且 $\eta\le1/4$，所有元素都有统一的正下界。取函数 $\log$，对 $A_j/v_j$ 在各行中的加权平均应用詹森不等式，得到
+\begin{equation}\label{eq:kernel}
+ \frac1k\log\frac{V(z(t))}{V(p)}
+   =\sum_l\pi_l\log(C_l/A_l)\ge\log(\lambda-\eta).
+\end{equation}
+由 $H(p)$ 的极大性和式~\eqref{eq:kernel}，有 $E_t,B_t^*\ge0$，其中
+\[
+ E_t=H(p)-H(z(t)),\qquad
+ B_t^*=\frac1{2k}\log\frac{V(z(t))}{V(p)(\lambda-\eta)^k}.
+\]
+对 $i$ 取平均，将各边的共同值写为
+\begin{equation}\label{eq:gaps}
+ G=\log4+\tfrac12\E_t\log(\lambda-\eta)+\E_t(E_t/k+B_t^*)
+   =\log\gamma+\E_t(E_t/k+B_t^*).
+\end{equation}
+最后一个等式用到了 $4\eta=\sin^2\phi$ 和
+$1-\sin^2\alpha\sin^2\phi=|(1+\cos\alpha)/2+(1-\cos\alpha)e^{2\ii\phi}/2|^2$，
+再对上式两端取对数并求平均。
+
+当 $k=2$ 时，将两个向量分别映到两个标准单位基向量。其余情形下取 $t\in[1/4,3/4]$，使 $B_t^*=O(\epsilon)$，再对全部 $p_i$ 作相同的缩放使 $A_1=v_1$。记 $y_j=\log(A_j/v_j)$。则 $B_t^*$ 的两倍等于
+\[
+ \sum_l\pi_l\left(\log\frac{C_l}{((K-\eta I)A)_l}
+       +\log\sum_j P_{lj}e^{y_j}-\sum_j P_{lj}y_j\right).
+\]
+每行两项均非负。若概率权重有正下界，且詹森不等式的差值满足 $\log\sum q_j e^{y_j}-\sum q_j y_j\le u\le1$，则 $\osc y=O(\sqrt u)$。为此，先减去均值。此时每个分量以 $1+\log(1/\min q_j)$ 为上界，又由均值条件得到下界。在这个有界区间上使用 $e^x\ge1+x+c x^2$ 即可。
+
+由此得到 $A_l=v_l+O(\sqrt\epsilon)$ 及 $C_l-((K-\eta I)A)_l=O(\epsilon)$。由于 $L$ 的各元素非负且对角元至少为 $1/2$，有 $B_l-(KA)_l=O(\epsilon)$。记 $d_{il}=\det(p_i,p_{i+l})$、$q_l=A_l/\sum_j A_j$ 及 $Y_{il}=\log(d_{il}/A_l)$。矩阵 $Y$ 各列的均值均为零。由对称性得 $(KA)_1=\tfrac12\sum_l A_l$。在间隔为一时，由式~\eqref{eq:det} 得
+\[
+ \frac1k\sum_i\left(\log\sum_l q_l e^{Y_{il}}-\sum_l q_l Y_{il}\right)
+             =\log\frac{B_1}{(KA)_1}=O(\epsilon).
+\]
+因此每行的振幅为 $O(\sqrt\epsilon)$。由 $Y_{il}=Y_{i+l,k-l}$ 可知任意两行都有一个公共元素，结合各列均值为零可得所有元素均为 $O(\sqrt\epsilon)$。从而 $d_{il}=v_l+O(\sqrt\epsilon)$。将 $p_1,p_2$ 映到模型的前两个向量上。变换引起的行列式缩放因子为 $1+O(\sqrt\epsilon)$，而其他每个向量都由它与这两个向量的行列式确定。这就得到式~\eqref{eq:close}。将范数一同变换保持求值比不变，并使 $H$ 增加一个与向量组无关的常数。
+\end{proof}
+
+\section{区间上的对数势}\label{sec:potential}
+以下估计将同时用于定理的上下界。对区间 $J=[a-b,a+b]$，以 $\sigma_J$ 表示 $a+b\cos\phi$ 的分布，其中 $\phi\in[0,2\pi]$ 均匀分布。这里 $b$ 有正下界和有限上界，且 $|a|$ 有界。记 $\avg{\cdot}$ 为关于均匀角度 $\phi$ 的平均。
+
+\begin{lemma}\label{le:potential}
+对 $z\notin J$，写成 $z=a+b(u+u^{-1})/2$，其中 $|u|<1$，并令 $g_J(z)=-\log|u|$。存在概率测度 $\nu_z$，它定义在 $J$ 上，且满足
+\begin{equation}\label{eq:poisson}
+       \int\log|x-y|\dd\nu_z(y)=\log|x-z|-g_J(z)\qquad (x\in J).
+\end{equation}
+该测度相对于 $\sigma_J$ 的密度在 $z=\ii$ 时有正下界及有限上界。若实点 $e$ 位于 $J$ 外且到该区间的距离 $d$ 很小，则 $g_J(e)\lesssim\sqrt d$ 且 $\nu_e\lesssim d^{-1/2}\sigma_J$。
+
+对周期为 $2\pi$ 的光滑偶函数 $f$，定义算子 $\Lambda$，使其将第 $n$ 个余弦系数乘以 $n$。记 $\tau_f$ 为测度 $-\Lambda f(\phi)\dd\phi/(2\pi)$ 在映射 $a+b\cos\phi$ 下的推前，则它的总质量为零，且满足
+\begin{equation}\label{eq:signed}
+ \int\log|a+b\cos\psi-y|\dd\tau_f(y)=f(\psi)-\avg f.
+\end{equation}
+若 $\norm f_\infty\le C r$ 且 $f''\ge-C$，其中 $0<r<1$，则 $\Lambda f\le C'\sqrt r$。若二阶导数有双侧界，则绝对值也满足同一估计。
+\end{lemma}
+\begin{proof}
+为构造 $\nu_z$，将相对于均匀角度的泊松密度 $(1-|u|^2)/|e^{\ii\phi}-u|^2$ 所给出的测度作上述推前。在 $x=a+b\cos\psi$ 处，对数核为
+\[
+ \log(b/2)+\log|e^{\ii\phi}-e^{\ii\psi}|+
+                \log|e^{\ii\phi}-e^{-\ii\psi}|.
+\]
+按泊松核取加权平均，相当于将两个对数中的 $e^{\ii\phi}$ 换为 $u$，即得式~\eqref{eq:poisson}。等价地，对数核可表示为 $\log(b/2)-2\sum_{n\ge1}\cos(n\psi)\cos(n\phi)/n$，由此得到式~\eqref{eq:signed}。作上述计算时，先加入径向因子 $r_0^n$，再令 $r_0\uparrow1$。当 $r_0\ge1/2$ 时，这些对数的绝对值受一个常数加上到各奇点的角距离的对数绝对值之和控制，在端点处也成立。对 $\ii$，参数落在单位圆盘内的一个紧子圆盘中。对外部实点 $e$，
+$g_J(e)=\operatorname{arcosh}(1+d/b)\asymp\sqrt d$，且泊松密度至多为 $(1+|u|)/(1-|u|)$。
+
+最后有
+\[
+ \Lambda f(\phi)=\int_{-\pi}^{\pi}
+ \frac{2f(\phi)-f(\phi+t)-f(\phi-t)}{2(1-\cos t)}\,\frac{dt}{2\pi}.
+\]
+对余弦模态，乘子等于长度为 $n$ 的几何级数部分和的模平方的积分，因而等于 $n$。光滑性保证可逐项计算。当 $|t|\le\sqrt r$ 时以 $Ct^2$ 作为分子的上界，在其余部分以 $4Cr$ 为上界。条件允许时对 $-f$ 使用同一论证。
+\end{proof}
+
+还要用到以下两个事实。若 $J$ 的端点为 $\tan(c\pm\beta)$，其中 $0<\beta$ 且 $|c|+\beta<\pi/2$，将 $\ii$ 到两端点的距离相加，得到
+\begin{equation}\label{eq:focus}
+ \cosh g_J(\ii)=
+ \frac{\sec(c+\beta)+\sec(c-\beta)}{\tan(c+\beta)-\tan(c-\beta)}
+ =\frac{\cos c}{\sin\beta}.
+\end{equation}
+事实上，在 $u$ 参数下，这两个距离为 $b|u\pm1|^2/(2|u|)$。特别地，$g_J(\ii)=\log\cot(\beta/2)$ 在 $c=0$ 时成立。
+
+\begin{lemma}[测度的离散化]\label{le:round}
+令 $N$ 为正整数。设正测度 $\mu$ 定义在 $J$ 上，总质量为 $l/N$，其中整数 $l$ 满足 $1\le l\le N$。假设任意长度为 $t$ 的区间的质量至多为 $Ct^\xi$，其中 $\xi>0$ 固定。依次将测度等分，在每段中取一个中位点 $x_i$，每段的质量为 $1/N$。约定 $\log 0=-\infty$，则对 $x\in J$ 一致地有
+\[
+  \sum_{i=1}^l\log|x-x_i|\le N\int\log|x-y|\dd\mu(y)+O(\log(N+1)).
+\]
+在 $x=x_j$ 处，若略去 $i=j$ 这一项，则在同阶误差范围内等号成立。误差常数可依赖于 $C,\xi,J$。固定 $C,\xi$ 后，若各区间均位于同一紧集内且长度有统一的正下界，误差常数可统一选取。
+\end{lemma}
+\begin{proof}
+计数测度与 $N\mu$ 的累积分布之差的绝对值至多为一。将对数函数从下方截断于 $\log t_0$，其中 $t_0=cN^{-1/\xi}$。截断后的核的全变差为 $O(\log(N+1))$，故分部积分可得该阶误差。在连续积分中，截去的部分至多贡献 $CN\int_0^{t_0}(2t)^\xi\dd t/t=O(1)$。在求和中，截断只会使值增大。由相邻中位点之间的质量可知，它们至少相距 $(CN)^{-1/\xi}$，故当 $c$ 足够小时，在中位点处仅其自身对应的项受截断影响。去掉该项带来的误差为 $O(\log(N+1))$。
+\end{proof}
+
+\section{行数有限所付出的代价}\label{sec:finite}
+对引理~\ref{le:edge} 中的齐次多项式 $Q$，有 $\norm Q_*\ge |Q(p)|/R(p)$。故归一化后的 $Q_0=Q/\norm Q_*$ 在整段平衡弧上满足 $|Q_0(w)|/R(w)\le1/\cosh(DG)$。若要利用离散性进一步获得一个指数因子，须处理命题~\ref{pr:polygon} 中接近取等的情形。
+
+\subsection{求值范数的光滑下界函数}
+使用式~\eqref{eq:close} 中的坐标。可逆变换在方向上诱导射影同胚，保持循环连续块。用标量归一化内积，使得
+\[
+               v(x)=D^{-1}\log R(e_x),\qquad \min v=0.
+\]
+这里的 $v$ 是角度的函数，与第~\ref{sec:polygon} 节的正弦向量不同。在 $\T$ 上积分时使用测度 $dx/\pi$。记 $x_+=\max(x,0)$，并记 $\log^+x=(\log x)_+$，其中 $x>0$。
+
+\begin{lemma}\label{le:smooth}
+设 $\epsilon\le r^2$ 且 $r>0$ 足够小。存在光滑周期函数 $h\le v$ 和常数 $A_0$，使得
+\begin{align}
+ \int(v-h)&\lesssim r^2,\quad
+ \norm h_\infty+\int |h'|\lesssim r,\quad
+ h''\ge-C,\quad \norm{h'}_\infty\lesssim\sqrt r,\label{eq:minor}\\
+ \int_\T\left|\sum_{j=0}^{k-1}h(x+j\pi/k)-A_0\right|\frac{dx}{\pi}
+       &\lesssim r^2.\label{eq:compensate}
+\end{align}
+\end{lemma}
+\begin{proof}
+对 $x=\arg z_i(t)$，用式~\eqref{eq:gaps} 中的量定义 $E(x)=E_t$，在端点处任选一条相接的边。各边的一致偏差为 $O(r)$，这里以等间距单位向量 $p_i$ 给出的构型为模型。对每个固定的 $t$，模型中相邻各点相差 $\pi/k$ 的旋转。各点的模长和角速度 $\det(b_i,p_i)/|z_i(t)|^2$ 均有正下界及有限上界，扰动后仍然如此。反正弦密度有正下界，故 $\int E\lesssim r^2$。
+
+对单位向量组，记 $F=\tfrac12\log V$。在正多边形所对应的方向组上，间隔 $l,k-l$ 对应的余切项两两抵消，故一阶角导数为零。在一个固定邻域内，二阶导数有界。对向量组中的第 $i$ 个方向施加角度为 $u$ 的变动，原向量组为 $z(t)$，各向量长度保持不变。新的 $H$ 不超过 $H(p)$，故对充分小的 $|u|$ 有
+\begin{equation}\label{eq:angle}
+       v(x)-v(x+u)\le E(x)+C(r|u|+u^2).
+\end{equation}
+固定一个满足 $v=0$ 的全局最小点。从沿正向偏离该点角距离为 $x$ 的点出发，以 $r$ 为步长向回移动，最后一步可较短。将式~\eqref{eq:angle} 逐步相加，再对起点积分。由平移不变性，每一步中 $E$ 项的积分贡献至多为 $\int E$，其余误差为 $O(r^2)$。总步数为 $O(1/r)$，故 $\int v\lesssim r$。
+
+以 $F_0$ 表示正多边形情形下的值，令 $A_0=F_0-H(p)$。在单位向量上作泰勒展开得
+\begin{equation}\label{eq:sumv}
+ \sum_i v(\arg z_i(t))=A_0+E_t+O(r^2).
+\end{equation}
+对均匀的 $t$ 积分得 $A_0=O(r)$，由非负性得 $v(x)-E(x)\le Cr$。取足够大的常数 $C_1$，令
+\[
+ h_0(y)=\sup_{x\in\T}
+     \{v(x)-E(x)-C_1r^2-C_1\sin^2(x-y)\}.
+\]
+对邻近的方向，使用式~\eqref{eq:angle} 及 $r|u|\le(r^2+u^2)/2$。对其他方向，使用 $v-E\le Cr$ 和 $v\ge0$。于是 $h_0\le v$，取 $x=y$ 得 $\int(v-h_0)\lesssim r^2$。这一上确界函数具有一致的利普希茨界，且分布意义下的二阶导数有下界，因为加上一个固定的正二次项后，参与取上确界的每个函数在实轴上均为凸函数。用支撑在 $[-r^2,r^2]$ 上的光滑非负概率核卷积作平滑化，再减去利普希茨常数乘以 $r^2$。所得 $h$ 保持上述积分估计和二阶导数下界。
+
+对距离为 $r$ 的两点沿两个方向应用式~\eqref{eq:angle}，得 $\int|v(x+r)-v(x)|\lesssim r^2$。由积分估计，这也对 $h$ 成立。利用 $h(x\pm r)\ge h(x)\pm rh'(x)-Cr^2$ 得 $\int|h'|\lesssim r$。再结合 $\int |h|\lesssim r$，即可控制 $\norm h_\infty$。在距离 $\sqrt r$ 处使用相同的单侧泰勒估计，可控制 $\norm{h'}_\infty$。
+
+最后，将式~\eqref{eq:sumv} 中的 $v$ 换为 $h$，绝对误差的积分为 $O(r^2)$，积分采用均匀的 $t$。将各个角移至模型角，位移至多为 $Cr$。误差不超过在该角附近对 $|h'|$ 的积分，积分半径为 $Cr$。由速度界，再对 $t$ 积分至多得到 $Cr\int |h'|$。第一个模型角遍历式~\eqref{eq:compensate} 中求和函数的一个完整周期。$E_t$ 关于均匀 $t$ 的积分为 $O(r^2)$，从而得证。
+\end{proof}
+
+\subsection{固定检验轴并移动端点}
+以下用 $a_i$ 表示角度。对 $i=0,\ldots,k-1$，初始中心为 $c_i=x+2i\alpha$，检验轴为 $a_i=c_i+\pi/2$，其中 $x$ 在 $\T$ 上均匀分布。定义
+\[
+ T_i=\avg{h(c_i+\arctan(\tan\alpha\cos\phi))}-h(a_i),
+ \qquad \bar T=k^{-1}\sum_i T_i .
+\]
+由引理~\ref{le:smooth} 得 $|T_i|\lesssim r$、$|T_i'|\lesssim\sqrt r$ 和 $\E_x|\bar T|\lesssim r^2$。事实上，在最后一个平均中，两个平移后的和与同一常数之差的绝对值均值均为 $O(r^2)$。
+
+从 $x-\alpha$ 出发，依次令各弧的半宽为 $\alpha+u_i$，其中
+\[
+ u_i=\sin\alpha\,(T_i-\bar T),\qquad b_i=2\sum_{j<i}u_j+u_i .
+\]
+各弧将 $\T$ 划分，中心为 $c_i+b_i$。各位移均为 $O(r)$，且所有端点关于 $x$ 的导数都在 $[1/2,2]$ 中。将每段弧的两端各缩短一个充分小的量 $\delta>0$。在坐标 $\xi=\tan(\theta-c_i)$ 中，记所得内部区间为 $J_i=[a-b,a+b]$，其端点为 $\tan(b_i\pm(\alpha+u_i-\delta))$。由式~\eqref{eq:focus} 得
+\[
+ g_{J_i}(\ii)=\log\gamma+(\delta-u_i)/\sin\alpha+O(r^2+\delta^2).
+\]
+关于中心的导数在零处为零，而 $\log\cot(\alpha/2)$ 的导数为 $-1/\sin\alpha$。
+
+记 $f_i(\phi)=h(c_i+\arctan(a+b\cos\phi))$，区间参数取相应的第 $i$ 组。于是
+\[
+ \E_x\left|\avg{f_i}-h(a_i)-T_i\right|\lesssim r(r+\delta).
+\]
+事实上，对每个 $\phi$，角位移均为 $O(r+\delta)$，因此可如引理~\ref{le:smooth} 那样，对 $h$ 在该邻域内的变差积分。又因为检验轴未随端点移动，有 $\E_x(v(a_i)-h(a_i))\lesssim r^2$。故令
+\[
+ W=|\bar T|+\sum_i\bigl(|\avg{f_i}-h(a_i)-T_i|+v(a_i)-h(a_i)\bigr)
+\]
+则 $\E_x W\lesssim r^2+\delta^2$，同时有
+\begin{equation}\label{eq:widths}
+ g_{J_i}(\ii)+\avg{f_i}-v(a_i)
+    \ge\log\gamma+\delta/\sin\alpha-C(r^2+\delta^2)-W .
+\end{equation}
+
+\subsection{在区间外配置零点}
+\begin{proof}[式~\eqref{eq:lower} 的证明]
+令 $\delta=c_0(D/m)^2$、$r^2=c_1\delta$，其中常数为充分小的正数。若 $\epsilon>r^2$，则由 $\cosh(DG)\ge e^{DG}/2$ 可知，平衡边构造已经给出所需的逐点改进。以下假定 $\epsilon\le r^2$，使用移动后的弧。
+
+将一段弧被截去的两端中的每个样本称为外点，按重数计。记 $d_e$ 为该点到较近的内部端点的角距离。对所有弧合计，令 $Z=D^{-1}\sum_e d_e^{-1/2}$。每个端点的提升在一个周期内前进 $\pi$，速度至少为 $1/2$。因此
+\[
+     \E_x Z\lesssim (m/D)\int_0^\delta t^{-1/2}\dd t\lesssim\sqrt{c_0}.
+\]
+分别以均值的四倍为阈值应用马尔可夫不等式，可选定同一个旋转，使 $Z\lesssim\sqrt{c_0}$ 且 $W\lesssim r^2+\delta^2$，并使所有样本点都避开各弧的外端点和内段端点。若某个非负量的均值为零，则该量几乎处处为零。
+
+考察一个区间 $J=J_i$，仍以 $e$ 表示外点的正切坐标。此处的坐标变换一致双利普希茨。由链式法则，函数 $f_i$ 满足 $\norm{f_i}_\infty\lesssim r$、$\norm{f_i'}_\infty\lesssim\sqrt r$ 和 $f_i''\ge-C$。取
+\[
+              \omega=\nu_{\ii}+\tau_{f_i}-D^{-1}\sum_{e}\nu_e ,
+\]
+其中求和只涉及当前这段弧。相对于 $\sigma_J$，由引理~\ref{le:potential} 知有符号修正项的密度以 $-C\sqrt r$ 为下界。由帕塞瓦尔等式，该密度的 $L^2$ 范数至多为 $C\sqrt r$，因为 $\norm{\Lambda f_i}_2=\norm{f_i'}_2$。扣除外点对应的测度使密度至多减少 $CZ$。因此，当 $c_0$ 充分小时，$\omega$ 的密度有正下界，且在 $L^2$ 中有界。此外，
+\[
+ D^{-1}\sum_e g_J(e)\le C\delta Z\le\delta/4 .
+\]
+若有 $l$ 个外点，则总质量为 $1-l/D>0$。由柯西–施瓦茨不等式以及反正弦分布给出的估计，任意长度为 $t$ 的区间的质量为 $O(t^{1/4})$，这里用到反正弦测度的上界 $O(\sqrt t)$。
+
+构造首一多项式 $P$，次数为 $D$，取 $l$ 个外点为根。其余 $D-l$ 个根取为将 $\omega$ 依次按质量 $1/D$ 分段后各段的中位点。由引理~\ref{le:potential} 和~\ref{le:round}，当 $\xi\in J$ 且 $\theta=c_i+\arctan\xi$ 时，
+\[
+ \frac1D\log\frac{|P(\xi)|}{(1+\xi^2)^{D/2}}
+ \le -g_J(\ii)+D^{-1}\sum_e g_J(e)
+                  +h(\theta)-\avg{f_i}+O(\ell/D).
+\]
+外部零点对应的对数项与被扣除测度的势相抵消，$\log|\xi-\ii|$ 则抵消齐次化产生的分母。由连续性，齐次多项式 $\cos^D(\theta-c_i)P(\tan(\theta-c_i))$ 在轴 $a_i$ 上的绝对值为一，故其范数至少为 $\exp(-Dv(a_i))$。将它除以自身范数。由 $h\le v$ 及式~\eqref{eq:widths}，所得单位范数的齐次多项式 $Q_i$ 在相应弧的每个样本行上都满足下式，外部零点也包括在内。
+\[
+ \log\frac{|Q_i(\theta)|}{R(e_\theta)}
+ \le -D\bigl(\log\gamma+\delta/\sin\alpha-\delta/4-C(r^2+\delta^2)\bigr)+C\ell.
+\]
+先取 $c_0$ 充分小，再取 $c_1$ 充分小，使括号内最后一项造成的损失至多为 $\delta/4$。再结合 $\epsilon$ 较大的情形，即得一个划分，使得
+\begin{equation}\label{eq:point}
+ |Q_i(\theta)|/R(e_\theta)
+     \le \eta_*:=\exp(-D\log\gamma-cD^3/m^2+C\ell)
+\end{equation}
+在所有相应样本处均成立。在直接使用平衡边的情形 $\epsilon>r^2$ 下，将落在同一端点处的样本整体分配给相接的任一段弧。变换回原来的方向和范数。一致代换保持该比值不变，对范数作共同缩放后再将齐次多项式归一化也保持该比值不变。
+
+取使指定基标准正交的范数。必有一段弧包含至少 $M$ 个样本。在确定行权重之前，先在这段弧内选出连续的 $M$ 个样本。记这些行经缩放后组成的矩阵为 $B$，相应齐次多项式的单位系数向量为 $u$。由式~\eqref{eq:point} 得
+\[
+ \sigma_{\min}(B)\le\norm{Bu}_2\le\eta_*\norm B_F,\qquad
+ \sigma_{\max}(B)\ge\norm B_F/\sqrt{D+1}.
+\]
+若列秩不足，条件数已为无穷大。其余情形下，约去弗罗贝尼乌斯范数，再按规定的次序取极值。所选的块可以依赖于公共基。对其后施加的任意对角缩放，这个块都适用。
+\end{proof}
+
+\section{随机取值表的预处理}\label{sec:random}
+下面证明式~\eqref{eq:upper}。从这里起，常数可以依赖 $k,s$。先考虑如下范围
+\begin{equation}\label{eq:middle}
+                         L_0D\le m\le D^5
+\end{equation}
+其中 $L_0$ 为充分大的固定常数，且 $D$ 充分大。其余范围见第~\ref{sec:ends} 节。令
+\[
+ h=\pi/m,\quad \rho=\sqrt{\ell/m},\quad
+ G(x)=h\,\#\{j:0\le\theta_j<x\}-x\quad(0\le x\le\pi)
+\]
+并将 $G$ 作周期延拓。下文的 $G,h$ 均指与样本有关的量。排除方向重复或恰在零处观测到样本的零概率事件。
+
+\subsection{对样本一致成立的两个界}
+以至少 $1-D^{-s}$ 的概率，对每个圆周区间 $I$ 均有
+\begin{equation}\label{eq:bern}
+             \big|h\,\#I-|I|\big|\le C(\rho\sqrt{|I|}+\rho^2)
+\end{equation}
+其中 $\#I$ 为观测个数，$|I|$ 为长度。同时，对每个样本 $\theta_j$，令 $b=B_1\ell$，其中 $B_1$ 为充分大的固定常数，则有
+\begin{equation}\label{eq:near}
+       \sum_{i\ne j}\log^+\frac{2bh}{\dist_\T(\theta_i,\theta_j)}\le C_{B_1}\ell .
+\end{equation}
+为证式~\eqref{eq:bern}，在含 $m^2$ 个点的网格上，对所有端点对应的区间应用二项分布的伯恩斯坦界。调整常数后，计数偏差达到 $C(\sqrt{m|I|\ell}+\ell)$ 的概率至多为 $2\exp(-c C\ell)$，其中 $C\ge1$。取并集界，再用长度差为 $O(m^{-2})$ 的网格区间从内外夹住一般区间。为证式~\eqref{eq:near}，对给定的 $\theta_j$ 取条件概率。每个加项在 $1/2$ 处的指数矩至多为 $1+Cbh$，这是将 $(2bh/x)^{1/2}$ 积分至 $2bh$ 得到的。由独立性，乘积的上界为 $\exp(Cb)$。应用马尔可夫不等式，再对至多 $D^5$ 个锚点取并集界，即得结论。两个估计各分配一半的容许失败概率，在得到第一个估计后再选取 $B_1$。这些事件均不以被擦除的指标集为参数。
+
+\subsection{平滑化与基的选取}
+核的归一化和卷积都采用测度 $dx/\pi$。令 $\varphi_t$ 为积分为一、支撑在 $[-t,t]$ 上的光滑非负核，由固定的核经伸缩及周期化得到。对充分小的 $t\ge\rho^2$，令 $g_t=G*\varphi_t$。由式~\eqref{eq:bern} 得
+\begin{equation}\label{eq:smoothing}
+ \norm{g_t-G}_\infty\lesssim\rho\sqrt t,\quad
+ \norm{g_t}_\infty\lesssim\rho,\quad
+ \norm{g_t^{(j)}}_\infty\lesssim\rho t^{1/2-j}\quad(j=1,2).
+\end{equation}
+估计导数时，因核函数的各阶导数积分为零，可在积分前减去 $G$ 在中心的值。
+
+采用粗尺度 $t=B_0\rho^{2/3}$，记
+\[
+ g=g_t,\qquad \sigma=\rho\sqrt t,\qquad \varepsilon=\rho/\sqrt t .
+\]
+取充分大的固定常数 $B_0$，于是 $\norm{g''}_\infty\lesssim B_0^{-3/2}$ 且 $\varepsilon^2=O(\sigma)$。定义
+\begin{align}
+ L(a)&=\frac{g(a+\pi/2+\alpha)-g(a+\pi/2-\alpha)}{2\sin\alpha},
+       \label{eq:field}\\
+ Pw(a)&=\avg{w(a+\pi/2+\arctan(\tan\alpha\cos\phi))},\qquad
+ w=-\sum_{j\ge0}P^j L .\nonumber
+\end{align}
+该平均算子等于与一个概率密度作卷积，此密度在某个正长度的区间上有正下界。算子的某个固定次幂所对应的密度在整个圆周上都有正下界。事实上，取一个较短区间的示性函数乘以正常数，反复卷积足够多次，直至相加所得区间的内部长度超过一个周期。所得卷积连续，且在该内部为正。周期化后它有正的最小值。因此，这个算子幂包含固定正比例的均匀平均，在均值为零的函数上使一致范数收缩。由于 $L$ 的均值为零，级数一致收敛，逐项求导后的各级数也一致收敛。特别地，
+\begin{equation}\label{eq:cancel}
+ w-Pw=-L,\qquad \norm w_\infty\lesssim\rho,\quad
+ \norm{w'}_\infty\lesssim\varepsilon,\quad \norm{w''}_\infty<1
+\end{equation}
+其中先将 $B_0$ 取得充分大。
+
+考虑加权插值常数
+\[
+ K_w=\max_{I\in\mathcal I}\sup_{0\ne f\in\V_D}
+ \frac{\max_{a\in\T}e^{Dw(a)}|f(a)|}
+      {\max_{j\in I}e^{Dw(\theta_j)}|f(\theta_j)|}.
+\]
+选取一组基使 $B=\diag(e^{Dw(\theta_j)})A$ 的各列标准正交。整表的秩为 $D+1$，因为非零齐次多项式至多有 $D$ 个射影零点。对任意单位系数向量 $u$，在整表上有 $1=\norm{Bu}_2\le\sqrt m\,\norm{Bu}_\infty$。因此，每个 $B_I$ 的最大奇异值至多为一，最小奇异值至少为 $1/(\sqrt m K_w)$。
+
+对每个样本角 $a$，齐次多项式 $\cos^D(y-a+\arctan w'(a))$ 的加权绝对值在 $a$ 处达到最大。在相邻零点之间的一个周期内，加权绝对值的对数除以 $D$ 后，在该点的一阶导数为零，且由式~\eqref{eq:cancel} 知二阶导数处处严格为负。对其系数向量 $u$，于是有 $\norm u_2=\norm{Bu}_2\le\sqrt m\,|(Bu)_j|$，这里 $a=\theta_j$。因此 $B$ 的各行长度均在 $[1/\sqrt m,1]$ 内。归一化时正权重恰好约去，所得矩阵正是 $U(A)$。因而
+\begin{equation}\label{eq:white}
+                 \max_I\cond(U(A)_I)\le m K_w .
+\end{equation}
+基仍依赖这些权重。这里并未断言仅换基而不作行归一化时也有同样的估计。
+
+\subsection{选取次序统计量下标的精细坐标}
+第二个尺度只用于证明 $K_w$ 的上界。置
+\[
+ \tau=\max(\rho^{5/6},D^{-2}\ell^2),\qquad
+ \sigma_f=\rho\sqrt\tau,\quad \varepsilon_f=\rho/\sqrt\tau,\quad
+ J_f=\rho/\tau^{3/2},\qquad F(y)=y+g_\tau(y).
+\]
+在式~\eqref{eq:middle} 的范围内，一致地有
+\begin{equation}\label{eq:scales}
+ D\sqrt\tau\ge\ell,\quad \sigma_f\ell^2=o(\sigma),\quad
+ \varepsilon_f\ell=o(1),\quad J_f=o(D),\quad
+                  \sqrt{J_f\varepsilon_f}=o(1).
+\end{equation}
+事实上，$\sqrt{\tau/t}\lesssim \rho^{1/12}+D^{-1}\ell\rho^{-1/3}$。除去对数因子，该上界按 $D$ 的负幂衰减，因为 $m\le D^5$。此外，$\varepsilon_f\le\rho^{7/12}$、$J_f\le\rho^{-1/4}$ 且 $\rho/\tau\le\rho^{1/6}$。无需假定 $J_f$ 有常数上界。
+
+固定求值角 $a$，在 $F(a)$ 处切开圆周。记
+\[
+ T(y)=F^{-1}(F(a)+y)-a .
+\]
+由式~\eqref{eq:smoothing}，提升映射 $F$ 递增。有 $T(0)=0$、$T(\pi)=\pi$，且在整条实轴上一致地有
+\begin{equation}\label{eq:inverse}
+ T(y)=y+O(\rho),\qquad T'=1+O(\varepsilon_f),\qquad T''=O(J_f).
+\end{equation}
+此外，
+\begin{equation}\label{eq:coarse}
+ T(y)=y+g(a)-g(a+y)+O(\sigma+\rho\varepsilon).
+\end{equation}
+为此，先用 $T(y)=y+g_\tau(a)-g_\tau(a+T(y))$，将 $g_\tau$ 换为 $g$，误差为 $O(\sigma)$，再使用粗尺度的导数估计。按这个顺序进行两次替换，可以保留下文所需的二阶精度。
+
+若 $a$ 已被保留，则该点处的取值已受控制。否则将留存点对应的 $(F(\theta_i)-F(a))\bmod\pi$ 从小到大排成 $0<u(1)<\cdots<u(M)<\pi$。若两个下标之差为 $n$，则沿切开后的坐标正向计算的差 $u(q+n)-u(q)$（$1\le q<q+n\le M$）至少为
+\begin{equation}\label{eq:spacing}
+       hn-C\sigma_f,\qquad
+       \text{且至少为 }hn-Ch\sqrt{n\ell}\quad(n\ge b/2).
+\end{equation}
+事实上，相应的半开区间包含整表中至少 $n$ 个观测。其计数乘以 $h$ 后，与按 $F$ 坐标计算的长度相差至多 $2\norm{G-g_\tau}_\infty$。若原长度 $d\le\tau$，则由式~\eqref{eq:bern} 和 $\varepsilon_f d\le\rho\sqrt d$，该偏差还以 $C(\rho\sqrt d+\rho^2)$ 为界。若 $d>\tau$，则第一个估计也给出这一界。若按 $F$ 坐标计算的长度小于 $hn$，则 $d\le2hn$，从而得到第二个估计。近邻界~\eqref{eq:near} 在 $F$ 坐标中也成立，只须以 $bh$ 代替 $2bh$，因为 $F'\ge1/2$。
+
+\section{插值的参考区间}\label{sec:reference}
+令 $u_*=u(\lceil M/2\rceil)$，并如下选取位移
+\[
+ c=\begin{cases}
+        u_*-\pi/2 & |u_*-\pi/2|\le\delta_*,\\
+        0 &\text{其余情形}.
+    \end{cases}
+\]
+取一个稍后指定的充分小的正常数 $\delta_*>0$。在相对于切口的 $F$ 坐标中，令区间 $J=[a_0,a_1]$ 的中心为 $\pi/2+c$，半宽为 $\alpha-\Delta$，其中
+\begin{equation}\label{eq:reserve}
+            \Delta=C_*\left(\sigma_f\ell^2+D^2/m^2+\ell/m\right).
+\end{equation}
+首先在 $|c|\le\delta_0$、$0\le\Delta\le\delta_1$ 的范围内作一致估计，其中 $\delta_0,\delta_1$ 为固定的小常数，且 $\delta_1<\alpha/8$。下文对 $C_*$ 与 $L_0$ 的选取会保证参数落在此范围内。
+
+设 $T(J)$ 的中心为 $\pi/2+c'$，半宽为 $\beta$。由式~\eqref{eq:coarse} 和~\eqref{eq:field} 得
+\[
+ c'=c+O(\rho),\qquad
+ \beta=\alpha-\sin\alpha\,L(a)+O(\Delta+\varepsilon|c|+\sigma).
+\]
+这里 $\rho\varepsilon=O(\sigma)$。取正切变换下的像 $J'=[A-S,A+S]$，变换为 $x=\tan(T(y)-\pi/2)$，并记
+\[
+ G_J=g_{J'}(\ii),\quad W(x)=w(a+\pi/2+\arctan x),\quad
+ \bar W=\avg{W(A+S\cos\phi)} .
+\]
+由式~\eqref{eq:focus}，关于 $c'$ 在零点附近的展开有严格为负的二次项，对上述 $\beta$ 一致成立。在 $c'=0$ 处，关于 $\beta$ 的导数为 $-1/\sin\beta$。因此
+\[
+ G_J\le \log\gamma+L(a)-c_1 c^2+O(\Delta+\varepsilon |c|+\sigma)
+\]
+其中常数 $c_1>0$，这里用到了 $L(a)^2=O(\rho^2)$。又由端点依赖关系的光滑性可得 $|\bar W-Pw(a)|\lesssim\varepsilon(|c|+\rho+\Delta)$。利用负二次项及 $\varepsilon^2=O(\sigma)$ 吸收一次误差。由式~\eqref{eq:cancel} 得
+\begin{equation}\label{eq:green}
+              G_J+w(a)-\bar W\le\log\gamma+O(\Delta+\sigma).
+\end{equation}
+
+\begin{lemma}\label{le:anchors}
+存在 $N=D+1$ 个依次排列的点 $y_1<\cdots<y_N$，它们均在 $J$ 内，并且对每个锚点 $j$ 都有
+\begin{align}
+ \mathcal L_j(y)&:=
+ \sum_{i\ne j}\log\frac{\sin T(y_i)}{|\sin(T(y_i)-T(y_j))|}
+       +D[w(a)-w(a+T(y_j))]\nonumber\\
+ &\le D(G_J+w(a)-\bar W)+O(\ell),\label{eq:ideal}\\
+ \left|\sum_{i\ne j}\cot T(y_i)\right|
+ &\lesssim 1+D(|c|+\rho+\sqrt\rho).\label{eq:cot}
+\end{align}
+对任意区间 $E$，若其包含于 $J$，则其中的点数介于
+$D\int_E R(y)^{-1/2}\dd y$ 的两个正常数倍之间，另允许加性常数误差。本节和下一节中 $R(y)=\min(y-a_0,a_1-y)$。
+\end{lemma}
+\begin{proof}
+在 $J'$ 上应用引理~\ref{le:potential}，取 $f(\phi)=-W(A+S\cos\phi)$。其上确界范数为 $O(\rho)$，二阶导数有界。于是 $\mu=\nu_\ii+\tau_f$ 是概率测度，相对于 $\sigma_{J'}$ 的密度有正下界及有限上界，因为修正项的密度为 $O(\sqrt\rho)$。对 $x\in J'$ 有
+\[
+ \int\log|x-z|\dd\mu(z)=\tfrac12\log(1+x^2)-G_J-W(x)+\bar W .
+\]
+按引理~\ref{le:round} 取 $N$ 个等质量分段的中位点，将它们拉回得到 $y_i$。坐标变换一致双利普希茨，故由计数偏差可得点数估计。记 \mbox{$x_j=\tan(T(y_j)-\pi/2)$}。式~\eqref{eq:ideal} 中每个正弦之比均为 $\sqrt{1+x_j^2}/|x_i-x_j|$。代入势的公式及 $\xi=1/2$ 时略去自身中位点的估计。将有界势前面的 $N$ 换成 $D$，代价为 $O(1)$。这就证明了式~\eqref{eq:ideal}。最后，$\cot T(y_i)=-x_i$。对中心在零的区间，关于 $\nu_\ii$ 的 $x$ 的均值为零，且由泊松公式知该均值光滑地依赖端点，故这里为 $O(|c|+\rho)$。修正项对均值的贡献为 $O(\sqrt\rho)$，对总和的贡献为 $O(D\sqrt\rho)$。离散化使总和产生 $O(1)$ 的误差。
+\end{proof}
+
+\section{实际留存行的选取}\label{sec:ranks}
+我们将参考位置 $y_i$ 上的界转移到选定下标处的实际观测位置 $u_i=u(n_i)$。移动一个锚点可能影响它的全部 $D$ 个插值因子。以下选法可从两处获得额外的间距，一处在端点附近，另一处跨过中位点。
+
+\subsection{为短间隔预留空间}
+取引理~\ref{le:anchors} 证明中构造的中位点。相邻中位点之间的区间在 $\mu$ 的拉回测度下质量为 $1/N$。以 $d$ 为半径、以 $y_j$ 为中心的邻域内，点数为 $O(1+D\sqrt d)$。内部点数界为 $O(1+Dd/\sqrt{R(y_j)})$，适用条件为 $d\le R(y_j)/2$。相邻间隔中有 $O(1+D^2/m)$ 个长度小于 $2h$。事实上，若这样的间隔到较近端点的距离为 $t>0$，则其质量至多为 $Ch/\sqrt t$，故 $t\le C D^2h^2$。对两个端点附近宽度为 $C D^2h^2+2h$ 的区间内的点计数，再用 $D\sqrt h\le 1+D^2h$ 即可。若两区间重叠，则用总点数也得到相同的界。
+
+固定充分大的 $A_1$，定义
+\begin{align}
+ U(y)&=A_1\sigma_f\ell\int_{a_0}^y\frac{dz}{\max(\tau,R(z))},\nonumber\\
+ n_i&=1+\left\lfloor\frac{y_i-a_0+U(y_i)}{h}\right\rfloor
+         +\#\{l<i:y_{l+1}-y_l<2h\} .\label{eq:rank}
+\end{align}
+在每个短间隔处加一，保证下标严格递增。由于 $U(a_1)\lesssim A_1\sigma_f\ell^2$ 且 $Mh\ge2\alpha$，只要将式~\eqref{eq:reserve} 中的 $C_*$ 取得充分大（在选定 $A_1$ 之后），就有 $n_N\le M$。事实上，取整、额外增加的单位以及 $U$ 三者合计占用的长度至多为 $C_{A_1}(\sigma_f\ell^2+D^2/m^2+h)$。因此
+\begin{align}
+ |h n_i-(y_i-a_0)|&\lesssim_{A_1}\Delta,\label{eq:loc}\\
+ |u_i-u_j|&\ge d+|U(y_i)-U(y_j)|-C\sigma_f,\qquad
+                 d=|y_i-y_j|.\label{eq:extra}
+\end{align}
+第二个不等式用到了式~\eqref{eq:spacing} 及 $h=O(\sigma_f)$。其中常数与 $A_1$ 无关。这里及下文的距离 $d$ 取决于两个下标。
+
+固定 $j$，令 $r=\max(\tau,R(y_j))$，对其余各项置 $e_i=(d-|u_i-u_j|)_+$，其中 $i\ne j$。于是 $0\le e_i\le C\sigma_f$。下面证明
+\begin{equation}\label{eq:loss}
+              \sum_{i\ne j}\log\frac{d}{d-e_i}
+                 \le C\ell+C D\sigma_f\ell/\sqrt r .
+\end{equation}
+当 $d\le bh$ 时，产生正损失的实际距离至多为 $bh$。由式~\eqref{eq:near}，这些损失之和为 $O(\ell)$，因为圆周距离不大于切开后的距离。当 $d>bh$ 时，下标差至少为 $d/h-1$。取 $B_1$ 足够大，使式~\eqref{eq:spacing} 中的第二个下界在此范围内递增，并给出距离下界 $d-C\rho\sqrt d\ge d/2$。因此每项损失至多为
+\[
+                       C\min(\rho/\sqrt d,\sigma_f/d).
+\]
+在 $bh$ 以上按二倍尺度分段求和。点数估计中的常数部分对首个界作几何求和，贡献 $O(1)$。若 $R(y_j)<\tau$，则 $D\sqrt d$ 这一部分在较小尺度的每个区间上贡献 $O(D\rho)$。分界尺度为 $\tau$，超过它的各区间上分别贡献 $O(D\sigma_f/\sqrt d)$。利用 $\rho=\sigma_f/\sqrt\tau$ 以及区间个数为 $O(\ell)$ 即可。若 $R(y_j)\ge\tau$，则在 $R(y_j)/2$ 以内用内部点数估计，每个区间贡献 $O(D\sigma_f/\sqrt r)$，此后将 $O(D\sigma_f/\sqrt d)$ 按几何级数求和。这样即证式~\eqref{eq:loss}，其中常数与 $A_1$ 无关。
+
+\subsection{间距增加的两种来源}
+第一，从 $y_j$ 向较远的端点看，距离落在 $[r/4,r/2]$ 内的带状区间含有至少 $c_2D\sqrt r$ 个点。沿着到该区间为止的线段，均有 $\max(\tau,R(y))\le3r/2$。这里使用引理~\ref{le:anchors} 中的点数下界和 $D\sqrt\tau\ge\ell$。对这些点，式~\eqref{eq:extra} 给出
+\begin{equation}\label{eq:gain1}
+                 |u_i-u_j|-d\ge c_3 A_1\sigma_f\ell .
+\end{equation}
+事实上，定义额外间距的积分在乘以 $A_1\sigma_f\ell$ 前有一个固定的正下界。由式~\eqref{eq:scales}，上式右端为 $o(r)$。
+
+第二，令 $v_i=u_i-y_i$ 及 $v_*=u_*-(\pi/2+c)$。在区间 $J$ 中点的两侧各取一个带状区间，到中点的距离介于 $\alpha/4$ 与 $\alpha/2$ 之间。每个区间至少含 $c_4D$ 个点。在左侧区间及其更左方，有
+\[
+                   v_i\le v_*+C_{A_1}\Delta .
+\]
+事实上，预留量充分小时，由式~\eqref{eq:loc} 得 $n_i<\lceil M/2\rceil$。利用式~\eqref{eq:spacing}、\eqref{eq:loc} 及中位下标的估计，比较 $u_i$ 和 $u_*$，这里 $h\lceil M/2\rceil=\alpha+O(h)$。在右侧区间及其右方，不等号反向，误差项取负号。因此，若 $v_j>v_*+C_{A_1}\Delta$，则锚点位于整个左侧区间之后，在该区间上增加的距离为 $v_j-v_i$。另一种符号情形使用右侧区间。只要下式右端为正，就有至少 $c_4D$ 个下标满足
+\begin{equation}\label{eq:gain2}
+              |u_i-u_j|-d\ge |v_j-v_*|-C_{A_1}\Delta .
+\end{equation}
+
+\subsection{锚点的移动}
+下面证明
+\begin{equation}\label{eq:transfer}
+            \mathcal L_j(u)\le\mathcal L_j(y)+O(\ell+D\Delta)
+\end{equation}
+其中 $\mathcal L_j$ 如式~\eqref{eq:ideal} 所定义。记 $v=v_j$，保持实际锚点 $u_j=y_j+v$ 不动。先将其余每个观测点向该锚点移动，恰好使其距离缩短至 $d-e_i$。此处以 $x_i$ 表示压缩后的 $F$ 坐标，对应的相对角度为 $T(x_i)$。压缩坐标由下式给出
+\[
+              x_i=y_i+v-\sgn(y_i-y_j)e_i .
+\]
+这一位置在 $(0,\pi)$ 内，介于实际观测点与锚点之间。实际的对数和等于压缩后的对数和减去一个增益 $G_j\ge0$。这是因为在锚点两侧向外移动时，正弦之比的对数均递减，导数的绝对值为
+\begin{equation}\label{eq:sine}
+ \frac{T'(x)\sin T(u_j)}{\sin T(x)\,|\sin(T(x)-T(u_j))|}.
+\end{equation}
+
+将每个压缩后的分母写为下列三个因子之积，与其参考值比较
+\[
+ |x_i-u_j|,\qquad
+ \frac{|T(x_i)-T(u_j)|}{|x_i-u_j|},\qquad
+ \frac{|\sin(T(x_i)-T(u_j))|}{|T(x_i)-T(u_j)|}.
+\]
+首个因子的对数损失由式~\eqref{eq:loss} 给出。第三个因子的对数在所考虑的角度范围内满足利普希茨条件，因为参考角差和压缩后角差的绝对值都不超过 $(1+O(\varepsilon_f))2\alpha<\pi$。由式~\eqref{eq:inverse}，角差的变化量为 $O(\varepsilon_f |v|+e_i)$。
+
+中间因子是 $T'$ 在一段区间上的平均值。将整段区间平移 $v$，该因子的对数变化至多为
+\[
+             C\min(J_f,\varepsilon_f/d)|v|.
+\]
+在整条实轴上使用提升映射。平均值对平移量的导数等于 $T''$ 的平均值，故该导数的绝对值不超过 $\norm{T''}_\infty=O(J_f)$。同一导数也等于 $T'$ 在区间两端的值之差除以 $d$，故其绝对值还以 $2\norm{T'-1}_\infty/d=O(\varepsilon_f/d)$ 为界。取两界中较小者，再利用平均值的一致正下界，即得所述对数估计。将平移后的区间缩短 $e_i$，代价至多为 $C\min(J_f,\varepsilon_f/d)e_i$。为得第一个界，对两个区间均作线性参数化。为得第二个界，注意原平均值是保留部分与去掉部分的平均值的凸组合，后者权重为 $e_i/d$。这两个平均值相差至多 $2\norm{T'-1}_\infty$。即使几乎整个区间都被去掉，这里仍使用原长度 $d$。所有平均值均有统一的正下界。
+
+对 $d\le\tau=\varepsilon_f/J_f$ 使用点数估计，在其上方依次对各二进区间使用相应估计，得到
+\[
+ \sum_{i\ne j}\min(J_f,\varepsilon_f/d)
+ \lesssim J_f+D\sqrt{J_f\varepsilon_f}=o(D).
+\]
+事实上，近处各项的代价为 $O(J_f(1+D\sqrt\tau))$，远处各项合计为 $O(\varepsilon_f/\tau+D\varepsilon_f/\sqrt\tau)$。正是这一步允许精细尺度下的二阶导数没有统一常数界。
+
+对于分子，$\log\sin$ 的二阶导数至多为 $-1$，其定义区间为 $(0,\pi)$。角位移为 $v+O(\varepsilon_f|v|+e_i)$，且参考角的余切有界。利用 $(v+\zeta)^2\ge v^2/2-\zeta^2$，其中 $\zeta$ 为角位移的误差，可知每项的增加量至多为
+\[
+            v\cot T(y_i)-c_5v^2+C\varepsilon_f|v|+Ce_i
+\]
+其中 $c_5>0$。权重项的变化为 $O(D\varepsilon |v|)$。综合上述估计、式~\eqref{eq:cot}、式~\eqref{eq:loss} 及 $e_i\le C\sigma_f$，得到
+\begin{equation}\label{eq:bill}
+ \mathcal L_j(u)-\mathcal L_j(y)
+ \le C\ell+C_6D\sigma_f\ell/\sqrt r
+       +D\big[(C_7|c|+o(1))|v|-c_5v^2\big]-G_j .
+\end{equation}
+损失项中的常数与 $A_1$ 无关。
+
+取一个小常数 $v_0>0$，使得当 $|v|\le v_0$ 时，锚点角与 $0,\pi$ 均保持正距离。于是式~\eqref{eq:sine} 有正的常数下界。对于式~\eqref{eq:gain1} 中的点，在向外移动的最初 $c_3 A_1\sigma_f\ell$ 长度内，该式至少为 $1/r$ 的一个正常数倍，因为初始距离至多为 $r/2$，且移动量为 $o(r)$。综合两种增益，有
+\begin{equation}\label{eq:pay}
+ G_j\ge c_8 A_1D\sigma_f\ell/\sqrt r+
+             c_9D(|v-v_*|-C_{A_1}\Delta)_+\qquad (|v|\le v_0).
+\end{equation}
+由于增益至少为两个估计中较大的一个，即使两部分重叠，也只须在常数中计入因子二。
+
+选取 $A_1$ 使 $c_8 A_1>C_6$，再取 $C_*$ 充分大，使式~\eqref{eq:rank} 中的下标满足要求。取正数 $\delta_*\le\delta_0$ 使 $C_7\delta_*<\min(c_9/4,c_5v_0/4)$。最后增大 $L_0$，使得当 $D$ 足够大时，预留量落在原定邻域内，且各带状区间比较中的所有误差 $C_{A_1}\Delta$ 均小于 $\min(\alpha/8,\delta_*/4)$。这是可行的，因为 $D^2/m^2\le L_0^{-2}$，其余各项一致趋于零。
+
+若 $|v|\ge v_0$，则由于 $\sigma_f\ell/\sqrt r\le\rho\ell=o(1)$，式~\eqref{eq:bill} 中的负二次项占优。对 $|v|<v_0$，使用式~\eqref{eq:pay}。若曾用中位点确定平移量，则 $v_*=0$，一次项的代价可被吸收，余量为 $O(D\Delta)$。否则 $c=0$、$|v_*|>\delta_*$。若 $|v|\ge\delta_*/2$，用负二次项，而对更小的 $|v|$，第二种增益至少为 $D$ 的某个固定正倍数。式~\eqref{eq:transfer} 得证。
+
+\subsection{插值}
+选出的 $D+1$ 个角 $a+T(u_i)$ 模 $\pi$ 两两不同。插值时使用上列实数代表元。次数为 $D$、对应位置 $j$ 的齐次拉格朗日基函数由下式对 $i\ne j$ 连乘得到
+\[
+   \frac{\sin(\theta-a-T(u_i))}{\sin(T(u_j)-T(u_i))}.
+\]
+各个分子均为关于 $e_\theta$ 的线性型。由插值节点上的取值及维数可知，这些基函数构成一组基。在 $\theta=a$ 处，将该插值系数的绝对值乘以 $e^{D(w(a)-w(a+T(u_j)))}$，所得加权绝对值等于 $\exp(\mathcal L_j(u))$。对 $j$ 求和，并使用式~\eqref{eq:transfer}、\eqref{eq:ideal} 和~\eqref{eq:green}。上述估计在同一个由全部样本决定的事件上对任意 $a$ 和任意留存集均成立。因此
+\[
+ \log K_w\le D\log\gamma+C(\ell+D\Delta+D\sigma)
+            \le D\log\gamma+C'(\ell+D^3/m^2).
+\]
+事实上，$\sigma_f\ell^2=o(\sigma)$，且
+$D\sigma=\sqrt{B_0}\,\ell^{2/3}(D^3/m^2)^{1/3}$。
+由加权算术均值与几何均值不等式，最后的乘积为 $O(\ell+D^3/m^2)$。由于 $\log m\le5\log D$，由式~\eqref{eq:white} 即完成中间范围的证明。
+
+\section{其余两个范围}\label{sec:ends}
+\begin{proof}[定理~\ref{th:main} 的证明续]
+当 $kD+1\le m<L_0D$ 时取 $w=0$。固定下标并给定 $\theta_j$ 的值。下式左端为相应的条件期望。
+\[
+ \E\exp\left(\tfrac12\sum_{i\ne j}-\log|\sin(\theta_i-\theta_j)|\right)
+   =\left(\frac1\pi\int_0^\pi(\sin x)^{-1/2}\dd x\right)^{m-1}.
+\]
+由马尔可夫不等式及并集界，所有这些对数和均为 $O_s(m+\ell)$，例外事件的概率至多为 $D^{-s}$。在任意 $D+1$ 个留存节点上插值。各分子因子的绝对值至多为一，分母的负对数只用到上述非负加项中的一部分。故 $\log K_0=O_{s,L_0}(D)$。应用在 $w=0$ 时也成立的式~\eqref{eq:white}。由于 $D\le L_0^2D^3/m^2$，即得所述上界。
+
+当 $m>D^5$ 时，取关于 $\T$ 上连续均方的标准正交基。由旋转不变性，各行长度相同，积分可知其值为 $\sqrt{D+1}$。在 $D^2$ 个等间距分点处，对从零开始计算的经验比例应用霍夫丁不等式。在一个分点处偏差超过 $D^{-2}$ 的概率至多为 $2\exp(-2m/D^4)$。因此，除去概率至多为 $2D^2\exp(-2m/D^4)$ 的事件，由单调性知两个分布函数处处相差至多 $2D^{-2}$。
+
+关于倍角变量 $2\theta$，$f(\theta)^2$ 是次数至多为 $D$ 的三角多项式。因此，除平方恒定这一显然可单独处理的情形外，每个绝对值次水平集都由 $O(D)$ 个区间或孤立点组成。其经验比例与真实比例相差 $O(1/D)$，对严格次水平集亦然。设 $\norm f_\infty=1$。若在占比至少为给定值的集合上有 $|f|\le b$，记该占比下界为 $p$，其中 $0<p<1$ 且 $b>0$，则对 $f^2/b^2$ 应用 Tikhonov 和 Yuditskii \cite[定理 1.1]{ty} 的最优雷梅兹不等式，取缺失长度为 $2\pi(1-p)$，得到
+\[
+                 b^{-1}\le\sqrt{T_{2D}(\csc(\pi p/2))}.
+\]
+当 $p=1/k-O(1/D)$ 时，利用双曲余弦公式知右端至多为 $\exp(D\log\gamma+O_k(1))$。因此，在任意 $M$ 个观测中，至少有 $m/(2D)$ 个满足 $|f|\ge c_k\gamma^{-D}$，其中 $c_k>0$ 是充分小的固定常数。否则低于此水平的经验比例至少为 $1/k-1/(2D)$，由此得到的真实比例与前述估计矛盾。
+
+单位系数向量对应的连续均方为一，故上确界范数至少为一。将函数缩放至上确界范数为一，即得行归一化之前最小奇异值至少为 $c_k\sqrt{m/(2D)}\,\gamma^{-D}$。最大奇异值至多为 $\sqrt{m(D+1)}$。公共归一化因子约去后，条件数为 $O_k(D\gamma^D)$。失败概率至多为 $D^{-s}$，其中 $D$ 充分大。
+
+为完整起见，下面说明余下有限多个较小次数也可对 $m$ 一致处理。对每个固定的 $D$，取足够细的固定网格并给定一个正的偏差容限，使每个绝对值次水平集的误差都小于 $1/(4k)$。由霍夫丁不等式及单调性，只要 $m$ 足够大，此事件就以所要求的概率成立。在同一雷梅兹估计中取 $p=1/(2k)$，可保证对每个上确界范数为一的齐次多项式，每个留存表中至少有 $m/(4k)$ 个取值的绝对值超过某个固定正阈值。这就得到有限的一致条件数上界。对剩余有限多组 $(D,m)$，样本几乎必然互异，此时所有留存表都列满秩。因此可将有限分位数吸收到 $C_{k,s}$ 中。下界已在第~\ref{sec:finite} 节证明。当 $m\le kD$ 时，仅由行数即可知列秩不足。
+\end{proof}
+
+\section{不作行缩放时的变化}\label{sec:grid}
+记
+\[
+ L_{\rm plain}=\inf_{\mathcal B}\max_{I\in\mathcal I}\cond(A_I)
+\]
+为不作行缩放时同一求值问题的最优值。方向仍用单位向量 $e_\theta$ 表示。由 $L_{\rm plain}\ge L_{\rm pre}$ 可直接得到相应下界。对于上界，须区分可自行选取节点和给定随机节点表两种情形。
+
+\begin{proposition}\label{pr:grid}
+设 $m\ge kD+1$。对等间距方向 $j\pi/m$，其中 $0\le j<m$，关于连续均方的标准正交基满足
+\[
+            \log\max_{I\in\mathcal I}\cond(A_I)
+            \le D\log\gamma+C_k(D^3/m^2+\ell).
+\]
+因此推论~\ref{co:rate} 对 $L_{\rm plain}$ 关于节点的下确界同样成立。
+\end{proposition}
+\begin{proof}
+两个基函数的乘积所含的频率为 $2r$，其中 $|r|\le D<m$。对几何级数求和可知，离散平均与积分一致。因此 $A^\top A=mI_{D+1}$。每个单位系数向量给出的齐次多项式的上确界范数至少为一，故 $\max_I\cond(A_I)\le\sqrt m K_0$，这里使用了第~\ref{sec:random} 节的插值常数 $K_w$ 在 $w=0$ 时的值。
+
+先设 $L_0D\le m\le D^5$，重新选定仅依赖于固定保留比例的常数 $L_0$。取留存集之外的一个求值角 $a$ 为切口。将各留存角相对于 $a$ 在 $(0,\pi)$ 中排序。在留存角处求值已经受留存取值的最大绝对值控制。排序后相邻角的间隔至少为 $h=\pi/m$。在第~\ref{sec:reference} 节和第~\ref{sec:ranks} 节的论证中取
+\[
+ T(y)=y,\quad w=0,\quad c=0,\quad
+ \Delta=C_0(h+D^2h^2),\qquad J=[\pi/2-\alpha+\Delta,\pi/2+\alpha-\Delta].
+\]
+先在 $\Delta\le\alpha/2$ 下讨论。使用对称测度 $\nu_\ii$，将其定义在 $J$ 的正切像上，且令修正项为零，即可直接沿用引理~\ref{le:anchors} 的证明。各等质量分段的中位点拉回后仍然对称。因此，由两两抵消及被略去项的有界性，得 $\sum_{i\ne j}\cot y_i=O_k(1)$。由式~\eqref{eq:focus} 和~\eqref{eq:ideal} 得
+\[
+        \mathcal L_j(y)\le D\log\cot((\alpha-\Delta)/2)+O_k(\ell)
+                    \le D\log\gamma+O_k(D\Delta+\ell).
+\]
+由于半宽保持在 $[\alpha/2,\alpha]$ 内，点数估计中的常数可以统一选取。
+
+在式~\eqref{eq:rank} 中令 $U=0$，选取相应下标。第~\ref{sec:ranks} 节的短间隔计数只用到选取中位点所依据的密度界，给出 $O_k(1+D^2h)$ 个额外单位。下标严格递增，最后一个下标乘以 $h$ 后至多为 $2\alpha-2\Delta+O_k(h+D^2h^2)$。先将 $C_0$ 取得充分大，再将 $L_0$ 取得充分大，保证 $\Delta\le\alpha/2$。由于 $Mh\ge2\alpha$，所选下标均存在。
+
+以 $u_i$ 表示相对于切口的相应观测角。固定 $j$，令 $v=u_j-y_j$、$d=|y_i-y_j|$ 及 $e_i=(d-|u_i-u_j|)_+$，其中 $i\ne j$。由网格间距和下标取整可得 $|u_i-u_j|\ge h|i-j|$ 及 $e_i\le h$。因此
+\[
+                  \log\frac d{d-e_i}\le\frac{e_i}{d-e_i}
+                                      \le\frac1{|i-j|}.
+\]
+当 $e_i=0$ 时最后一个不等式显然成立，否则 $d-e_i=|u_i-u_j|$。每个正整数下标距离至多出现两次，故对数损失之和不超过 $2\sum_{q=1}^D 1/q\le 2(1+\log D)$。
+
+如式~\eqref{eq:sine} 的论证，将每个观测点向 $u_j$ 移动至距离为 $d-e_i$ 处，只会使相应的正弦比增大或保持不变。新位置为 $x_i=y_i+v-\sgn(y_i-y_j)e_i$。事实上，正弦之比为 $\sin x/|\sin(x-u_j)|$，在区间 $(0,\pi)$ 内向两侧远离 $u_j$ 时都递减。对于分母，上述各项对数损失之和为 $O(\ell)$。将距离换成正弦另需付出 $O_k(Dh)$ 的代价，因为 $\log(\sin t/t)$ 可延拓为 $[0,2\alpha]$ 上的利普希茨函数。对于分子，由凹性得
+\[
+       \log\sin x_i-\log\sin y_i
+            \le v\cot y_i + O_k(e_i).
+\]
+求和的代价为 $O_k(1+Dh)$，因为 $|v|\le\pi$ 且余切之和有界。由第~\ref{sec:ranks} 节的插值论证得
+$\log K_0\le D\log\gamma+O_k(\ell+D^3/m^2)$。
+这个估计对全部留存集成立，并且在所述范围内吸收了多项式因子 $\sqrt m$。
+
+\needspace{5\baselineskip}当 $kD+1\le m<L_0D$ 时，在任意网格点处，与其余 $m-1$ 个点的角差的正弦绝对值之积为 $m/2^{m-1}$。这是先对 $(z^m-1)/(z-1)$ 约分，再求所得多项式在 $z=1$ 处的值，并对相应指标使用 $|1-e^{2\pi\ii j/m}|=2\sin(\pi j/m)$ 得到的，其中 $1\le j<m$。由其中 $D$ 个因子组成的每个插值分母的绝对值都至少为该乘积。因此 $\log K_0\le\log(D+1)+(m-1)\log 2=O_k(D)$，在此范围内可由 $D^3/m^2$ 吸收。
+
+当 $m>D^5$ 时，每个区间的比例偏差至多为 $2/m$。因此第~\ref{sec:ends} 节的次水平集的偏差为 $O(D/m)$。同一雷梅兹估计及奇异值论证给出条件数上界 $O_k(D\gamma^D)$，其中 $D$ 足够大。对其余每个固定次数，只要 $m$ 充分大，偏差就小于 $1/(4k)$，仍可应用该节的固定次数论证。剩余有限多个表的各行所对应的射影方向两两不同，所有留存矩阵均列满秩。结合下界~\eqref{eq:lower} 即得关于下确界的结论。
+\end{proof}
+
+\paragraph{随机节点与中间权重。}
+在式~\eqref{eq:middle} 的范围内，对独立均匀节点考虑式~\eqref{eq:bern} 与~\eqref{eq:near} 同时成立的事件。令 $d_j=\exp(Dw(\theta_j))$。由式~\eqref{eq:cancel} 得
+\[
+     \log\frac{\max_j d_j}{\min_j d_j}
+     \le 2D\norm w_\infty=O_{k,s}(D\sqrt{\ell/m}).
+\]
+根据第~\ref{sec:random} 节，对 $B$ 的各行归一化后，合成缩放因子的最大值与最小值之比至多为上述权重比的 $\sqrt m$ 倍。当 $m\asymp D^{3/2}/\sqrt\ell$ 时，上述对数上界的量级为 $D^{1/4}\ell^{3/4}$，尚不足以保证比值为多项式量级。若只使用由此得到的基，则 $A_I=\diag(d_j:j\in I)^{-1}B_I$，故
+\[
+      \cond(A_I)\le \frac{\max_j d_j}{\min_j d_j}\sqrt m K_w
+\]
+对每个留存集均成立。因此，当 $m\ge kD+1$ 时，以至少 $1-D^{-s}$ 的概率有
+\[
+ \log L_{\rm plain}\le D\log\gamma+
+       O_{k,s}\left(\ell+D^3/m^2+D\sqrt{\ell/m}\right).
+\]
+事实上，在中间范围内，结论由第~\ref{sec:ranks} 节中 $K_w$ 的上界和 $\log m\le5\log D$ 推出。在其余两个范围内，第~\ref{sec:ends} 节或者取 $w=0$ 并使 $B=A$ 的各列标准正交，或者采用各行长度相同的连续标准正交基。这些情形均无须缩放各行。有限多个例外参数对仍可由有限分位数处理。
+
+新增的 $D\sqrt{\ell/m}$ 项为 $o(D)$，这里 $D$ 在所述范围内增大。因此，在 $m/D\to\infty$ 时，结合式~\eqref{eq:lower}，上述比较已经以高概率给出极限底数 $\gamma$。当 $m=\Omega(D^2/\ell)$ 时，它给出多项式因子。这一行数条件只是该估计给出的充分条件。命题~\ref{pr:grid} 中的节点可以自行选取，因此它不能推出随机表的相应结论。
+
+\paragraph{适用范围。}
+上述估计针对精确实矩阵，保留比例固定为某个整数的倒数，保留行数向上取整。本文未给出有限精度下的保证。为说明公共基的作用，设 $B$ 是一个列满秩的留存子表，已计入任意固定的正行权。若允许仅为该表选基，则 $B(B^\top B)^{-1/2}$ 的各列标准正交，条件数为一。此处保持行权不变，换基后不再要求各行归一化为单位向量。
+
+\paragraph{验证与人工智能工具的使用。}
+生成式人工智能工具参与了定理证明的推导、Lean 代码编写和论文起草。Lean 核验涉及对角缩放、弧宽、区间平均值和对同一增益的两个下界取平均的局部步骤。在网格论证中，原单项界（\texttt{ScanArc119.harmonic}） $\log(d/(d-e))\le 1/q$ 假设实数 $h,q>0$，距离亏损满足 $0\le e\le h$，且 $hq\le d-e$，即使 $e=0$ 也须满足该间距条件。补充核验（\texttt{P05Sum126.item}、\texttt{side}、\texttt{P05Sum126.finite}）取 $d,h>0$ 和正整数 $q$，在相同的亏损范围内，仅当 $e>0$ 时要求上述间距条件。对每个 $i\ne j$，取 $q=|i-j|$ 和 $d_i=|y_i-y_j|$，在逐项满足这些假设时，补充核验证明了 $\sum_{i\ne j}\log(d_i/(d_i-e_i))\le 2(1+\log D)$，求和遍及其余 $D$ 个下标。由角度与取整后的排序下标推出这些假设、将距离换成正弦以及几何、势论与概率论的论证仍由正文给出。
+
+\needspace{14\baselineskip}\small\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{barnett}
+A. H. Barnett.
+\href{https://doi.org/10.1137/20M1336837}{How exponentially ill-conditioned are contiguous submatrices of the Fourier matrix?}
+\emph{SIAM Rev.} \textbf{64} (2022), 105--131.
+Numbering from \href{https://arxiv.org/abs/2004.09643v3}{arXiv:2004.09643v3}.
+
+\bibitem{fm}
+M. Fickus and D. G. Mixon.
+\href{https://doi.org/10.1016/j.laa.2012.04.034}{Numerically erasure-robust frames}.
+\emph{Linear Algebra Appl.} \textbf{437} (2012), 1394--1407.
+Numbering from \href{https://arxiv.org/abs/1202.4525v2}{arXiv:1202.4525v2}.
+
+\bibitem{gl}
+J. S. Geronimo and K. Liechty.
+\href{https://doi.org/10.1016/j.aim.2020.107064}{The Fourier extension method and discrete orthogonal polynomials on an arc of the circle}.
+\emph{Adv. Math.} \textbf{365} (2020), 107064.
+Numbering from \href{https://arxiv.org/abs/1901.03453v2}{arXiv:1901.03453v2}.
+
+\bibitem{su}
+R. Shah and J. Urschel.
+On the exponential rate of the condition number of Fourier submatrices and Vandermonde matrices.
+\href{https://arxiv.org/abs/2604.15135v3}{arXiv:2604.15135v3} (2026).
+
+\bibitem{ty}
+S. Tikhonov and P. Yuditskii.
+\href{https://doi.org/10.1007/s00365-019-09473-2}{Sharp Remez inequality}.
+\emph{Constr. Approx.} \textbf{52} (2020), 233--246.
+Numbering from \href{https://arxiv.org/abs/1809.09726v2}{arXiv:1809.09726v2}.
+
+\bibitem{wang}
+Y. Wang.
+\href{https://doi.org/10.1007/s00041-016-9486-6}{Random matrices and erasure robust frames}.
+\emph{J. Fourier Anal. Appl.} \textbf{24} (2018), 1--16.
+Numbering from \href{https://arxiv.org/abs/1403.5969v1}{arXiv:1403.5969v1}.
+
+\bibitem{noise}
+J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/stability-of-unlabeled-projections/blob/main/papers/stability/en/main.tex}{Noise amplification in sorted linear projections: Redundancy, moment curves and real phase retrieval}.
+Research preprint. \href{https://api.github.com/repos/ypp6rc46vr-commits/stability-of-unlabeled-projections/git/blobs/54c23521d4e12b69f84b789defd2533ffdf8e6d7}{Git blob}\par\noindent \texttt{54c23521d4e12b69f84b789defd2533ffdf8e6d7}.
+\end{thebibliography}
+\end{document}
